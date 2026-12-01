@@ -1,0 +1,475 @@
+{"fn":"humanize:ordinal","args":["1"],"kwargs":{},"result":"1st","error":null,"state":null}
+{"fn":"humanize:ordinal","args":["2"],"kwargs":{},"result":"2nd","error":null,"state":null}
+{"fn":"humanize:ordinal","args":["3"],"kwargs":{},"result":"3rd","error":null,"state":null}
+{"fn":"humanize:ordinal","args":["4"],"kwargs":{},"result":"4th","error":null,"state":null}
+{"fn":"humanize:ordinal","args":["11"],"kwargs":{},"result":"11th","error":null,"state":null}
+{"fn":"humanize:ordinal","args":["12"],"kwargs":{},"result":"12th","error":null,"state":null}
+{"fn":"humanize:ordinal","args":["13"],"kwargs":{},"result":"13th","error":null,"state":null}
+{"fn":"humanize:ordinal","args":["101"],"kwargs":{},"result":"101st","error":null,"state":null}
+{"fn":"humanize:ordinal","args":["102"],"kwargs":{},"result":"102nd","error":null,"state":null}
+{"fn":"humanize:ordinal","args":["103"],"kwargs":{},"result":"103rd","error":null,"state":null}
+{"fn":"humanize:ordinal","args":["111"],"kwargs":{},"result":"111th","error":null,"state":null}
+{"fn":"humanize:ordinal","args":["something else"],"kwargs":{},"result":"something else","error":null,"state":null}
+{"fn":"humanize:ordinal","args":[null],"kwargs":{},"result":"None","error":null,"state":null}
+{"fn":"humanize:ordinal","args":["nan"],"kwargs":{},"result":"NaN","error":null,"state":null}
+{"fn":"humanize:ordinal","args":["-inf"],"kwargs":{},"result":"-Inf","error":null,"state":null}
+{"fn":"humanize:intcomma","args":[100],"kwargs":{},"result":"100","error":null,"state":null}
+{"fn":"humanize:intcomma","args":[1000],"kwargs":{},"result":"1,000","error":null,"state":null}
+{"fn":"humanize:intcomma","args":[10123],"kwargs":{},"result":"10,123","error":null,"state":null}
+{"fn":"humanize:intcomma","args":[10311],"kwargs":{},"result":"10,311","error":null,"state":null}
+{"fn":"humanize:intcomma","args":[1000000],"kwargs":{},"result":"1,000,000","error":null,"state":null}
+{"fn":"humanize:intcomma","args":[1234567.25],"kwargs":{},"result":"1,234,567.25","error":null,"state":null}
+{"fn":"humanize:intcomma","args":["100"],"kwargs":{},"result":"100","error":null,"state":null}
+{"fn":"humanize:intcomma","args":["1000"],"kwargs":{},"result":"1,000","error":null,"state":null}
+{"fn":"humanize:intcomma","args":["10123"],"kwargs":{},"result":"10,123","error":null,"state":null}
+{"fn":"humanize:intcomma","args":["10311"],"kwargs":{},"result":"10,311","error":null,"state":null}
+{"fn":"humanize:intcomma","args":["1000000"],"kwargs":{},"result":"1,000,000","error":null,"state":null}
+{"fn":"humanize:intcomma","args":["1234567.1234567"],"kwargs":{},"result":"1,234,567.1234567","error":null,"state":null}
+{"fn":"humanize:intcomma","args":["1234567.1234567",0],"kwargs":{},"result":"1,234,567","error":null,"state":null}
+{"fn":"humanize:intcomma","args":["1234567.1234567",1],"kwargs":{},"result":"1,234,567.1","error":null,"state":null}
+{"fn":"humanize:intcomma","args":["1234567.1234567",10],"kwargs":{},"result":"1,234,567.1234567000","error":null,"state":null}
+{"fn":"humanize:intcomma","args":["1234567",1],"kwargs":{},"result":"1,234,567.0","error":null,"state":null}
+{"fn":"humanize:intcomma","args":[null],"kwargs":{},"result":"None","error":null,"state":null}
+{"fn":"humanize:intcomma","args":[14308.4],"kwargs":{},"result":"14,308.4","error":null,"state":null}
+{"fn":"humanize:intcomma","args":[14308.4,null],"kwargs":{},"result":"14,308.4","error":null,"state":null}
+{"fn":"humanize:intcomma","args":[14308.4,1],"kwargs":{},"result":"14,308.4","error":null,"state":null}
+{"fn":"humanize:intcomma","args":[14308.4,2],"kwargs":{},"result":"14,308.40","error":null,"state":null}
+{"fn":"humanize:intcomma","args":[14308.4,3],"kwargs":{},"result":"14,308.400","error":null,"state":null}
+{"fn":"humanize:intcomma","args":[1234.5454545],"kwargs":{},"result":"1,234.5454545","error":null,"state":null}
+{"fn":"humanize:intcomma","args":[1234.5454545,null],"kwargs":{},"result":"1,234.5454545","error":null,"state":null}
+{"fn":"humanize:intcomma","args":[1234.5454545,0],"kwargs":{},"result":"1,235","error":null,"state":null}
+{"fn":"humanize:intcomma","args":[1234.5454545,1],"kwargs":{},"result":"1,234.5","error":null,"state":null}
+{"fn":"humanize:intcomma","args":[1234.5454545,2],"kwargs":{},"result":"1,234.55","error":null,"state":null}
+{"fn":"humanize:intcomma","args":[1234.5454545,3],"kwargs":{},"result":"1,234.545","error":null,"state":null}
+{"fn":"humanize:intcomma","args":[1234.5454545,10],"kwargs":{},"result":"1,234.5454545000","error":null,"state":null}
+{"fn":"humanize:intcomma","args":["nan"],"kwargs":{},"result":"NaN","error":null,"state":null}
+{"fn":"humanize:intcomma","args":["-inf"],"kwargs":{},"result":"-Inf","error":null,"state":null}
+{"fn":"humanize:intcomma","args":[10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000123],"kwargs":{},"result":"10,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,123","error":null,"state":null}
+{"fn":"humanize:intcomma","args":[-10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000123],"kwargs":{},"result":"-10,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,123","error":null,"state":null}
+{"fn":"humanize:intword","args":["0"],"kwargs":{},"result":"0","error":null,"state":null}
+{"fn":"humanize:intword","args":["100"],"kwargs":{},"result":"100","error":null,"state":null}
+{"fn":"humanize:intword","args":["-100"],"kwargs":{},"result":"-100","error":null,"state":null}
+{"fn":"humanize:intword","args":["1000"],"kwargs":{},"result":"1.0 thousand","error":null,"state":null}
+{"fn":"humanize:intword","args":["12400"],"kwargs":{},"result":"12.4 thousand","error":null,"state":null}
+{"fn":"humanize:intword","args":["12490"],"kwargs":{},"result":"12.5 thousand","error":null,"state":null}
+{"fn":"humanize:intword","args":["1000000"],"kwargs":{},"result":"1.0 million","error":null,"state":null}
+{"fn":"humanize:intword","args":["-1000000"],"kwargs":{},"result":"-1.0 million","error":null,"state":null}
+{"fn":"humanize:intword","args":["1200000"],"kwargs":{},"result":"1.2 million","error":null,"state":null}
+{"fn":"humanize:intword","args":["1290000"],"kwargs":{},"result":"1.3 million","error":null,"state":null}
+{"fn":"humanize:intword","args":["999999999"],"kwargs":{},"result":"1.0 billion","error":null,"state":null}
+{"fn":"humanize:intword","args":["1000000000"],"kwargs":{},"result":"1.0 billion","error":null,"state":null}
+{"fn":"humanize:intword","args":["-1000000000"],"kwargs":{},"result":"-1.0 billion","error":null,"state":null}
+{"fn":"humanize:intword","args":["2000000000"],"kwargs":{},"result":"2.0 billion","error":null,"state":null}
+{"fn":"humanize:intword","args":["999999999999"],"kwargs":{},"result":"1.0 trillion","error":null,"state":null}
+{"fn":"humanize:intword","args":["1000000000000"],"kwargs":{},"result":"1.0 trillion","error":null,"state":null}
+{"fn":"humanize:intword","args":["6000000000000"],"kwargs":{},"result":"6.0 trillion","error":null,"state":null}
+{"fn":"humanize:intword","args":["-6000000000000"],"kwargs":{},"result":"-6.0 trillion","error":null,"state":null}
+{"fn":"humanize:intword","args":["999999999999999"],"kwargs":{},"result":"1.0 quadrillion","error":null,"state":null}
+{"fn":"humanize:intword","args":["1000000000000000"],"kwargs":{},"result":"1.0 quadrillion","error":null,"state":null}
+{"fn":"humanize:intword","args":["1300000000000000"],"kwargs":{},"result":"1.3 quadrillion","error":null,"state":null}
+{"fn":"humanize:intword","args":["-1300000000000000"],"kwargs":{},"result":"-1.3 quadrillion","error":null,"state":null}
+{"fn":"humanize:intword","args":["3500000000000000000000"],"kwargs":{},"result":"3.5 sextillion","error":null,"state":null}
+{"fn":"humanize:intword","args":["8100000000000000000000000000000000"],"kwargs":{},"result":"8.1 decillion","error":null,"state":null}
+{"fn":"humanize:intword","args":["-8100000000000000000000000000000000"],"kwargs":{},"result":"-8.1 decillion","error":null,"state":null}
+{"fn":"humanize:intword","args":[1000000000000000000000000000000000000],"kwargs":{},"result":"1000.0 decillion","error":null,"state":null}
+{"fn":"humanize:intword","args":[1100000000000000000000000000000000000],"kwargs":{},"result":"1100.0 decillion","error":null,"state":null}
+{"fn":"humanize:intword","args":[2100000000000000000000000000000000000],"kwargs":{},"result":"2100.0 decillion","error":null,"state":null}
+{"fn":"humanize:intword","args":[2e+100],"kwargs":{},"result":"2.0 googol","error":null,"state":null}
+{"fn":"humanize:intword","args":[null],"kwargs":{},"result":"None","error":null,"state":null}
+{"fn":"humanize:intword","args":["1230000","%0.2f"],"kwargs":{},"result":"1.23 million","error":null,"state":null}
+{"fn":"humanize:intword","args":[10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000],"kwargs":{},"result":"1.0 googol","error":null,"state":null}
+{"fn":"humanize:intword","args":[100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000],"kwargs":{},"result":"10.0 googol","error":null,"state":null}
+{"fn":"humanize:intword","args":["nan"],"kwargs":{},"result":"NaN","error":null,"state":null}
+{"fn":"humanize:intword","args":["-inf"],"kwargs":{},"result":"-Inf","error":null,"state":null}
+{"fn":"humanize:intword","args":["1234567","%.0f"],"kwargs":{},"result":"1 million","error":null,"state":null}
+{"fn":"humanize:intword","args":["1234567","%.1f"],"kwargs":{},"result":"1.2 million","error":null,"state":null}
+{"fn":"humanize:intword","args":["1234567","%.2f"],"kwargs":{},"result":"1.23 million","error":null,"state":null}
+{"fn":"humanize:intword","args":["1234567","%.3f"],"kwargs":{},"result":"1.235 million","error":null,"state":null}
+{"fn":"humanize:intword","args":["999500","%.0f"],"kwargs":{},"result":"1 million","error":null,"state":null}
+{"fn":"humanize:intword","args":["999499","%.0f"],"kwargs":{},"result":"999 thousand","error":null,"state":null}
+{"fn":"humanize:intword","args":[999999],"kwargs":{},"result":"1.0 million","error":null,"state":null}
+{"fn":"humanize:intword","args":[999999,"%.0f"],"kwargs":{},"result":"1 million","error":null,"state":null}
+{"fn":"humanize:intword","args":[999999999],"kwargs":{},"result":"1.0 billion","error":null,"state":null}
+{"fn":"humanize:intword","args":[999999999,"%.0f"],"kwargs":{},"result":"1 billion","error":null,"state":null}
+{"fn":"humanize:intword","args":[999999999999],"kwargs":{},"result":"1.0 trillion","error":null,"state":null}
+{"fn":"humanize:intword","args":[999999999999,"%.0f"],"kwargs":{},"result":"1 trillion","error":null,"state":null}
+{"fn":"humanize:intword","args":[999999999999999],"kwargs":{},"result":"1.0 quadrillion","error":null,"state":null}
+{"fn":"humanize:intword","args":[999999999999999,"%.0f"],"kwargs":{},"result":"1 quadrillion","error":null,"state":null}
+{"fn":"humanize:intword","args":[999999999999999999],"kwargs":{},"result":"1.0 quintillion","error":null,"state":null}
+{"fn":"humanize:intword","args":[999999999999999999,"%.0f"],"kwargs":{},"result":"1 quintillion","error":null,"state":null}
+{"fn":"humanize:intword","args":[999999999999999999999],"kwargs":{},"result":"1.0 sextillion","error":null,"state":null}
+{"fn":"humanize:intword","args":[999999999999999999999,"%.0f"],"kwargs":{},"result":"1 sextillion","error":null,"state":null}
+{"fn":"humanize:intword","args":[999999999999999999999999],"kwargs":{},"result":"1.0 septillion","error":null,"state":null}
+{"fn":"humanize:intword","args":[999999999999999999999999,"%.0f"],"kwargs":{},"result":"1 septillion","error":null,"state":null}
+{"fn":"humanize:intword","args":[999999999999999999999999999],"kwargs":{},"result":"1.0 octillion","error":null,"state":null}
+{"fn":"humanize:intword","args":[999999999999999999999999999,"%.0f"],"kwargs":{},"result":"1 octillion","error":null,"state":null}
+{"fn":"humanize:intword","args":[999999999999999999999999999999],"kwargs":{},"result":"1.0 nonillion","error":null,"state":null}
+{"fn":"humanize:intword","args":[999999999999999999999999999999,"%.0f"],"kwargs":{},"result":"1 nonillion","error":null,"state":null}
+{"fn":"humanize:intword","args":[999999999999999999999999999999999],"kwargs":{},"result":"1.0 decillion","error":null,"state":null}
+{"fn":"humanize:intword","args":[999999999999999999999999999999999,"%.0f"],"kwargs":{},"result":"1 decillion","error":null,"state":null}
+{"fn":"humanize:intword","args":[999999],"kwargs":{},"result":"1.0 million","error":null,"state":null}
+{"fn":"humanize:intword","args":[999999999],"kwargs":{},"result":"1.0 billion","error":null,"state":null}
+{"fn":"humanize:intword","args":[999999999999],"kwargs":{},"result":"1.0 trillion","error":null,"state":null}
+{"fn":"humanize:intword","args":[999999999999999],"kwargs":{},"result":"1.0 quadrillion","error":null,"state":null}
+{"fn":"humanize:intword","args":[999999999999999999],"kwargs":{},"result":"1.0 quintillion","error":null,"state":null}
+{"fn":"humanize:intword","args":[999999999999999999999],"kwargs":{},"result":"1.0 sextillion","error":null,"state":null}
+{"fn":"humanize:intword","args":[999999999999999999999999],"kwargs":{},"result":"1.0 septillion","error":null,"state":null}
+{"fn":"humanize:intword","args":[999999999999999999999999999],"kwargs":{},"result":"1.0 octillion","error":null,"state":null}
+{"fn":"humanize:intword","args":[999999999999999999999999999999],"kwargs":{},"result":"1.0 nonillion","error":null,"state":null}
+{"fn":"humanize:intword","args":[999999999999999999999999999999999],"kwargs":{},"result":"1.0 decillion","error":null,"state":null}
+{"fn":"humanize:intword","args":[1000000000000000000000000000000000000],"kwargs":{},"result":"1000.0 decillion","error":null,"state":null}
+{"fn":"humanize:intword","args":[20000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000],"kwargs":{},"result":"2.0 googol","error":null,"state":null}
+{"fn":"humanize:apnumber","args":[0],"kwargs":{},"result":"zero","error":null,"state":null}
+{"fn":"humanize:apnumber","args":[1],"kwargs":{},"result":"one","error":null,"state":null}
+{"fn":"humanize:apnumber","args":[2],"kwargs":{},"result":"two","error":null,"state":null}
+{"fn":"humanize:apnumber","args":[4],"kwargs":{},"result":"four","error":null,"state":null}
+{"fn":"humanize:apnumber","args":[5],"kwargs":{},"result":"five","error":null,"state":null}
+{"fn":"humanize:apnumber","args":[9],"kwargs":{},"result":"nine","error":null,"state":null}
+{"fn":"humanize:apnumber","args":[10],"kwargs":{},"result":"10","error":null,"state":null}
+{"fn":"humanize:apnumber","args":["7"],"kwargs":{},"result":"seven","error":null,"state":null}
+{"fn":"humanize:apnumber","args":[null],"kwargs":{},"result":"None","error":null,"state":null}
+{"fn":"humanize:apnumber","args":["nan"],"kwargs":{},"result":"NaN","error":null,"state":null}
+{"fn":"humanize:apnumber","args":["-inf"],"kwargs":{},"result":"-Inf","error":null,"state":null}
+{"fn":"humanize:fractional","args":[1],"kwargs":{},"result":"1","error":null,"state":null}
+{"fn":"humanize:fractional","args":[2.0],"kwargs":{},"result":"2","error":null,"state":null}
+{"fn":"humanize:fractional","args":[1.3333333333333333],"kwargs":{},"result":"1 1/3","error":null,"state":null}
+{"fn":"humanize:fractional","args":[0.8333333333333334],"kwargs":{},"result":"5/6","error":null,"state":null}
+{"fn":"humanize:fractional","args":["7"],"kwargs":{},"result":"7","error":null,"state":null}
+{"fn":"humanize:fractional","args":["8.9"],"kwargs":{},"result":"8 9/10","error":null,"state":null}
+{"fn":"humanize:fractional","args":["ten"],"kwargs":{},"result":"ten","error":null,"state":null}
+{"fn":"humanize:fractional","args":[null],"kwargs":{},"result":"None","error":null,"state":null}
+{"fn":"humanize:fractional","args":[0.3333333333333333],"kwargs":{},"result":"1/3","error":null,"state":null}
+{"fn":"humanize:fractional","args":[1.5],"kwargs":{},"result":"1 1/2","error":null,"state":null}
+{"fn":"humanize:fractional","args":[0.3],"kwargs":{},"result":"3/10","error":null,"state":null}
+{"fn":"humanize:fractional","args":[0.333],"kwargs":{},"result":"333/1000","error":null,"state":null}
+{"fn":"humanize:fractional","args":["nan"],"kwargs":{},"result":"NaN","error":null,"state":null}
+{"fn":"humanize:fractional","args":["-inf"],"kwargs":{},"result":"-Inf","error":null,"state":null}
+{"fn":"humanize:fractional","args":[-1.3],"kwargs":{},"result":"-1 3/10","error":null,"state":null}
+{"fn":"humanize:fractional","args":[-2.5],"kwargs":{},"result":"-2 1/2","error":null,"state":null}
+{"fn":"humanize:fractional","args":[-0.5],"kwargs":{},"result":"-1/2","error":null,"state":null}
+{"fn":"humanize:fractional","args":[0],"kwargs":{},"result":"0","error":null,"state":null}
+{"fn":"humanize:fractional","args":[0.0],"kwargs":{},"result":"0","error":null,"state":null}
+{"fn":"humanize:fractional","args":[2.9999999],"kwargs":{},"result":"3","error":null,"state":null}
+{"fn":"humanize:fractional","args":[0.9999999],"kwargs":{},"result":"1","error":null,"state":null}
+{"fn":"humanize:fractional","args":[-2.9999999],"kwargs":{},"result":"-3","error":null,"state":null}
+{"fn":"humanize:scientific","args":[1000],"kwargs":{},"result":"1.00 x 10³","error":null,"state":null}
+{"fn":"humanize:scientific","args":[-1000],"kwargs":{},"result":"-1.00 x 10³","error":null,"state":null}
+{"fn":"humanize:scientific","args":[5.5],"kwargs":{},"result":"5.50 x 10⁰","error":null,"state":null}
+{"fn":"humanize:scientific","args":[5781651000],"kwargs":{},"result":"5.78 x 10⁹","error":null,"state":null}
+{"fn":"humanize:scientific","args":["1000"],"kwargs":{},"result":"1.00 x 10³","error":null,"state":null}
+{"fn":"humanize:scientific","args":["99"],"kwargs":{},"result":"9.90 x 10¹","error":null,"state":null}
+{"fn":"humanize:scientific","args":[0.3],"kwargs":{},"result":"3.00 x 10⁻¹","error":null,"state":null}
+{"fn":"humanize:scientific","args":["foo"],"kwargs":{},"result":"foo","error":null,"state":null}
+{"fn":"humanize:scientific","args":[null],"kwargs":{},"result":"None","error":null,"state":null}
+{"fn":"humanize:scientific","args":[1000,1],"kwargs":{},"result":"1.0 x 10³","error":null,"state":null}
+{"fn":"humanize:scientific","args":[0.3,1],"kwargs":{},"result":"3.0 x 10⁻¹","error":null,"state":null}
+{"fn":"humanize:scientific","args":[1000,0],"kwargs":{},"result":"1 x 10³","error":null,"state":null}
+{"fn":"humanize:scientific","args":[0.3,0],"kwargs":{},"result":"3 x 10⁻¹","error":null,"state":null}
+{"fn":"humanize:scientific","args":[1e+20],"kwargs":{},"result":"1.00 x 10²⁰","error":null,"state":null}
+{"fn":"humanize:scientific","args":[2e-20],"kwargs":{},"result":"2.00 x 10⁻²⁰","error":null,"state":null}
+{"fn":"humanize:scientific","args":[-3e+20],"kwargs":{},"result":"-3.00 x 10²⁰","error":null,"state":null}
+{"fn":"humanize:scientific","args":[-4e-20],"kwargs":{},"result":"-4.00 x 10⁻²⁰","error":null,"state":null}
+{"fn":"humanize:scientific","args":["nan"],"kwargs":{},"result":"NaN","error":null,"state":null}
+{"fn":"humanize:scientific","args":["-inf"],"kwargs":{},"result":"-Inf","error":null,"state":null}
+{"fn":"humanize:clamp","args":[1],"kwargs":{},"result":"1","error":null,"state":null}
+{"fn":"humanize:clamp","args":[null],"kwargs":{},"result":null,"error":null,"state":null}
+{"fn":"humanize:clamp","args":[0.0001,"{:.0%}"],"kwargs":{},"result":"0%","error":null,"state":null}
+{"fn":"humanize:clamp","args":[0.0001,"{:.0%}",0.01],"kwargs":{},"result":"<1%","error":null,"state":null}
+{"fn":"humanize:clamp","args":[0.9999,"{:.0%}",null,0.99],"kwargs":{},"result":">99%","error":null,"state":null}
+{"fn":"humanize:clamp","args":[0.0001,"{:.0%}",0.01,null,"under ",null],"kwargs":{},"result":"under 1%","error":null,"state":null}
+{"fn":"humanize:clamp","args":[0.9999,"{:.0%}",null,0.99,null,"above "],"kwargs":{},"result":"above 99%","error":null,"state":null}
+{"fn":"humanize:metric","args":[0],"kwargs":{},"result":"0.00","error":null,"state":null}
+{"fn":"humanize:metric","args":[1,"Hz"],"kwargs":{},"result":"1.00 Hz","error":null,"state":null}
+{"fn":"humanize:metric","args":[1.0,"W"],"kwargs":{},"result":"1.00 W","error":null,"state":null}
+{"fn":"humanize:metric","args":[3,"C"],"kwargs":{},"result":"3.00 C","error":null,"state":null}
+{"fn":"humanize:metric","args":[3,"W",5],"kwargs":{},"result":"3.0000 W","error":null,"state":null}
+{"fn":"humanize:metric","args":[1.23456],"kwargs":{},"result":"1.23","error":null,"state":null}
+{"fn":"humanize:metric","args":[12.3456],"kwargs":{},"result":"12.3","error":null,"state":null}
+{"fn":"humanize:metric","args":[123.456],"kwargs":{},"result":"123","error":null,"state":null}
+{"fn":"humanize:metric","args":[1234.56],"kwargs":{},"result":"1.23 k","error":null,"state":null}
+{"fn":"humanize:metric","args":[12345,"",6],"kwargs":{},"result":"12.3450 k","error":null,"state":null}
+{"fn":"humanize:metric","args":[200000],"kwargs":{},"result":"200 k","error":null,"state":null}
+{"fn":"humanize:metric","args":[9999],"kwargs":{},"result":"10.0 k","error":null,"state":null}
+{"fn":"humanize:metric","args":[99999],"kwargs":{},"result":"100 k","error":null,"state":null}
+{"fn":"humanize:metric","args":[9.99999],"kwargs":{},"result":"10.0","error":null,"state":null}
+{"fn":"humanize:metric","args":[-9999],"kwargs":{},"result":"-10.0 k","error":null,"state":null}
+{"fn":"humanize:metric","args":[9.999,"",2],"kwargs":{},"result":"10","error":null,"state":null}
+{"fn":"humanize:metric","args":[999.4],"kwargs":{},"result":"999","error":null,"state":null}
+{"fn":"humanize:metric","args":[999.9,"V"],"kwargs":{},"result":"1.00 kV","error":null,"state":null}
+{"fn":"humanize:metric","args":[999.99,"V"],"kwargs":{},"result":"1.00 kV","error":null,"state":null}
+{"fn":"humanize:metric","args":[999999,"V"],"kwargs":{},"result":"1.00 MV","error":null,"state":null}
+{"fn":"humanize:metric","args":[0.0009999,"V"],"kwargs":{},"result":"1.00 mV","error":null,"state":null}
+{"fn":"humanize:metric","args":[1e+25,"m"],"kwargs":{},"result":"10.0 Ym","error":null,"state":null}
+{"fn":"humanize:metric","args":[1e+26,"m"],"kwargs":{},"result":"100 Ym","error":null,"state":null}
+{"fn":"humanize:metric","args":[1e+27,"A"],"kwargs":{},"result":"1.00 RA","error":null,"state":null}
+{"fn":"humanize:metric","args":[1.234e+28,"A"],"kwargs":{},"result":"12.3 RA","error":null,"state":null}
+{"fn":"humanize:metric","args":[1.234e-28,"A"],"kwargs":{},"result":"123 qA","error":null,"state":null}
+{"fn":"humanize:metric","args":[1.235e+29,"A"],"kwargs":{},"result":"124 RA","error":null,"state":null}
+{"fn":"humanize:metric","args":[2.56e-30,"V"],"kwargs":{},"result":"2.56 qV","error":null,"state":null}
+{"fn":"humanize:metric","args":[2.596e+32,"F"],"kwargs":{},"result":"260 QF","error":null,"state":null}
+{"fn":"humanize:metric","args":[1e+50],"kwargs":{},"result":"1.00 x 10⁵⁰","error":null,"state":null}
+{"fn":"humanize:metric","args":[1e-50],"kwargs":{},"result":"1.00 x 10⁻⁵⁰","error":null,"state":null}
+{"fn":"humanize:metric","args":[-1500,"V"],"kwargs":{},"result":"-1.50 kV","error":null,"state":null}
+{"fn":"humanize:metric","args":[0.12],"kwargs":{},"result":"120 m","error":null,"state":null}
+{"fn":"humanize:metric","args":[0.012],"kwargs":{},"result":"12.0 m","error":null,"state":null}
+{"fn":"humanize:metric","args":[0.0012],"kwargs":{},"result":"1.20 m","error":null,"state":null}
+{"fn":"humanize:metric","args":[0.00012],"kwargs":{},"result":"120 μ","error":null,"state":null}
+{"fn":"humanize:metric","args":[1e-23],"kwargs":{},"result":"10.0 y","error":null,"state":null}
+{"fn":"humanize:metric","args":[1e-24],"kwargs":{},"result":"1.00 y","error":null,"state":null}
+{"fn":"humanize:metric","args":[1e-25],"kwargs":{},"result":"100 r","error":null,"state":null}
+{"fn":"humanize:metric","args":[1e-26],"kwargs":{},"result":"10.0 r","error":null,"state":null}
+{"fn":"humanize:metric","args":[1,"°"],"kwargs":{},"result":"1.00°","error":null,"state":null}
+{"fn":"humanize:metric","args":[0.1,"°"],"kwargs":{},"result":"100m°","error":null,"state":null}
+{"fn":"humanize:metric","args":[100],"kwargs":{},"result":"100","error":null,"state":null}
+{"fn":"humanize:metric","args":[0.1],"kwargs":{},"result":"100 m","error":null,"state":null}
+{"fn":"humanize:metric","args":[1.5123,"",0],"kwargs":{},"result":"2","error":null,"state":null}
+{"fn":"humanize:metric","args":[10.5123,"",0],"kwargs":{},"result":"11","error":null,"state":null}
+{"fn":"humanize:metric","args":[10.5123,"",1],"kwargs":{},"result":"11","error":null,"state":null}
+{"fn":"humanize:metric","args":[10.5123,"",2],"kwargs":{},"result":"11","error":null,"state":null}
+{"fn":"humanize:metric","args":[10.5123,"",3],"kwargs":{},"result":"10.5","error":null,"state":null}
+{"fn":"humanize:metric","args":[1,"",0],"kwargs":{},"result":"1","error":null,"state":null}
+{"fn":"humanize:metric","args":[10,"",0],"kwargs":{},"result":"10","error":null,"state":null}
+{"fn":"humanize:metric","args":[100,"",0],"kwargs":{},"result":"100","error":null,"state":null}
+{"fn":"humanize:metric","args":[1000,"",0],"kwargs":{},"result":"1 k","error":null,"state":null}
+{"fn":"humanize:metric","args":[1,"",1],"kwargs":{},"result":"1","error":null,"state":null}
+{"fn":"humanize:metric","args":[10,"",1],"kwargs":{},"result":"10","error":null,"state":null}
+{"fn":"humanize:metric","args":[100,"",1],"kwargs":{},"result":"100","error":null,"state":null}
+{"fn":"humanize:metric","args":[1000,"",1],"kwargs":{},"result":"1 k","error":null,"state":null}
+{"fn":"humanize:metric","args":[1,"",2],"kwargs":{},"result":"1.0","error":null,"state":null}
+{"fn":"humanize:metric","args":[10,"",2],"kwargs":{},"result":"10","error":null,"state":null}
+{"fn":"humanize:metric","args":[100,"",2],"kwargs":{},"result":"100","error":null,"state":null}
+{"fn":"humanize:metric","args":[1000,"",2],"kwargs":{},"result":"1.0 k","error":null,"state":null}
+{"fn":"humanize:metric","args":[1,"",3],"kwargs":{},"result":"1.00","error":null,"state":null}
+{"fn":"humanize:metric","args":[10,"",3],"kwargs":{},"result":"10.0","error":null,"state":null}
+{"fn":"humanize:metric","args":[100,"",3],"kwargs":{},"result":"100","error":null,"state":null}
+{"fn":"humanize:metric","args":[1000,"",3],"kwargs":{},"result":"1.00 k","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[300],"kwargs":{},"result":"300 Bytes","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[-300],"kwargs":{},"result":"-300 Bytes","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":["1000"],"kwargs":{},"result":"1.0 kB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":["-1000"],"kwargs":{},"result":"-1.0 kB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[1000],"kwargs":{},"result":"1.0 kB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[-1000],"kwargs":{},"result":"-1.0 kB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[1000000],"kwargs":{},"result":"1.0 MB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[-1000000],"kwargs":{},"result":"-1.0 MB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[1000000000],"kwargs":{},"result":"1.0 GB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[-1000000000],"kwargs":{},"result":"-1.0 GB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[1000000000000],"kwargs":{},"result":"1.0 TB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[-1000000000000],"kwargs":{},"result":"-1.0 TB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[1000000000000000],"kwargs":{},"result":"1.0 PB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[-1000000000000000],"kwargs":{},"result":"-1.0 PB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[1000000000000000000],"kwargs":{},"result":"1.0 EB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[-1000000000000000000],"kwargs":{},"result":"-1.0 EB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[1000000000000000000000],"kwargs":{},"result":"1.0 ZB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[-1000000000000000000000],"kwargs":{},"result":"-1.0 ZB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[1000000000000000000000000],"kwargs":{},"result":"1.0 YB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[-1000000000000000000000000],"kwargs":{},"result":"-1.0 YB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[1000000000000000000000000000],"kwargs":{},"result":"1.0 RB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[-1000000000000000000000000000],"kwargs":{},"result":"-1.0 RB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[1000000000000000000000000000000],"kwargs":{},"result":"1.0 QB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[-1000000000000000000000000000000],"kwargs":{},"result":"-1.0 QB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[31000],"kwargs":{},"result":"31.0 kB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[-31000],"kwargs":{},"result":"-31.0 kB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[32000000],"kwargs":{},"result":"32.0 MB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[-32000000],"kwargs":{},"result":"-32.0 MB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[33000000000],"kwargs":{},"result":"33.0 GB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[-33000000000],"kwargs":{},"result":"-33.0 GB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[34000000000000],"kwargs":{},"result":"34.0 TB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[-34000000000000],"kwargs":{},"result":"-34.0 TB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[35000000000000000],"kwargs":{},"result":"35.0 PB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[-35000000000000000],"kwargs":{},"result":"-35.0 PB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[36000000000000000000],"kwargs":{},"result":"36.0 EB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[-36000000000000000000],"kwargs":{},"result":"-36.0 EB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[37000000000000000000000],"kwargs":{},"result":"37.0 ZB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[-37000000000000000000000],"kwargs":{},"result":"-37.0 ZB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[38000000000000000000000000],"kwargs":{},"result":"38.0 YB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[-38000000000000000000000000],"kwargs":{},"result":"-38.0 YB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[39000000000000000000000000000],"kwargs":{},"result":"39.0 RB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[-39000000000000000000000000000],"kwargs":{},"result":"-39.0 RB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[40000000000000000000000000000000],"kwargs":{},"result":"40.0 QB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[-40000000000000000000000000000000],"kwargs":{},"result":"-40.0 QB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[300,true],"kwargs":{},"result":"300 Bytes","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[-300,true],"kwargs":{},"result":"-300 Bytes","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[31744,true],"kwargs":{},"result":"31.0 KiB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[-31744,true],"kwargs":{},"result":"-31.0 KiB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[33554432,true],"kwargs":{},"result":"32.0 MiB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[-33554432,true],"kwargs":{},"result":"-32.0 MiB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[35433480192,true],"kwargs":{},"result":"33.0 GiB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[-35433480192,true],"kwargs":{},"result":"-33.0 GiB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[37383395344384,true],"kwargs":{},"result":"34.0 TiB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[-37383395344384,true],"kwargs":{},"result":"-34.0 TiB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[39406496739491840,true],"kwargs":{},"result":"35.0 PiB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[-39406496739491840,true],"kwargs":{},"result":"-35.0 PiB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[41505174165846491136,true],"kwargs":{},"result":"36.0 EiB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[-41505174165846491136,true],"kwargs":{},"result":"-36.0 EiB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[43681889966544218226688,true],"kwargs":{},"result":"37.0 ZiB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[-43681889966544218226688,true],"kwargs":{},"result":"-37.0 ZiB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[45939181145355908638834688,true],"kwargs":{},"result":"38.0 YiB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[-45939181145355908638834688,true],"kwargs":{},"result":"-38.0 YiB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[48279661532129830721065844736,true],"kwargs":{},"result":"39.0 RiB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[-48279661532129830721065844736,true],"kwargs":{},"result":"-39.0 RiB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[50706024009129176059868128215040,true],"kwargs":{},"result":"40.0 QiB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[-50706024009129176059868128215040,true],"kwargs":{},"result":"-40.0 QiB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[31000,true],"kwargs":{},"result":"30.3 KiB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[-31000,true],"kwargs":{},"result":"-30.3 KiB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[32000000,true],"kwargs":{},"result":"30.5 MiB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[-32000000,true],"kwargs":{},"result":"-30.5 MiB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[33000000000,true],"kwargs":{},"result":"30.7 GiB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[-33000000000,true],"kwargs":{},"result":"-30.7 GiB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[34000000000000,true],"kwargs":{},"result":"30.9 TiB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[-34000000000000,true],"kwargs":{},"result":"-30.9 TiB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[35000000000000000,true],"kwargs":{},"result":"31.1 PiB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[-35000000000000000,true],"kwargs":{},"result":"-31.1 PiB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[36000000000000000000,true],"kwargs":{},"result":"31.2 EiB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[-36000000000000000000,true],"kwargs":{},"result":"-31.2 EiB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[37000000000000000000000,true],"kwargs":{},"result":"31.3 ZiB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[-37000000000000000000000,true],"kwargs":{},"result":"-31.3 ZiB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[38000000000000000000000000,true],"kwargs":{},"result":"31.4 YiB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[-38000000000000000000000000,true],"kwargs":{},"result":"-31.4 YiB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[39000000000000000000000000000,true],"kwargs":{},"result":"31.5 RiB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[-39000000000000000000000000000,true],"kwargs":{},"result":"-31.5 RiB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[40000000000000000000000000000000,true],"kwargs":{},"result":"31.6 QiB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[-40000000000000000000000000000000,true],"kwargs":{},"result":"-31.6 QiB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[31000,false,true],"kwargs":{},"result":"30.3K","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[-31000,false,true],"kwargs":{},"result":"-30.3K","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[32000000,false,true],"kwargs":{},"result":"30.5M","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[-32000000,false,true],"kwargs":{},"result":"-30.5M","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[33000000000,false,true],"kwargs":{},"result":"30.7G","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[-33000000000,false,true],"kwargs":{},"result":"-30.7G","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[34000000000000,false,true],"kwargs":{},"result":"30.9T","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[-34000000000000,false,true],"kwargs":{},"result":"-30.9T","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[35000000000000000,false,true],"kwargs":{},"result":"31.1P","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[-35000000000000000,false,true],"kwargs":{},"result":"-31.1P","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[36000000000000000000,false,true],"kwargs":{},"result":"31.2E","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[-36000000000000000000,false,true],"kwargs":{},"result":"-31.2E","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[37000000000000000000000,false,true],"kwargs":{},"result":"31.3Z","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[-37000000000000000000000,false,true],"kwargs":{},"result":"-31.3Z","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[38000000000000000000000000,false,true],"kwargs":{},"result":"31.4Y","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[-38000000000000000000000000,false,true],"kwargs":{},"result":"-31.4Y","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[39000000000000000000000000000,false,true],"kwargs":{},"result":"31.5R","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[-39000000000000000000000000000,false,true],"kwargs":{},"result":"-31.5R","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[40000000000000000000000000000000,false,true],"kwargs":{},"result":"31.6Q","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[-40000000000000000000000000000000,false,true],"kwargs":{},"result":"-31.6Q","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[300,false,true],"kwargs":{},"result":"300B","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[-300,false,true],"kwargs":{},"result":"-300B","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[3000,false,true],"kwargs":{},"result":"2.9K","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[-3000,false,true],"kwargs":{},"result":"-2.9K","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[3000000,false,true],"kwargs":{},"result":"2.9M","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[-3000000,false,true],"kwargs":{},"result":"-2.9M","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[1024,false,true],"kwargs":{},"result":"1.0K","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[-1024,false,true],"kwargs":{},"result":"-1.0K","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[1,false,false],"kwargs":{},"result":"1 Byte","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[-1,false,false],"kwargs":{},"result":"-1 Byte","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[1.0,false,false],"kwargs":{},"result":"1 Byte","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":["-1.0",false,false],"kwargs":{},"result":"-1 Byte","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":["1",false,false],"kwargs":{},"result":"1 Byte","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":["-1",false,false],"kwargs":{},"result":"-1 Byte","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[3141592,false,false,"%.2f"],"kwargs":{},"result":"3.14 MB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[-3141592,false,false,"%.2f"],"kwargs":{},"result":"-3.14 MB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[3000,false,true,"%.3f"],"kwargs":{},"result":"2.930K","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[-3000,false,true,"%.3f"],"kwargs":{},"result":"-2.930K","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[3000000000,false,true,"%.0f"],"kwargs":{},"result":"3G","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[-3000000000,false,true,"%.0f"],"kwargs":{},"result":"-3G","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[3000000000000000000000000000,true,false,"%.3f"],"kwargs":{},"result":"2.423 RiB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[-3000000000000000000000000000,true,false,"%.3f"],"kwargs":{},"result":"-2.423 RiB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[1.123456789],"kwargs":{},"result":"1 Bytes","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":["-1.123456789"],"kwargs":{},"result":"-1 Bytes","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[1123.456789],"kwargs":{},"result":"1.1 kB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":["-1123.456789"],"kwargs":{},"result":"-1.1 kB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[1123456.789],"kwargs":{},"result":"1.1 MB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":["-1123456.789"],"kwargs":{},"result":"-1.1 MB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[1.123456789,false,true],"kwargs":{},"result":"1B","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":["-1.123456789",false,true],"kwargs":{},"result":"-1B","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[1123.456789,false,true],"kwargs":{},"result":"1.1K","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":["-1123.456789",false,true],"kwargs":{},"result":"-1.1K","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[1123456.789,false,true],"kwargs":{},"result":"1.1M","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":["-1123456.789",false,true],"kwargs":{},"result":"-1.1M","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[999999],"kwargs":{},"result":"1.0 MB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[-999999],"kwargs":{},"result":"-1.0 MB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[999999999],"kwargs":{},"result":"1.0 GB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[-999999999],"kwargs":{},"result":"-1.0 GB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[999999999999],"kwargs":{},"result":"1.0 TB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[-999999999999],"kwargs":{},"result":"-1.0 TB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[1048575,true],"kwargs":{},"result":"1.0 MiB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[-1048575,true],"kwargs":{},"result":"-1.0 MiB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[1073741823,true],"kwargs":{},"result":"1.0 GiB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[-1073741823,true],"kwargs":{},"result":"-1.0 GiB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[1048575,false,true],"kwargs":{},"result":"1.0M","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[-1048575,false,true],"kwargs":{},"result":"-1.0M","error":null,"state":null}
+{"fn":"humanize:natural_list","args":[["1","2","3"]],"kwargs":{},"result":"1, 2 and 3","error":null,"state":null}
+{"fn":"humanize:natural_list","args":[["one","two","three"]],"kwargs":{},"result":"one, two and three","error":null,"state":null}
+{"fn":"humanize:natural_list","args":[["one","two"]],"kwargs":{},"result":"one and two","error":null,"state":null}
+{"fn":"humanize:natural_list","args":[["one"]],"kwargs":{},"result":"one","error":null,"state":null}
+{"fn":"humanize:natural_list","args":[[]],"kwargs":{},"result":"","error":null,"state":null}
+{"fn":"humanize:natural_list","args":[[""]],"kwargs":{},"result":"","error":null,"state":null}
+{"fn":"humanize:natural_list","args":[[1,2,3]],"kwargs":{},"result":"1, 2 and 3","error":null,"state":null}
+{"fn":"humanize:natural_list","args":[[1,"two"]],"kwargs":{},"result":"1 and two","error":null,"state":null}
+{"fn":"humanize:natural_list","args":[["one","two","three"]],"kwargs":{},"result":"one, two and three","error":null,"state":null}
+{"fn":"humanize:natural_list","args":[["one","two"]],"kwargs":{},"result":"one and two","error":null,"state":null}
+{"fn":"humanize:natural_list","args":[["one"]],"kwargs":{},"result":"one","error":null,"state":null}
+{"fn":"humanize.number:apnumber","args":[0],"kwargs":{},"result":"zero","error":null,"state":null}
+{"fn":"humanize.number:apnumber","args":[5],"kwargs":{},"result":"five","error":null,"state":null}
+{"fn":"humanize.number:apnumber","args":[10],"kwargs":{},"result":"10","error":null,"state":null}
+{"fn":"humanize.number:apnumber","args":["7"],"kwargs":{},"result":"seven","error":null,"state":null}
+{"fn":"humanize.number:apnumber","args":["foo"],"kwargs":{},"result":"foo","error":null,"state":null}
+{"fn":"humanize.number:apnumber","args":[null],"kwargs":{},"result":"None","error":null,"state":null}
+{"fn":"humanize.number:clamp","args":[123.456],"kwargs":{},"result":"123.456","error":null,"state":null}
+{"fn":"humanize.number:clamp","args":[0.0001],"kwargs":{"floor":0.01},"result":"<0.01","error":null,"state":null}
+{"fn":"humanize.number:clamp","args":[0.99],"kwargs":{"format":"{:.0%}","ceil":0.99},"result":"99%","error":null,"state":null}
+{"fn":"humanize.number:clamp","args":[0.999],"kwargs":{"format":"{:.0%}","ceil":0.99},"result":">99%","error":null,"state":null}
+{"fn":"humanize.number:clamp","args":[null],"kwargs":{},"result":null,"error":null,"state":null}
+{"fn":"humanize.number:fractional","args":[0.3],"kwargs":{},"result":"3/10","error":null,"state":null}
+{"fn":"humanize.number:fractional","args":[1.3],"kwargs":{},"result":"1 3/10","error":null,"state":null}
+{"fn":"humanize.number:fractional","args":[0.3333333333333333],"kwargs":{},"result":"1/3","error":null,"state":null}
+{"fn":"humanize.number:fractional","args":[1],"kwargs":{},"result":"1","error":null,"state":null}
+{"fn":"humanize.number:fractional","args":["ten"],"kwargs":{},"result":"ten","error":null,"state":null}
+{"fn":"humanize.number:fractional","args":[null],"kwargs":{},"result":"None","error":null,"state":null}
+{"fn":"humanize.number:intcomma","args":[100],"kwargs":{},"result":"100","error":null,"state":null}
+{"fn":"humanize.number:intcomma","args":["1000"],"kwargs":{},"result":"1,000","error":null,"state":null}
+{"fn":"humanize.number:intcomma","args":[1000000],"kwargs":{},"result":"1,000,000","error":null,"state":null}
+{"fn":"humanize.number:intcomma","args":[1234567.25],"kwargs":{},"result":"1,234,567.25","error":null,"state":null}
+{"fn":"humanize.number:intcomma","args":[1234.5454545,2],"kwargs":{},"result":"1,234.55","error":null,"state":null}
+{"fn":"humanize.number:intcomma","args":[14308.4,1],"kwargs":{},"result":"14,308.4","error":null,"state":null}
+{"fn":"humanize.number:intcomma","args":["14308.40",1],"kwargs":{},"result":"14,308.4","error":null,"state":null}
+{"fn":"humanize.number:intcomma","args":[null],"kwargs":{},"result":"None","error":null,"state":null}
+{"fn":"humanize.number:intword","args":["100"],"kwargs":{},"result":"100","error":null,"state":null}
+{"fn":"humanize.number:intword","args":["12400"],"kwargs":{},"result":"12.4 thousand","error":null,"state":null}
+{"fn":"humanize.number:intword","args":["1000000"],"kwargs":{},"result":"1.0 million","error":null,"state":null}
+{"fn":"humanize.number:intword","args":[1200000000],"kwargs":{},"result":"1.2 billion","error":null,"state":null}
+{"fn":"humanize.number:intword","args":[8100000000000000000000000000000000],"kwargs":{},"result":"8.1 decillion","error":null,"state":null}
+{"fn":"humanize.number:intword","args":[null],"kwargs":{},"result":"None","error":null,"state":null}
+{"fn":"humanize.number:intword","args":["1234000","%0.3f"],"kwargs":{},"result":"1.234 million","error":null,"state":null}
+{"fn":"humanize.number:metric","args":[1500,"V"],"kwargs":{},"result":"1.50 kV","error":null,"state":null}
+{"fn":"humanize.number:metric","args":[200000000.0,"W"],"kwargs":{},"result":"200 MW","error":null,"state":null}
+{"fn":"humanize.number:metric","args":[0.00022,"F"],"kwargs":{},"result":"220 μF","error":null,"state":null}
+{"fn":"humanize.number:metric","args":[1e-14],"kwargs":{"precision":4},"result":"10.00 f","error":null,"state":null}
+{"fn":"humanize.number:metric","args":[123000],"kwargs":{},"result":"123 k","error":null,"state":null}
+{"fn":"humanize.number:metric","args":[1230000],"kwargs":{},"result":"1.23 M","error":null,"state":null}
+{"fn":"humanize.number:metric","args":[1e+40],"kwargs":{},"result":"1.00 x 10⁴⁰","error":null,"state":null}
+{"fn":"humanize.number:ordinal","args":[1],"kwargs":{},"result":"1st","error":null,"state":null}
+{"fn":"humanize.number:ordinal","args":[1002],"kwargs":{},"result":"1002nd","error":null,"state":null}
+{"fn":"humanize.number:ordinal","args":[103],"kwargs":{},"result":"103rd","error":null,"state":null}
+{"fn":"humanize.number:ordinal","args":[4],"kwargs":{},"result":"4th","error":null,"state":null}
+{"fn":"humanize.number:ordinal","args":[12],"kwargs":{},"result":"12th","error":null,"state":null}
+{"fn":"humanize.number:ordinal","args":[101],"kwargs":{},"result":"101st","error":null,"state":null}
+{"fn":"humanize.number:ordinal","args":[111],"kwargs":{},"result":"111th","error":null,"state":null}
+{"fn":"humanize.number:ordinal","args":["something else"],"kwargs":{},"result":"something else","error":null,"state":null}
+{"fn":"humanize.number:ordinal","args":[[1,2,3]],"kwargs":{},"result":"[1, 2, 3]","error":null,"state":null}
+{"fn":"humanize.number:scientific","args":[0.3],"kwargs":{},"result":"3.00 x 10⁻¹","error":null,"state":null}
+{"fn":"humanize.number:scientific","args":[500],"kwargs":{},"result":"5.00 x 10²","error":null,"state":null}
+{"fn":"humanize.number:scientific","args":[-1000],"kwargs":{},"result":"-1.00 x 10³","error":null,"state":null}
+{"fn":"humanize.number:scientific","args":[1000,1],"kwargs":{},"result":"1.0 x 10³","error":null,"state":null}
+{"fn":"humanize.number:scientific","args":[1000,3],"kwargs":{},"result":"1.000 x 10³","error":null,"state":null}
+{"fn":"humanize.number:scientific","args":["99"],"kwargs":{},"result":"9.90 x 10¹","error":null,"state":null}
+{"fn":"humanize.number:scientific","args":["foo"],"kwargs":{},"result":"foo","error":null,"state":null}
+{"fn":"humanize.number:scientific","args":[null],"kwargs":{},"result":"None","error":null,"state":null}
+{"fn":"humanize.filesize:naturalsize","args":[3000000],"kwargs":{},"result":"3.0 MB","error":null,"state":null}
+{"fn":"humanize.filesize:naturalsize","args":[300,false,true],"kwargs":{},"result":"300B","error":null,"state":null}
+{"fn":"humanize.filesize:naturalsize","args":[3000,false,true],"kwargs":{},"result":"2.9K","error":null,"state":null}
+{"fn":"humanize.filesize:naturalsize","args":[3000,false,true,"%.3f"],"kwargs":{},"result":"2.930K","error":null,"state":null}
+{"fn":"humanize.filesize:naturalsize","args":[3000,true],"kwargs":{},"result":"2.9 KiB","error":null,"state":null}
+{"fn":"humanize.filesize:naturalsize","args":[10000000000000000000000000000],"kwargs":{},"result":"10.0 RB","error":null,"state":null}
+{"fn":"humanize.filesize:naturalsize","args":[30000000000000000000000000000000000],"kwargs":{},"result":"30000.0 QB","error":null,"state":null}
+{"fn":"humanize.filesize:naturalsize","args":[-4096,true],"kwargs":{},"result":"-4.0 KiB","error":null,"state":null}
+{"fn":"humanize.lists:natural_list","args":[["one","two","three"]],"kwargs":{},"result":"one, two and three","error":null,"state":null}
+{"fn":"humanize.lists:natural_list","args":[["one","two"]],"kwargs":{},"result":"one and two","error":null,"state":null}
+{"fn":"humanize.lists:natural_list","args":[["one"]],"kwargs":{},"result":"one","error":null,"state":null}

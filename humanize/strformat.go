@@ -1,0 +1,221 @@
+package humanize
+
+// template.format(*args): Python's str.format with positional arguments only, following
+// CPython 3.12 (Objects/stringlib/unicode_format.h). Attribute and item access in a field
+// name works for the attributes numbers have (real, imag, numerator, denominator).
+
+import (
+	"math/big"
+	"strconv"
+	"strings"
+)
+
+// Unsupported is raised (as a panic value) for input the port does not handle.
+type Unsupported struct{ What string }
+
+func unsupported(what string) { panic(&Unsupported{What: what}) }
+
+type autoNumber struct {
+	state int // 0 unknown, 1 auto, 2 manual
+	next  int
+}
+
+func strFormat(template string, args []Value) string {
+	var an autoNumber
+	return buildString(template, args, &an, 2)
+}
+
+func buildString(template string, args []Value, an *autoNumber, depth int) string {
+	if depth <= 0 {
+		raise("ValueError", "Max string recursion exceeded")
+	}
+	rs := []rune(template)
+	var out strings.Builder
+	i := 0
+	for i < len(rs) {
+		c := rs[i]
+		if c == '}' {
+			if i+1 < len(rs) && rs[i+1] == '}' {
+				out.WriteByte('}')
+				i += 2
+				continue
+			}
+			raise("ValueError", "Single '}' encountered in format string")
+		}
+		if c != '{' {
+			out.WriteRune(c)
+			i++
+			continue
+		}
+		if i+1 < len(rs) && rs[i+1] == '{' {
+			out.WriteByte('{')
+			i += 2
+			continue
+		}
+		// A replacement field: find its end, counting nested braces.
+		start := i + 1
+		level := 1
+		j := start
+		for j < len(rs) && level > 0 {
+			switch rs[j] {
+			case '{':
+				level++
+			case '}':
+				level--
+			}
+			j++
+		}
+		if level > 0 {
+			if j >= len(rs) && start >= len(rs) {
+				raise("ValueError", "Single '{' encountered in format string")
+			}
+			raise("ValueError", "expected '}' before end of string")
+		}
+		field := rs[start : j-1]
+		i = j
+		out.WriteString(renderField(field, args, an, depth))
+	}
+	return out.String()
+}
+
+func renderField(field []rune, args []Value, an *autoNumber, depth int) string {
+	// field_name [! conversion] [: format_spec]; brackets in the name may hold ':' or '!'.
+	k := 0
+	bracket := false
+	for k < len(field) {
+		c := field[k]
+		if c == '[' {
+			bracket = true
+		} else if c == ']' {
+			bracket = false
+		} else if !bracket && (c == ':' || c == '!') {
+			break
+		}
+		k++
+	}
+	name := string(field[:k])
+	var conv rune
+	spec := ""
+	if k < len(field) {
+		if field[k] == '!' {
+			if k+1 >= len(field) {
+				raise("ValueError", "end of string while looking for conversion specifier")
+			}
+			conv = field[k+1]
+			if k+2 < len(field) {
+				if field[k+2] != ':' {
+					raise("ValueError", "expected ':' after conversion specifier")
+				}
+				spec = string(field[k+3:])
+			}
+		} else {
+			spec = string(field[k+1:])
+		}
+	}
+	first := name
+	restIdx := strings.IndexAny(name, ".[")
+	if restIdx >= 0 {
+		first = name[:restIdx]
+	}
+	var idx int
+	if first == "" {
+		if an.state == 2 {
+			raise("ValueError", "cannot switch from manual field specification to automatic field numbering")
+		}
+		an.state = 1
+		idx = an.next
+		an.next++
+	} else {
+		n, err := strconv.Atoi(first)
+		if err != nil || strings.ContainsAny(first, "+- ") {
+			raise("KeyError", "%s", reprStr(first))
+		}
+		if an.state == 1 {
+			raise("ValueError", "cannot switch from automatic field numbering to manual field specification")
+		}
+		an.state = 2
+		idx = n
+	}
+	if idx >= len(args) {
+		raise("IndexError", "Replacement index %d out of range for positional args tuple", idx)
+	}
+	v := args[idx]
+	if restIdx >= 0 {
+		v = fieldAccess(v, name[restIdx:])
+	}
+	switch conv {
+	case 0:
+	case 'r':
+		v = pyRepr(v)
+	case 's':
+		v = pyStr(v)
+	case 'a':
+		v = pyASCII(v)
+	default:
+		raise("ValueError", "Unknown conversion specifier %s", string(conv))
+	}
+	if strings.ContainsRune(spec, '{') {
+		spec = buildString(spec, args, an, depth-1)
+	}
+	return pyFormat(v, spec)
+}
+
+// fieldAccess applies the ".attr" and "[key]" parts of a field name to v.
+func fieldAccess(v Value, rest string) Value {
+	for rest != "" {
+		switch rest[0] {
+		case '.':
+			rest = rest[1:]
+			end := strings.IndexAny(rest, ".[")
+			if end < 0 {
+				end = len(rest)
+			}
+			attr := rest[:end]
+			rest = rest[end:]
+			if attr == "" {
+				raise("ValueError", "Empty attribute in format string")
+			}
+			v = getAttr(v, attr)
+		case '[':
+			end := strings.IndexByte(rest, ']')
+			if end < 0 {
+				raise("ValueError", "Missing ']' in format string")
+			}
+			key := rest[1:end]
+			rest = rest[end+1:]
+			if key == "" {
+				raise("ValueError", "Empty attribute in format string")
+			}
+			// Numbers are never subscriptable, and Python looks the item up before it
+			// reads what follows the ']'.
+			raise("TypeError", "'%s' object is not subscriptable", typeName(v))
+		default:
+			raise("ValueError", "Only '.' or '[' may follow ']' in format field specifier")
+		}
+	}
+	return v
+}
+
+func getAttr(v Value, attr string) Value {
+	switch x := v.(type) {
+	case bool, *big.Int:
+		n, _ := asBigInt(x)
+		switch attr {
+		case "real", "numerator":
+			return n
+		case "imag":
+			return big.NewInt(0)
+		case "denominator":
+			return big.NewInt(1)
+		}
+	case float64:
+		switch attr {
+		case "real":
+			return x
+		case "imag":
+			return 0.0
+		}
+	}
+	raise("AttributeError", "'%s' object has no attribute '%s'", typeName(v), attr)
+	return nil
+}

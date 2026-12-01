@@ -1,0 +1,4 @@
+/adapter
+/bin/
+*.test
+__pycache__/
