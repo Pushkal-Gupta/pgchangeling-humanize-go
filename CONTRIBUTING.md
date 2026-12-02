@@ -62,11 +62,13 @@ README), not typed by hand.
 
 ## How to work on an issue
 
-1. Comment on the issue to say you are taking it. If someone has already claimed it, or a
-   pull request for it is open, pick another one. For anything larger than a small fix,
-   open an issue first so the approach can be agreed.
-2. Make a branch from an up-to-date `main`, for example `git switch -c fix-42` for issue
-42.
+1. Pick an issue (the
+   [good first issues](https://github.com/Pushkal-Gupta/shapeshift-humanize-go/issues?q=is%3Aopen+label%3A%22good+first+issue%22)
+   are the place to start) and comment on it to say you are taking it. If someone has
+   already claimed it, or a pull request for it is open, pick another one. For anything
+   larger than a small fix, open an issue first so the approach can be agreed.
+2. Make a branch from an up-to-date `main`, for example `git switch -c fix-42` for
+   issue 42.
 3. Write the test first: a unit test that fails on `main`, or a call the replay shows
    differing. Watch it fail.
 4. Fix the port, then run the tests, the linters and every replay above.
@@ -94,10 +96,12 @@ that fails, fixes the code, and opens a draft pull request in your own fork, nev
 curl -fsSL https://pgremlin.com/install.sh | sh
 goblin init
 goblin app-create
-goblin learn . --repo Pushkal-Gupta/shapeshift-humanize-go
+goblin learn Pushkal-Gupta/shapeshift-humanize-go
 goblin fix Pushkal-Gupta/shapeshift-humanize-go#N
 ```
 
+Run these with your fork cloned under `~/Desktop` and an `upstream` remote pointing here;
+`goblin init` finds the clone there (pass `--scan <folder>` if it is elsewhere).
 `goblin app-create` makes your own bot, which can write only to your forks, and
 `goblin learn` drafts the policy pack that tells PGoblin how to build and test this
 repository; read the draft before the first run. pgremlin leaves claimed issues alone, so
