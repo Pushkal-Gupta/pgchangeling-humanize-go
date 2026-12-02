@@ -13,9 +13,34 @@ The sibling examples are
 TypeScript) and [shapeshift-inflection](https://github.com/Pushkal-Gupta/shapeshift-inflection)
 (Python to Rust).
 
+## Use it
+
+You need Go 1.22 or later and a C compiler (the port uses cgo for three C math
+functions, see below). Add the module to your project:
+
+```sh
+go get github.com/Pushkal-Gupta/shapeshift-humanize-go@v0.1.0
+```
+
+```go
+import "github.com/Pushkal-Gupta/shapeshift-humanize-go/humanize"
+
+s, _ := humanize.Intcomma(humanize.Int(1234567), nil)                  // "1,234,567"
+s, _ = humanize.Intword(humanize.Int(1_200_000_000), "%.1f")           // "1.2 billion"
+s, _ = humanize.Naturalsize(humanize.Int(3000), true, false, "%.1f")   // "2.9 KiB"
+s, _ = humanize.Ordinal("103")                                         // "103rd"
+s, _ = humanize.NaturalList([]humanize.Value{"one", "two", "three"})   // "one, two and three"
+```
+
+These lines are checked by `go test` (`humanize/example_test.go`). Each function takes
+the same arguments as its Python original and returns the text or the error the original
+would raise; `humanize.Call(name, args, kwargs)` calls any ported function by its Python
+name. The port's page on the Shapeshift site, with its match rate and how to replay the
+tapes, is <https://shapeshift.pgremlin.com/ports/humanize-go>.
+
 ## Quick start
 
-You need Go 1.22 or later and a C compiler (for cgo).
+To work on the port, you need Go 1.22 or later and a C compiler (for cgo).
 
 ```sh
 git clone https://github.com/Pushkal-Gupta/shapeshift-humanize-go
@@ -164,6 +189,7 @@ humanize/libm.go           C log, log10 and pow through cgo
 humanize/unicode_tables.go digits, whitespace and printable characters, Unicode 15.0
 humanize/call.go           Call(fn, args, kwargs) and the typed Go functions
 humanize/tape_test.go      replays every tape in shadow/
+humanize/example_test.go   the examples in "Use it"
 cmd/adapter/               the JSON-lines program the replay talks to
 shadow/                    the recorded tapes
 fuzz/                      the generators that recorded the random and edge tapes
