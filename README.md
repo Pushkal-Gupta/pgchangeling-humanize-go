@@ -154,6 +154,13 @@ Replay with `goblin shapeshift replay <tape> -- ./adapter` after
 `{"fn", "args", "kwargs"}`, and answers one line: `{"result": ...}`,
 `{"error": "<Python exception type>"}`, or `{"unsupported": true}`.
 
+## Contributing
+
+[CONTRIBUTING.md](CONTRIBUTING.md) has the setup, the replay and the counts a change must
+keep, [AGENTS.md](AGENTS.md) the instructions and AI policy for coding agents,
+[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) the code of conduct, and
+[SECURITY.md](SECURITY.md) how to report a vulnerability.
+
 ## Licence
 
 humanize is distributed under the MIT licence, copyright (c) 2010-2020 Jason Moiron and
