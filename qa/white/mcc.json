@@ -1,0 +1,826 @@
+{
+  "decisions": [
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "humanize:ordinal@L134d0",
+      "line": 134,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "not math.isfinite(float(value))"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 1,
+      "id": "humanize:ordinal@L139d1",
+      "line": 139,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "gender == 'male'"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 2,
+      "id": "humanize:ordinal@L140d2",
+      "line": 140,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "value % 100 in (11, 12, 13)"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "humanize:intcomma@L183d0",
+      "line": 183,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "isinstance(value, str)"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 1,
+      "id": "humanize:intcomma@L185d1",
+      "line": 185,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "not math.isfinite(float(value))"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 2,
+      "id": "humanize:intcomma@L187d2",
+      "line": 187,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "'.' in value"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 3,
+      "id": "humanize:intcomma@L191d3",
+      "line": 191,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "not isinstance(value, int)"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 4,
+      "id": "humanize:intcomma@L192d4",
+      "line": 192,
+      "missing": [
+        "F"
+      ],
+      "required": true,
+      "seen": [
+        "T"
+      ],
+      "text": "not math.isfinite(float(value))"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 5,
+      "id": "humanize:intcomma@L198d5",
+      "line": 198,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "ndigits is not None"
+    },
+    {
+      "combinations": [
+        "FF",
+        "FT",
+        "T-"
+      ],
+      "conditions": 2,
+      "decision": 6,
+      "id": "humanize:intcomma@L202d6",
+      "line": 202,
+      "missing": [
+        "FT",
+        "T-"
+      ],
+      "required": true,
+      "seen": [
+        "FF"
+      ],
+      "text": "thousands_sep != ',' or decimal_sep != '.'"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "humanize:intword@L262d0",
+      "line": 262,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "not math.isfinite(float(value))"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 1,
+      "id": "humanize:intword@L268d1",
+      "line": 268,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "value < 0"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 2,
+      "id": "humanize:intword@L274d2",
+      "line": 274,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "value < powers[0]"
+    },
+    {
+      "combinations": [
+        "FF",
+        "FT",
+        "T-"
+      ],
+      "conditions": 2,
+      "decision": 3,
+      "id": "humanize:intword@L286d3",
+      "line": 286,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "FF",
+        "FT",
+        "T-"
+      ],
+      "text": "not largest_ordinal and rounded_value == powers[ordinal + 1] // power"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "humanize:apnumber@L333d0",
+      "line": 333,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "not math.isfinite(float(value))"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 1,
+      "id": "humanize:apnumber@L338d1",
+      "line": 338,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "not 0 <= value < 10"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "humanize:fractional@L386d0",
+      "line": 386,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "not math.isfinite(number)"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 1,
+      "id": "humanize:fractional@L396d1",
+      "line": 396,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "denominator == 1"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 2,
+      "id": "humanize:fractional@L403d2",
+      "line": 403,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "not whole_number"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "humanize:scientific@L449d0",
+      "line": 449,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "not math.isfinite(value)"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "humanize:clamp@L511d0",
+      "line": 511,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "value is None"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 1,
+      "id": "humanize:clamp@L514d1",
+      "line": 514,
+      "missing": [
+        "F"
+      ],
+      "required": true,
+      "seen": [
+        "T"
+      ],
+      "text": "not math.isfinite(value)"
+    },
+    {
+      "combinations": [
+        "F-",
+        "TF",
+        "TT"
+      ],
+      "conditions": 2,
+      "decision": 2,
+      "id": "humanize:clamp@L517d2",
+      "line": 517,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F-",
+        "TF",
+        "TT"
+      ],
+      "text": "floor is not None and value < floor"
+    },
+    {
+      "combinations": [
+        "F-",
+        "TF",
+        "TT"
+      ],
+      "conditions": 2,
+      "decision": 3,
+      "id": "humanize:clamp@L520d3",
+      "line": 520,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F-",
+        "TF",
+        "TT"
+      ],
+      "text": "ceil is not None and value > ceil"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 4,
+      "id": "humanize:clamp@L526d4",
+      "line": 526,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "isinstance(format, str)"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 5,
+      "id": "humanize:clamp@L529d5",
+      "line": 529,
+      "missing": [
+        "T"
+      ],
+      "required": true,
+      "seen": [
+        "F"
+      ],
+      "text": "callable(format)"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "humanize:metric@L585d0",
+      "line": 585,
+      "missing": [
+        "F"
+      ],
+      "required": true,
+      "seen": [
+        "T"
+      ],
+      "text": "not math.isfinite(value)"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 1,
+      "id": "humanize:metric@L587d1",
+      "line": 587,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "value != 0"
+    },
+    {
+      "combinations": [
+        "FF",
+        "FT",
+        "T-"
+      ],
+      "conditions": 2,
+      "decision": 2,
+      "id": "humanize:metric@L589d2",
+      "line": 589,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "FF",
+        "FT",
+        "T-"
+      ],
+      "text": "exponent >= 33 or exponent < -30"
+    },
+    {
+      "combinations": [
+        "F-",
+        "TF",
+        "TT"
+      ],
+      "conditions": 2,
+      "decision": 3,
+      "id": "humanize:metric@L596d3",
+      "line": 596,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F-",
+        "TF",
+        "TT"
+      ],
+      "text": "exponent < 30 and round(abs(value), digits) >= 10 ** (exponent % 3 + 1)"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 4,
+      "id": "humanize:metric@L602d4",
+      "line": 602,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "exponent >= 3"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 5,
+      "id": "humanize:metric@L604d5",
+      "line": 604,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "exponent < 0"
+    },
+    {
+      "combinations": [
+        "FF-",
+        "FTF",
+        "FTT",
+        "T-F",
+        "T-T"
+      ],
+      "conditions": 3,
+      "decision": 6,
+      "id": "humanize:metric@L609d6",
+      "line": 609,
+      "missing": [
+        "FTT"
+      ],
+      "required": true,
+      "seen": [
+        "FF-",
+        "FTF",
+        "T-F",
+        "T-T"
+      ],
+      "text": "not (unit or ordinal_) or unit in ('\u00b0', '\u2032', '\u2033')"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "humanize:naturalsize@L83d0",
+      "line": 83,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "gnu"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 1,
+      "id": "humanize:naturalsize@L85d1",
+      "line": 85,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "binary"
+    },
+    {
+      "combinations": [
+        "FF",
+        "FT",
+        "T-"
+      ],
+      "conditions": 2,
+      "decision": 2,
+      "id": "humanize:naturalsize@L90d2",
+      "line": 90,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "FF",
+        "FT",
+        "T-"
+      ],
+      "text": "gnu or binary"
+    },
+    {
+      "combinations": [
+        "F-",
+        "TF",
+        "TT"
+      ],
+      "conditions": 2,
+      "decision": 3,
+      "id": "humanize:naturalsize@L94d3",
+      "line": 94,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F-",
+        "TF",
+        "TT"
+      ],
+      "text": "abs_bytes == 1 and (not gnu)"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 4,
+      "id": "humanize:naturalsize@L97d4",
+      "line": 97,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "abs_bytes < base"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 5,
+      "id": "humanize:naturalsize@L98d5",
+      "line": 98,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "gnu"
+    },
+    {
+      "combinations": [
+        "F-",
+        "TF",
+        "TT"
+      ],
+      "conditions": 2,
+      "decision": 6,
+      "id": "humanize:naturalsize@L107d6",
+      "line": 107,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F-",
+        "TF",
+        "TT"
+      ],
+      "text": "exp < len(suffix) and abs(float(format % (abs_bytes / base ** exp))) >= base"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 7,
+      "id": "humanize:naturalsize@L109d7",
+      "line": 109,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "gnu"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 0,
+      "id": "humanize:natural_list@L33d0",
+      "line": 33,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "not item_list"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 1,
+      "id": "humanize:natural_list@L35d1",
+      "line": 35,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "len(item_list) == 1"
+    },
+    {
+      "combinations": [
+        "F",
+        "T"
+      ],
+      "conditions": 1,
+      "decision": 2,
+      "id": "humanize:natural_list@L37d2",
+      "line": 37,
+      "missing": [],
+      "required": true,
+      "seen": [
+        "F",
+        "T"
+      ],
+      "text": "len(item_list) == 2"
+    }
+  ],
+  "unreached": [
+    {
+      "decision": "not math.isfinite(float(value))",
+      "id": "humanize:intcomma@L192d4:F",
+      "reason": "Needs a float infinity or NaN as the argument, which a JSON tape cannot carry; the strings 'inf' and 'nan' are on the tapes but take other branches, and the port's float path for them is checked through those strings.",
+      "vector": "F"
+    },
+    {
+      "decision": "thousands_sep != ',' or decimal_sep != '.'",
+      "id": "humanize:intcomma@L202d6:FT",
+      "reason": "Runs only when humanize.i18n.activate() has set a locale whose separators are not ',' and '.'; the port has the English locale only and does not port activate(), so no call can reach it.",
+      "vector": "FT"
+    },
+    {
+      "decision": "thousands_sep != ',' or decimal_sep != '.'",
+      "id": "humanize:intcomma@L202d6:T-",
+      "reason": "Runs only when humanize.i18n.activate() has set a locale whose separators are not ',' and '.'; the port has the English locale only and does not port activate(), so no call can reach it.",
+      "vector": "T-"
+    },
+    {
+      "decision": "not math.isfinite(value)",
+      "id": "humanize:clamp@L514d1:F",
+      "reason": "Needs a float infinity or NaN as the argument, which a JSON tape cannot carry; the strings 'inf' and 'nan' are on the tapes but take other branches, and the port's float path for them is checked through those strings.",
+      "vector": "F"
+    },
+    {
+      "decision": "callable(format)",
+      "id": "humanize:clamp@L529d5:T",
+      "reason": "Needs a Python function as clamp's format, which a JSON tape cannot carry; the port takes format strings only.",
+      "vector": "T"
+    },
+    {
+      "decision": "not math.isfinite(value)",
+      "id": "humanize:metric@L585d0:F",
+      "reason": "Needs a float infinity or NaN as the argument, which a JSON tape cannot carry; the strings 'inf' and 'nan' are on the tapes but take other branches, and the port's float path for them is checked through those strings.",
+      "vector": "F"
+    },
+    {
+      "decision": "not (unit or ordinal_) or unit in ('\u00b0', '\u2032', '\u2033')",
+      "id": "humanize:metric@L609d6:FTT",
+      "reason": "Infeasible: the vector needs unit falsy and unit in ('\u00b0', '\u2032', '\u2033') at once, and none of those strings is falsy.",
+      "vector": "FTT"
+    }
+  ]
+}

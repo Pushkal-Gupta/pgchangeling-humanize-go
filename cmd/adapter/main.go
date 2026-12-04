@@ -1,4 +1,4 @@
-// Command adapter is the JSON-lines program the Shapeshifter replay talks to: one request
+// Command adapter is the JSON-lines program the PGchangeling replay talks to: one request
 // per line on stdin, {"fn", "args", "kwargs"}, one answer per line on stdout:
 // {"result": ...}, {"error": "<Python exception type>"} or {"unsupported": true}.
 package main
@@ -10,7 +10,7 @@ import (
 	"errors"
 	"os"
 
-	"github.com/Pushkal-Gupta/shapeshift-humanize-go/humanize"
+	"github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize"
 )
 
 func main() {

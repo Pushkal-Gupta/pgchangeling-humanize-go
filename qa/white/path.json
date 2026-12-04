@@ -1,0 +1,374 @@
+{
+  "functions": [
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L131 -> L133 -> L134 -> L136 -> L139 -> L140 -> L141 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L131 -> L133 -> L134 -> L138 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P3",
+          "path": "entry -> L131 -> L133 -> L134 -> L135 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 3662,
+      "complexity": 3,
+      "target": "humanize:ordinal",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L178 -> L180 -> L181 -> L182 -> L183 -> L191 -> L198 -> L201 -> L202 -> L204 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L178 -> L180 -> L181 -> L182 -> L183 -> L191 -> L192 -> L194 -> L198 -> L201 -> L202 -> L204 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P3",
+          "path": "entry -> L178 -> L180 -> L181 -> L182 -> L183 -> L184 -> L185 -> L187 -> L190 -> L198 -> L201 -> L202 -> L204 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P4",
+          "path": "entry -> L178 -> L180 -> L181 -> L182 -> L183 -> L191 -> L198 -> L199 -> L202 -> L204 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P5",
+          "path": "entry -> L178 -> L180 -> L181 -> L182 -> L183 -> L184 -> L185 -> L196 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P6",
+          "path": "entry -> L178 -> L180 -> L181 -> L182 -> L183 -> L184 -> L185 -> L187 -> L188 -> L198 -> L201 -> L202 -> L204 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P7",
+          "path": "entry -> L178 -> L180 -> L181 -> L182 -> L183 -> L184 -> L185 -> L186 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P8",
+          "path": "entry -> L178 -> L180 -> L181 -> L182 -> L183 -> L191 -> L192 -> L196 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P9",
+          "path": "entry -> L178 -> L180 -> L181 -> L182 -> L183 -> L184 -> L185 -> L187 -> L190 -> L196 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 3774,
+      "complexity": 9,
+      "target": "humanize:intcomma",
+      "unmapped_calls": 661
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L259 -> L261 -> L262 -> L264 -> L268 -> L272 -> L274 -> L275 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L259 -> L261 -> L262 -> L264 -> L268 -> L272 -> L274 -> L277 -> L278 -> L281 -> L282 -> L283 -> L284 -> L286 -> L295 -> L296 -> L297 -> L298 -> L299 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P3",
+          "path": "entry -> L259 -> L261 -> L262 -> L264 -> L268 -> L272 -> L274 -> L277 -> L278 -> L281 -> L282 -> L283 -> L284 -> L286 -> L292 -> L293 -> L295 -> L296 -> L297 -> L298 -> L299 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P4",
+          "path": "entry -> L259 -> L261 -> L262 -> L264 -> L268 -> L269 -> L270 -> L274 -> L275 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P5",
+          "path": "entry -> L259 -> L261 -> L262 -> L266 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P6",
+          "path": "entry -> L259 -> L261 -> L262 -> L264 -> L266 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 3999,
+      "complexity": 6,
+      "target": "humanize:intword",
+      "unmapped_calls": 837
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L330 -> L332 -> L333 -> L335 -> L338 -> L340 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L330 -> L332 -> L333 -> L335 -> L338 -> L339 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P3",
+          "path": "entry -> L330 -> L332 -> L333 -> L337 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P4",
+          "path": "entry -> L330 -> L332 -> L333 -> L334 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 3376,
+      "complexity": 4,
+      "target": "humanize:apnumber",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L382 -> L384 -> L385 -> L386 -> L390 -> L392 -> L393 -> L394 -> L395 -> L396 -> L401 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L382 -> L384 -> L385 -> L386 -> L390 -> L392 -> L393 -> L394 -> L395 -> L396 -> L403 -> L404 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P3",
+          "path": "entry -> L382 -> L384 -> L385 -> L389 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P4",
+          "path": "entry -> L382 -> L384 -> L385 -> L386 -> L390 -> L392 -> L393 -> L394 -> L395 -> L396 -> L403 -> L411 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P5",
+          "path": "entry -> L382 -> L384 -> L385 -> L386 -> L387 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 3461,
+      "complexity": 5,
+      "target": "humanize:fractional",
+      "unmapped_calls": 0
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L445 -> L447 -> L448 -> L449 -> L453 -> L454 -> L455 -> L458 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L445 -> L447 -> L448 -> L452 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P3",
+          "path": "entry -> L445 -> L447 -> L448 -> L449 -> L450 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 4331,
+      "complexity": 3,
+      "target": "humanize:scientific",
+      "unmapped_calls": 662
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L509 -> L511 -> L514 -> L517 -> L520 -> L524 -> L526 -> L527 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L509 -> L511 -> L514 -> L517 -> L520 -> L524 -> L526 -> L529 -> L532 -> L536 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P3",
+          "path": "entry -> L509 -> L511 -> L514 -> L517 -> L518 -> L519 -> L526 -> L527 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P4",
+          "path": "entry -> L509 -> L511 -> L514 -> L517 -> L520 -> L521 -> L522 -> L526 -> L527 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P5",
+          "path": "entry -> L509 -> L511 -> L512 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P6",
+          "path": "entry -> L509 -> L511 -> L514 -> L517 -> L518 -> L519 -> L526 -> L529 -> L530 -> exit",
+          "taken": false
+        },
+        {
+          "id": "P7",
+          "path": "entry -> L509 -> L511 -> L514 -> L515 -> exit",
+          "taken": false
+        }
+      ],
+      "calls": 17856,
+      "complexity": 7,
+      "target": "humanize:clamp",
+      "unmapped_calls": 8522
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L583 -> L585 -> L587 -> L589 -> L592 -> L593 -> L594 -> L596 -> L602 -> L604 -> L607 -> L608 -> L609 -> L610 -> L614 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L583 -> L585 -> L587 -> L589 -> L592 -> L593 -> L594 -> L596 -> L597 -> L598 -> L599 -> L600 -> L602 -> L603 -> L608 -> L609 -> L612 -> L614 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P3",
+          "path": "entry -> L583 -> L585 -> L587 -> L589 -> L592 -> L593 -> L594 -> L596 -> L602 -> L603 -> L608 -> L609 -> L612 -> L614 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P4",
+          "path": "entry -> L583 -> L585 -> L587 -> L589 -> L590 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P5",
+          "path": "entry -> L583 -> L585 -> L587 -> L589 -> L592 -> L593 -> L594 -> L596 -> L602 -> L604 -> L605 -> L608 -> L609 -> L612 -> L614 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P6",
+          "path": "entry -> L583 -> L585 -> L587 -> L589 -> L592 -> L593 -> L594 -> L596 -> L602 -> L603 -> L608 -> L609 -> L610 -> L614 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P7",
+          "path": "entry -> L583 -> L585 -> L586 -> exit",
+          "taken": false
+        }
+      ],
+      "calls": 5733,
+      "complexity": 7,
+      "target": "humanize:metric",
+      "unmapped_calls": 357
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L83 -> L85 -> L88 -> L90 -> L91 -> L92 -> L94 -> L97 -> L98 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L83 -> L85 -> L88 -> L90 -> L91 -> L92 -> L94 -> L95 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P3",
+          "path": "entry -> L83 -> L85 -> L88 -> L90 -> L91 -> L92 -> L94 -> L97 -> L100 -> L102 -> L107 -> L109 -> L110 -> L111 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P4",
+          "path": "entry -> L83 -> L85 -> L88 -> L90 -> L91 -> L92 -> L94 -> L97 -> L100 -> L102 -> L107 -> L108 -> L109 -> L110 -> L111 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P5",
+          "path": "entry -> L83 -> L84 -> L90 -> L91 -> L92 -> L94 -> L97 -> L98 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P6",
+          "path": "entry -> L83 -> L85 -> L86 -> L90 -> L91 -> L92 -> L94 -> L97 -> L100 -> L102 -> L107 -> L109 -> L110 -> L111 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 4979,
+      "complexity": 6,
+      "target": "humanize:naturalsize",
+      "unmapped_calls": 997
+    },
+    {
+      "basis": [
+        {
+          "id": "P1",
+          "path": "entry -> L32 -> L33 -> L34 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P2",
+          "path": "entry -> L32 -> L33 -> L35 -> L36 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P3",
+          "path": "entry -> L32 -> L33 -> L35 -> L37 -> L40 -> exit",
+          "taken": true
+        },
+        {
+          "id": "P4",
+          "path": "entry -> L32 -> L33 -> L35 -> L37 -> L38 -> exit",
+          "taken": true
+        }
+      ],
+      "calls": 3366,
+      "complexity": 4,
+      "target": "humanize:natural_list",
+      "unmapped_calls": 206
+    }
+  ],
+  "unreached": [
+    {
+      "id": "humanize:clamp#P6",
+      "path": "entry -> L509 -> L511 -> L514 -> L517 -> L518 -> L519 -> L526 -> L529 -> L530 -> exit",
+      "reason": "Needs a Python function as clamp's format, which a JSON tape cannot carry; the port takes format strings only.",
+      "target": "humanize:clamp"
+    },
+    {
+      "id": "humanize:clamp#P7",
+      "path": "entry -> L509 -> L511 -> L514 -> L515 -> exit",
+      "reason": "Needs a float infinity or NaN as the argument, which a JSON tape cannot carry; the strings 'inf' and 'nan' are on the tapes but take other branches, and the port's float path for them is checked through those strings.",
+      "target": "humanize:clamp"
+    },
+    {
+      "id": "humanize:metric#P7",
+      "path": "entry -> L583 -> L585 -> L586 -> exit",
+      "reason": "Needs a float infinity or NaN as the argument, which a JSON tape cannot carry; the strings 'inf' and 'nan' are on the tapes but take other branches, and the port's float path for them is checked through those strings.",
+      "target": "humanize:metric"
+    }
+  ]
+}

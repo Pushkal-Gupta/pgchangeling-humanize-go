@@ -1,17 +1,25 @@
-# shapeshift-humanize-go
+# pgchangeling-humanize-go
 
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE)
 
 A Go port of the number, file size and list functions of the Python package
 [humanize](https://pypi.org/project/humanize/) 4.17.0 (tag `4.17.0`, commit `a950045`),
-proved by replaying 42,962 calls recorded from the Python original. It uses the Go
-standard library only, plus cgo for three C math functions. It is a worked example of the
-Shapeshifter replay in PGoblin ([pgremlin.com](https://pgremlin.com)): record what the old
-code really did, replay it on the new code, fix the biggest group of differences, repeat.
-The sibling examples are
-[shapeshift-semver-ts](https://github.com/Pushkal-Gupta/shapeshift-semver-ts) (Python to
-TypeScript) and [shapeshift-inflection](https://github.com/Pushkal-Gupta/shapeshift-inflection)
+proved by replaying 43,315 calls recorded from the Python original. It uses the Go
+standard library only, plus cgo for three C math functions. It is a worked example of
+[PGchangeling](https://github.com/Pushkal-Gupta/pgchangeling), the replay tool used by
+[pgremlin](https://pgremlin.com): record what the old code really did, replay it on the
+new code, fix the biggest group of differences, repeat. The sibling examples are
+[pgchangeling-timeparse-go](https://github.com/Pushkal-Gupta/pgchangeling-timeparse-go)
+(Python to Go),
+[pgchangeling-semver-ts](https://github.com/Pushkal-Gupta/pgchangeling-semver-ts) (Python
+to TypeScript) and
+[pgchangeling-inflection](https://github.com/Pushkal-Gupta/pgchangeling-inflection)
 (Python to Rust).
+
+**The module moved at v0.2.0.** Its path is now
+`github.com/Pushkal-Gupta/pgchangeling-humanize-go`; v0.1.0 was published as
+`github.com/Pushkal-Gupta/shapeshift-humanize-go`. Update the import path when you upgrade;
+the port's answers did not change. [CHANGELOG.md](CHANGELOG.md) has the details.
 
 ## Use it
 
@@ -19,11 +27,11 @@ You need Go 1.22 or later and a C compiler (the port uses cgo for three C math
 functions, see below). Add the module to your project:
 
 ```sh
-go get github.com/Pushkal-Gupta/shapeshift-humanize-go@v0.1.0
+go get github.com/Pushkal-Gupta/pgchangeling-humanize-go@v0.2.0
 ```
 
 ```go
-import "github.com/Pushkal-Gupta/shapeshift-humanize-go/humanize"
+import "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize"
 
 s, _ := humanize.Intcomma(humanize.Int(1234567), nil)                  // "1,234,567"
 s, _ = humanize.Intword(humanize.Int(1_200_000_000), "%.1f")           // "1.2 billion"
@@ -35,22 +43,22 @@ s, _ = humanize.NaturalList([]humanize.Value{"one", "two", "three"})   // "one, 
 These lines are checked by `go test` (`humanize/example_test.go`). Each function takes
 the same arguments as its Python original and returns the text or the error the original
 would raise; `humanize.Call(name, args, kwargs)` calls any ported function by its Python
-name. The port's page on the Shapeshift site, with its match rate and how to replay the
-tapes, is <https://shapeshift.pgremlin.com/ports/humanize-go>.
+name. The port's page, with its match rate and how to replay the tapes, is
+<https://changeling.pgremlin.com/ports/humanize-go>.
 
 ## Quick start
 
 To work on the port, you need Go 1.22 or later and a C compiler (for cgo).
 
 ```sh
-git clone https://github.com/Pushkal-Gupta/shapeshift-humanize-go
-cd shapeshift-humanize-go
-go test ./...
+git clone https://github.com/Pushkal-Gupta/pgchangeling-humanize-go
+cd pgchangeling-humanize-go
+./verify.sh
 ```
 
-`go test ./...` runs the unit tests and replays every tape in `shadow/`, with no other
-tool needed. Add `-v` to see the count for each tape. `gofmt -l .` prints nothing and
-`go vet ./...` passes on `main`.
+`./verify.sh` runs `gofmt` and `go vet`, builds the adapter, and runs `go test ./...`,
+which runs the unit tests, replays every tape in `shadow/` and checks each tape's SHA-256
+and call count against `shadow/verification.json`, with no other tool needed.
 
 ## What was ported
 
@@ -84,49 +92,125 @@ near a power of ten a last-bit difference changes the answer, so the port calls 
 C functions. The results match Python on the same platform; on another C library they
 may not.
 
-## How the port is proved
+## Proof
 
 A tape is a file of calls recorded from the original Python library while it ran: each
 line holds one call with its arguments and either its result or the name of the exception
 it raised. Replaying a tape sends every call to the port, through a small adapter program,
-and compares the answers. A call matches when the port gives the same result, or raises
-the same exception type. The tapes are the specification: when the port and the original
-disagree, the original's recorded answer is the right one.
+and compares the answers. The tapes are the specification: when the port and the original
+disagree, the original's recorded answer is the right one. Everything below is recorded in
+[`shadow/verification.json`](shadow/verification.json), and one command checks it:
 
-All four tapes were recorded from humanize 4.17.0 on Python 3.12.3. Replayed today:
+```sh
+./verify.sh
+```
+
+`./verify.sh --pgchangeling` also replays every tape with PGchangeling
+(`pip install pgchangeling`), which groups any calls that differ, and checks the manifest
+with it.
+
+### Known divergences
+
+None on the tapes. The port and the original differ only where no tape can look; see
+[What the tapes do not cover](#what-the-tapes-do-not-cover).
+
+### Tapes
+
+All four tapes were recorded from humanize 4.17.0 on Python 3.12.3. Replayed with
+`go test`, and again with `pgchangeling replay`:
 
 | Tape | Calls | Where the calls came from | Match |
 |---|---|---|---|
 | `shadow/suite.jsonl` | 475 | humanize's own tests for these functions and the examples in their docstrings | 475 of 475 |
 | `shadow/random.jsonl` | 4,000 | `fuzz/gen_tape.py`, seed 20261202: 400 calls per function, with huge ints, floats across the whole exponent range, numeric strings with signs, spaces, separators and non-ASCII digits, malformed strings, None, booleans, lists, dicts and random format strings | 4,000 of 4,000 |
-| `shadow/edge.jsonl` | 18,505 | `fuzz/edge_tape.py`: 3,000 format specifications on `clamp()` crossed with awkward values, 54 printf formats on `intword()` and `naturalsize()`, `metric()` and `fractional()` at rounding boundaries, text that `repr()` must escape, and characters Unicode added after 15.0 | 18,505 of 18,505 |
+| `shadow/edge.jsonl` | 18,858 | `fuzz/edge_tape.py`: 3,000 format specifications on `clamp()` crossed with awkward values, 54 printf formats on `intword()` and `naturalsize()`, `metric()` and `fractional()` at rounding boundaries, text that `repr()` must escape, and characters Unicode added after 15.0; then 353 calls added after the mutation check (below) | 18,858 of 18,858 |
 | `shadow/holdout.jsonl` | 19,982 | the random generator, seed 7, 2,000 calls per function, recorded after the port matched the other tapes and never used to change anything | 19,982 of 19,982 |
 
-In the original, 7,486 of the edge calls, 355 of the random calls and 1,765 of the holdout
-calls end in an exception, mostly from bad format strings; those count only when the port
-raises the same exception type.
+In the original, 7,594 of the edge calls, 355 of the random calls and 1,765 of the holdout
+calls end in an exception, mostly from bad format strings. The first 18,505 lines of the
+edge tape are the edge tape of v0.1.0, byte for byte.
 
-To rerun the replay, `go test ./...` is enough. PGoblin's replay gives the same counts and
-also groups the calls that differ:
+### Comparison rules
 
-```sh
-curl -fsSL https://pgremlin.com/install.sh | sh
-go build -o adapter ./cmd/adapter
-goblin shapeshift replay shadow/suite.jsonl -- ./adapter
-goblin shapeshift replay shadow/random.jsonl -- ./adapter
-goblin shapeshift replay shadow/edge.jsonl -- ./adapter
-goblin shapeshift replay shadow/holdout.jsonl -- ./adapter
-```
+- Every ported function returns text, or None. `go test` and `pgchangeling replay` both
+  compare the text exactly.
+- An exception matches when the port raises the same Python exception type; the message
+  is not compared.
+- A call the port does not support answers `unsupported`, which never matches.
 
-Add `--out report.json` for the full list of calls that differ. The adapter reads one JSON
-request per line, `{"fn", "args", "kwargs"}`, and answers one line: `{"result": ...}`,
-`{"error": "<Python exception type>"}`, or `{"unsupported": true}`.
+### Coverage of the original
 
-A replay that always passes proves little, so five one-line faults were put into the port
-and replayed. Four were caught, some by only a few calls; the fifth, breaking ties in
-`Fraction.limit_denominator` the other way, changed nothing on any tape, and a search
-found no float input where it would. A clean replay is evidence, not a guarantee.
-[LOG.md](LOG.md) has each iteration of the replay loop and the fault check.
+Each tape was recorded again with `--coverage` (branch coverage with coverage.py 7.18.0,
+measured only inside recorded calls and during the import) into a scratch directory, and
+each re-recorded tape was byte for byte the committed one. `fuzz/coverage_scope.py` keeps
+the three modules the port reproduces, `humanize/number.py`, `filesize.py` and `lists.py`,
+and leaves out the time functions, the locale machinery and the version file.
+
+| Tape | Lines | Branches |
+|---|---|---|
+| suite | 206 of 210 | 79 of 82 |
+| random | 200 of 210 | 73 of 82 |
+| edge | 196 of 210 | 70 of 82 |
+| holdout | 201 of 210 | 74 of 82 |
+| all four | 208 of 210 | 80 of 82 |
+
+The two lines no tape runs are in `number.py`: the last `return ""` of
+`_format_not_finite`, which its callers only reach with NaN or an infinity, and the
+translation of `intcomma()`'s separators for a locale other than English. The reports are
+`shadow/*.coverage.json`.
+
+### Mutation testing
+
+`pgchangeling mutate` changed the port's source one place at a time (`humanize/*.go`
+except the tests and the generated `unicode_tables.go`: 1,460 mutants), rebuilt the
+adapter and replayed every tape. A mutant is killed when a call that matched now differs.
+
+| | Killed | Survived | Timed out | Unviable | Score |
+|---|---|---|---|---|---|
+| Before (edge tape of 18,505 calls) | 1,033 | 356 | 9 | 62 | 74.4% |
+| After (edge tape of 18,858 calls) | 1,057 | 332 | 9 | 62 | 76.1% |
+
+With `-j 12` on an Apple M5 Max that other jobs were also using, the runs took 26 min
+47 s and 20 min 57 s; an earlier run on a quieter machine took 12 min 23 s, with the same
+counts as the first row.
+
+A sample of 40 of the 356 survivors of the first run (`random.Random(1)`) was classified
+by hand:
+
+- **Missed (9).** Calls the tapes lacked: a two-digit printf precision that does not end
+  in 0 (`%.12f`), a number string with exactly 4,300 digits (reachable only with leading
+  zeros; two mutants, one of them first read as equivalent), None as `naturalsize()`'s
+  `binary` or `gnu` flag, a list holding a string with `\x7f` or a space (so `repr()`
+  escapes it), and `str.format` fields with an index in brackets (`{0[a]}`, `{0[a]:>5}`)
+  or with a conversion and nothing after it (`{!r}`).
+- **Equivalent (30).** The change cannot alter any answer. Examples: Go's int64 to
+  float64 conversion rounds like Python's, so the bounds of a fast path do not matter;
+  `naturalsize()`'s suffix index is always in range; a check whose two branches raise
+  the same exception type with different messages.
+- **Need a call the recorder cannot write (1).** It changes only how an int of more than
+  4,300 digits is formatted, and no such int fits on a tape.
+
+For the missed ones, 353 calls were recorded from the original and added at the end of the
+edge tape (`mutant_cases()` in `fuzz/edge_tape.py`); the port matched all of them without
+a change. They kill all 9 sampled misses and 24 survivors in all. The other survivors
+are not reviewed one by one; in the sample, 30 of 40 were equivalent.
+`shadow/verification.json` lists every survivor, with the reason for those in the sample.
+
+### Faults put in on purpose
+
+Five one-line faults were put into the port and every tape replayed, then the faults were
+taken out. Calls that differ, of each tape's total (the edge tape then had 18,470 calls):
+
+| Fault | Suite (475) | Random (4,000) | Edge (18,470) | Holdout (19,982) |
+|---|---|---|---|---|
+| `repr()` switches to an exponent at 1e15 instead of 1e16 | 0 | 2 | 16 | 15 |
+| `,` groups digits in fours instead of threes | 34 | 146 | 481 | 700 |
+| `Fraction.limit_denominator` breaks a tie toward the other bound | 0 | 0 | 0 | 0 |
+| `naturalsize` steps up a suffix only above `base`, not at it | 12 | 0 | 8 | 2 |
+| a signed `"-nan"` string is refused | 6 | 16 | 0 | 64 |
+
+The tie fault changes nothing on any tape, and a search found no float input where it
+would. [LOG.md](LOG.md) has each iteration of the replay loop and the fault check.
 
 ### What the tapes do not cover
 
@@ -134,10 +218,15 @@ found no float input where it would. A clean replay is evidence, not a guarantee
   which the recorder cannot write as JSON, so they were not ported.
 - Other locales. The port has the default English locale only, and `ordinal()`'s
   `gender` has no effect there.
-- A function as `clamp()`'s `format`, or a number as the `format` of `intword()` or
-  `naturalsize()`; the port takes format strings only and answers unsupported.
-- NaN and infinity as float arguments, which JSON cannot carry. The strings `"nan"` and
-  `"inf"` are on the tapes.
+- A function as `clamp()`'s `format`: JSON cannot carry one, and the port takes format
+  strings only. A number as the `format` of `intword()` or `naturalsize()` follows
+  Python's float modulo (release testing found the port answering unsupported there,
+  and it now matches).
+- A precision between 2\*\*30 and 2\*\*31 - 1 digits for `metric()`: Python builds a
+  string of gigabytes, and the port answers unsupported rather than build it. Above
+  that, both raise `ValueError`.
+- NaN and infinity as float arguments, and ints of more than 4,300 digits, which JSON
+  cannot carry. The strings `"nan"` and `"inf"` are on the tapes.
 - Other platforms: the tapes were recorded and replayed on one arm64 machine under macOS;
   the C `log`, `log10` and `pow` of another C library may round differently.
 - Unicode versions: the character tables are those of Python 3.12 (Unicode 15.0).
@@ -145,21 +234,43 @@ found no float input where it would. A clean replay is evidence, not a guarantee
   newer Python to follow it.
 - Strings containing U+0085, U+2028 or U+2029: the tape loader splits lines on them, so
   the generators drop such calls (9 from the edge tape, 18 from the holdout tape).
+- A clean replay is evidence, not a guarantee. In release testing 297 of 1,545 mutants
+  still pass every tape; each was read and classified in `qa/spec.toml` as equivalent
+  or unreachable from a tape, with the reason.
 
 ### Recording a tape
 
-The suite tape was recorded with PGoblin's recorder while humanize's tests ran, for
-example:
+The suite tape was recorded with the PGchangeling recorder while humanize's tests ran,
+from a checkout of humanize at tag 4.17.0:
 
 ```
-python -m pgoblin.shapeshift --tape suite.jsonl --target humanize:intcomma \
-    --target humanize.number:intcomma ... -- -q tests/test_number.py \
+python -m pgchangeling --tape suite.jsonl --target humanize:intcomma \
+    --target humanize.number:intcomma ... [--coverage] -- -q tests/test_number.py \
     tests/test_filesize.py tests/test_lists.py --doctest-modules src/humanize/number.py \
     src/humanize/filesize.py src/humanize/lists.py
 ```
 
-and the others with `python fuzz/gen_tape.py OUT N SEED` and `python fuzz/edge_tape.py OUT`
-with humanize 4.17.0 installed.
+with a `humanize:NAME` and a `humanize.MODULE:NAME` target for each ported function. The
+others come from `python fuzz/gen_tape.py OUT N SEED [--coverage]` and
+`python fuzz/edge_tape.py OUT [--coverage]` with humanize 4.17.0 installed. The generators
+import the recorder from `pgchangeling`, or from `pgoblin.changeling`, the same recorder
+as PGoblin ships it. With `--coverage` they also write `OUT.coverage.json`;
+`python fuzz/coverage_scope.py shadow/*.coverage.json` keeps the ported modules.
+
+To measure everything again and rewrite the manifest (fields a person wrote are kept):
+
+```sh
+go build -o adapter ./cmd/adapter
+pgchangeling mutate --src 'humanize/*.go' --exclude 'humanize/*_test.go' \
+    --exclude humanize/unicode_tables.go --build "go build -o adapter ./cmd/adapter" \
+    -j 12 --timeout 30 --out mutation.json -- ./adapter
+pgchangeling manifest write --port humanize-go --coverage --mutation mutation.json \
+    -- ./adapter
+```
+
+The adapter reads one JSON request per line, `{"fn", "args", "kwargs"}`, and answers one
+line: `{"result": ...}`, `{"error": "<Python exception type>"}`, or
+`{"unsupported": true}`.
 
 ## Speed
 
@@ -189,12 +300,15 @@ humanize/libm.go           C log, log10 and pow through cgo
 humanize/unicode_tables.go digits, whitespace and printable characters, Unicode 15.0
 humanize/call.go           Call(fn, args, kwargs) and the typed Go functions
 humanize/tape_test.go      replays every tape in shadow/
+humanize/verification_test.go checks the tapes against shadow/verification.json
 humanize/example_test.go   the examples in "Use it"
 cmd/adapter/               the JSON-lines program the replay talks to
-shadow/                    the recorded tapes
-fuzz/                      the generators that recorded the random and edge tapes
+shadow/                    the tapes, their coverage reports, verification.json
+fuzz/                      the random and edge generators, the coverage filter
 bench/                     the speed comparison
+verify.sh                  build, replay every tape, check hashes
 LOG.md                     each iteration of the replay loop
+CHANGELOG.md               what changed in each version
 ```
 
 ## Contributing
@@ -202,9 +316,9 @@ LOG.md                     each iteration of the replay loop
 Fixes, new recorded cases and clearer documentation are all welcome.
 [CONTRIBUTING.md](CONTRIBUTING.md) has the setup, the checks and the counts a change must
 keep. In short: pick an issue (the
-[good first issues](https://github.com/Pushkal-Gupta/shapeshift-humanize-go/issues?q=is%3Aopen+label%3A%22good+first+issue%22)
+[good first issues](https://github.com/Pushkal-Gupta/pgchangeling-humanize-go/issues?q=is%3Aopen+label%3A%22good+first+issue%22)
 are the place to start), comment on it to say you are taking it, write a test that fails
-on `main`, fix the port, run `go test ./...`, and open a pull request that says
+on `main`, fix the port, run `./verify.sh`, and open a pull request that says
 `Closes #N`. Never edit a tape to make it match. Everyone taking part follows the
 [code of conduct](CODE_OF_CONDUCT.md).
 
@@ -222,8 +336,8 @@ request as a draft in your fork, never here. Fork this repository, clone your fo
 curl -fsSL https://pgremlin.com/install.sh | sh
 goblin init
 goblin app-create
-goblin learn Pushkal-Gupta/shapeshift-humanize-go
-goblin fix Pushkal-Gupta/shapeshift-humanize-go#N
+goblin learn Pushkal-Gupta/pgchangeling-humanize-go
+goblin fix Pushkal-Gupta/pgchangeling-humanize-go#N
 ```
 
 `goblin init` writes `goblin.toml` and finds your clone (pass `--scan <folder>` if it is
@@ -245,6 +359,6 @@ MIT. humanize is distributed under the MIT licence; its notice is kept in
 
 ## About pgremlin
 
-pgremlin is the bot of PGoblin, made by Pushkal Gupta. Its Shapeshifter records what old
+pgremlin is the bot of PGoblin, made by Pushkal Gupta. Its PGchangeling records what old
 code does and replays it on a port, as this repository shows. Install it and read more at
 [pgremlin.com](https://pgremlin.com).

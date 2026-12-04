@@ -1,0 +1,727 @@
+{
+  "original": {
+    "hit": 71,
+    "tool": "coverage.py 7.18.0 --branch",
+    "total": 76,
+    "unreached": [
+      {
+        "from": 192,
+        "id": "qa/work/orig/humanize/number.py:192->193",
+        "reason": "Needs a float infinity or NaN as the argument, which a JSON tape cannot carry; the strings 'inf' and 'nan' are on the tapes but take other branches, and the port's float path for them is checked through those strings.",
+        "target": "humanize:intcomma",
+        "to": 193
+      },
+      {
+        "from": 202,
+        "id": "qa/work/orig/humanize/number.py:202->203",
+        "reason": "Runs only when humanize.i18n.activate() has set a locale whose separators are not ',' and '.'; the port has the English locale only and does not port activate(), so no call can reach it.",
+        "target": "humanize:intcomma",
+        "to": 203
+      },
+      {
+        "from": 514,
+        "id": "qa/work/orig/humanize/number.py:514->515",
+        "reason": "Needs a float infinity or NaN as the argument, which a JSON tape cannot carry; the strings 'inf' and 'nan' are on the tapes but take other branches, and the port's float path for them is checked through those strings.",
+        "target": "humanize:clamp",
+        "to": 515
+      },
+      {
+        "from": 529,
+        "id": "qa/work/orig/humanize/number.py:529->530",
+        "reason": "Needs a Python function as clamp's format, which a JSON tape cannot carry; the port takes format strings only.",
+        "target": "humanize:clamp",
+        "to": 530
+      },
+      {
+        "from": 585,
+        "id": "qa/work/orig/humanize/number.py:585->586",
+        "reason": "Needs a float infinity or NaN as the argument, which a JSON tape cannot carry; the strings 'inf' and 'nan' are on the tapes but take other branches, and the port's float path for them is checked through those strings.",
+        "target": "humanize:metric",
+        "to": 586
+      }
+    ]
+  },
+  "port": {
+    "available": true,
+    "branches_hit": 0,
+    "branches_total": 0,
+    "command": "go test -coverprofile=cover.out ./...",
+    "hit": 1424,
+    "tool": "go version go1.27.1 darwin/arm64 test -coverprofile",
+    "total": 1582,
+    "unit": "statements",
+    "unreached": [
+      {
+        "end_line": 22,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/bench/main.go",
+        "line": 21
+      },
+      {
+        "end_line": 23,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/bench/main.go",
+        "line": 23
+      },
+      {
+        "end_line": 26,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/bench/main.go",
+        "line": 25
+      },
+      {
+        "end_line": 27,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/bench/main.go",
+        "line": 27
+      },
+      {
+        "end_line": 30,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/bench/main.go",
+        "line": 29
+      },
+      {
+        "end_line": 32,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/bench/main.go",
+        "line": 31
+      },
+      {
+        "end_line": 37,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/bench/main.go",
+        "line": 33
+      },
+      {
+        "end_line": 37,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/bench/main.go",
+        "line": 37
+      },
+      {
+        "end_line": 38,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/bench/main.go",
+        "line": 38
+      },
+      {
+        "end_line": 41,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/bench/main.go",
+        "line": 40
+      },
+      {
+        "end_line": 44,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/bench/main.go",
+        "line": 43
+      },
+      {
+        "end_line": 46,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/bench/main.go",
+        "line": 45
+      },
+      {
+        "end_line": 48,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/bench/main.go",
+        "line": 47
+      },
+      {
+        "end_line": 49,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/bench/main.go",
+        "line": 49
+      },
+      {
+        "end_line": 50,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/bench/main.go",
+        "line": 50
+      },
+      {
+        "end_line": 53,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/bench/main.go",
+        "line": 53
+      },
+      {
+        "end_line": 55,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/bench/main.go",
+        "line": 54
+      },
+      {
+        "end_line": 57,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/bench/main.go",
+        "line": 57
+      },
+      {
+        "end_line": 21,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/cmd/adapter/main.go",
+        "line": 17
+      },
+      {
+        "end_line": 23,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/cmd/adapter/main.go",
+        "line": 22
+      },
+      {
+        "end_line": 26,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/cmd/adapter/main.go",
+        "line": 24
+      },
+      {
+        "end_line": 27,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/cmd/adapter/main.go",
+        "line": 27
+      },
+      {
+        "end_line": 29,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/cmd/adapter/main.go",
+        "line": 28
+      },
+      {
+        "end_line": 36,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/cmd/adapter/main.go",
+        "line": 34
+      },
+      {
+        "end_line": 38,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/cmd/adapter/main.go",
+        "line": 37
+      },
+      {
+        "end_line": 42,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/cmd/adapter/main.go",
+        "line": 39
+      },
+      {
+        "end_line": 43,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/cmd/adapter/main.go",
+        "line": 43
+      },
+      {
+        "end_line": 45,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/cmd/adapter/main.go",
+        "line": 45
+      },
+      {
+        "end_line": 47,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/cmd/adapter/main.go",
+        "line": 47
+      },
+      {
+        "end_line": 49,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/cmd/adapter/main.go",
+        "line": 49
+      },
+      {
+        "end_line": 54,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/cmd/adapter/main.go",
+        "line": 52
+      },
+      {
+        "end_line": 56,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/cmd/adapter/main.go",
+        "line": 56
+      },
+      {
+        "end_line": 58,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/cmd/adapter/main.go",
+        "line": 58
+      },
+      {
+        "end_line": 60,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/cmd/adapter/main.go",
+        "line": 60
+      },
+      {
+        "end_line": 64,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/call.go",
+        "line": 63
+      },
+      {
+        "end_line": 95,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/call.go",
+        "line": 94
+      },
+      {
+        "end_line": 102,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/call.go",
+        "line": 102
+      },
+      {
+        "end_line": 104,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/call.go",
+        "line": 104
+      },
+      {
+        "end_line": 131,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/call.go",
+        "line": 131
+      },
+      {
+        "end_line": 133,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/call.go",
+        "line": 133
+      },
+      {
+        "end_line": 135,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/call.go",
+        "line": 135
+      },
+      {
+        "end_line": 138,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/call.go",
+        "line": 137
+      },
+      {
+        "end_line": 140,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/call.go",
+        "line": 139
+      },
+      {
+        "end_line": 141,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/call.go",
+        "line": 141
+      },
+      {
+        "end_line": 152,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/call.go",
+        "line": 152
+      },
+      {
+        "end_line": 178,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/call.go",
+        "line": 178
+      },
+      {
+        "end_line": 23,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/filesize.go",
+        "line": 22
+      },
+      {
+        "end_line": 85,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/filesize.go",
+        "line": 84
+      },
+      {
+        "end_line": 88,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/filesize.go",
+        "line": 87
+      },
+      {
+        "end_line": 49,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/format.go",
+        "line": 48
+      },
+      {
+        "end_line": 63,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/format.go",
+        "line": 63
+      },
+      {
+        "end_line": 65,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/format.go",
+        "line": 64
+      },
+      {
+        "end_line": 66,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/format.go",
+        "line": 66
+      },
+      {
+        "end_line": 269,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/format.go",
+        "line": 268
+      },
+      {
+        "end_line": 275,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/format.go",
+        "line": 274
+      },
+      {
+        "end_line": 303,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/format.go",
+        "line": 303
+      },
+      {
+        "end_line": 446,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/format.go",
+        "line": 445
+      },
+      {
+        "end_line": 450,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/format.go",
+        "line": 449
+      },
+      {
+        "end_line": 604,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/format.go",
+        "line": 604
+      },
+      {
+        "end_line": 606,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/format.go",
+        "line": 605
+      },
+      {
+        "end_line": 608,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/format.go",
+        "line": 607
+      },
+      {
+        "end_line": 31,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/number.go",
+        "line": 31
+      },
+      {
+        "end_line": 45,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/number.go",
+        "line": 45
+      },
+      {
+        "end_line": 103,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/number.go",
+        "line": 101
+      },
+      {
+        "end_line": 133,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/number.go",
+        "line": 132
+      },
+      {
+        "end_line": 136,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/number.go",
+        "line": 135
+      },
+      {
+        "end_line": 187,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/number.go",
+        "line": 186
+      },
+      {
+        "end_line": 341,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/number.go",
+        "line": 340
+      },
+      {
+        "end_line": 384,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/number.go",
+        "line": 383
+      },
+      {
+        "end_line": 478,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/number.go",
+        "line": 478
+      },
+      {
+        "end_line": 81,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/printf.go",
+        "line": 81
+      },
+      {
+        "end_line": 99,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/printf.go",
+        "line": 99
+      },
+      {
+        "end_line": 146,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/printf.go",
+        "line": 146
+      },
+      {
+        "end_line": 148,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/printf.go",
+        "line": 147
+      },
+      {
+        "end_line": 149,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/printf.go",
+        "line": 149
+      },
+      {
+        "end_line": 151,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/printf.go",
+        "line": 151
+      },
+      {
+        "end_line": 153,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/printf.go",
+        "line": 152
+      },
+      {
+        "end_line": 154,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/printf.go",
+        "line": 154
+      },
+      {
+        "end_line": 180,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/printf.go",
+        "line": 180
+      },
+      {
+        "end_line": 182,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/printf.go",
+        "line": 181
+      },
+      {
+        "end_line": 183,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/printf.go",
+        "line": 183
+      },
+      {
+        "end_line": 188,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/printf.go",
+        "line": 188
+      },
+      {
+        "end_line": 190,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/printf.go",
+        "line": 190
+      },
+      {
+        "end_line": 198,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/printf.go",
+        "line": 197
+      },
+      {
+        "end_line": 201,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/printf.go",
+        "line": 200
+      },
+      {
+        "end_line": 208,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/printf.go",
+        "line": 208
+      },
+      {
+        "end_line": 210,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/printf.go",
+        "line": 210
+      },
+      {
+        "end_line": 212,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/printf.go",
+        "line": 212
+      },
+      {
+        "end_line": 257,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/printf.go",
+        "line": 256
+      },
+      {
+        "end_line": 259,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/printf.go",
+        "line": 258
+      },
+      {
+        "end_line": 261,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/printf.go",
+        "line": 260
+      },
+      {
+        "end_line": 263,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/printf.go",
+        "line": 262
+      },
+      {
+        "end_line": 264,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/printf.go",
+        "line": 264
+      },
+      {
+        "end_line": 276,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/printf.go",
+        "line": 275
+      },
+      {
+        "end_line": 34,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/py.go",
+        "line": 34
+      },
+      {
+        "end_line": 219,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/py.go",
+        "line": 219
+      },
+      {
+        "end_line": 291,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/py.go",
+        "line": 290
+      },
+      {
+        "end_line": 380,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/py.go",
+        "line": 380
+      },
+      {
+        "end_line": 396,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/py.go",
+        "line": 395
+      },
+      {
+        "end_line": 442,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/py.go",
+        "line": 442
+      },
+      {
+        "end_line": 454,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/py.go",
+        "line": 453
+      },
+      {
+        "end_line": 504,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/py.go",
+        "line": 504
+      },
+      {
+        "end_line": 537,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/py.go",
+        "line": 537
+      },
+      {
+        "end_line": 557,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/py.go",
+        "line": 557
+      },
+      {
+        "end_line": 560,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/py.go",
+        "line": 560
+      },
+      {
+        "end_line": 562,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/py.go",
+        "line": 561
+      },
+      {
+        "end_line": 563,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/py.go",
+        "line": 563
+      },
+      {
+        "end_line": 565,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/py.go",
+        "line": 564
+      },
+      {
+        "end_line": 566,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/py.go",
+        "line": 566
+      },
+      {
+        "end_line": 569,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/py.go",
+        "line": 569
+      },
+      {
+        "end_line": 571,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/py.go",
+        "line": 570
+      },
+      {
+        "end_line": 572,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/py.go",
+        "line": 572
+      },
+      {
+        "end_line": 574,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/py.go",
+        "line": 573
+      },
+      {
+        "end_line": 575,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/py.go",
+        "line": 575
+      },
+      {
+        "end_line": 587,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/py.go",
+        "line": 586
+      },
+      {
+        "end_line": 591,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/py.go",
+        "line": 590
+      },
+      {
+        "end_line": 605,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/py.go",
+        "line": 604
+      },
+      {
+        "end_line": 16,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/strformat.go",
+        "line": 16
+      },
+      {
+        "end_line": 31,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/strformat.go",
+        "line": 30
+      },
+      {
+        "end_line": 157,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/strformat.go",
+        "line": 156
+      },
+      {
+        "end_line": 162,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/strformat.go",
+        "line": 161
+      },
+      {
+        "end_line": 189,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/strformat.go",
+        "line": 188
+      },
+      {
+        "end_line": 255,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/strformat.go",
+        "line": 254
+      },
+      {
+        "end_line": 264,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/strformat.go",
+        "line": 264
+      },
+      {
+        "end_line": 42,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/value.go",
+        "line": 42
+      },
+      {
+        "end_line": 57,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/value.go",
+        "line": 56
+      },
+      {
+        "end_line": 75,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/value.go",
+        "line": 74
+      },
+      {
+        "end_line": 81,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/value.go",
+        "line": 80
+      },
+      {
+        "end_line": 91,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/value.go",
+        "line": 90
+      },
+      {
+        "end_line": 96,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/value.go",
+        "line": 95
+      },
+      {
+        "end_line": 104,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/value.go",
+        "line": 103
+      },
+      {
+        "end_line": 109,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/value.go",
+        "line": 108
+      },
+      {
+        "end_line": 115,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/value.go",
+        "line": 114
+      },
+      {
+        "end_line": 119,
+        "file": "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize/value.go",
+        "line": 119
+      }
+    ],
+    "why_not": ""
+  }
+}

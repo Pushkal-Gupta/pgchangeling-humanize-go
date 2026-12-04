@@ -1,0 +1,537 @@
+{"fn":"humanize:ordinal","args":[9007199254740992],"kwargs":{},"result":"9007199254740992nd","error":null,"state":null}
+{"fn":"humanize:ordinal","args":[9007199254740993],"kwargs":{},"result":"9007199254740993rd","error":null,"state":null}
+{"fn":"humanize:ordinal","args":[-9007199254740993],"kwargs":{},"result":"-9007199254740993th","error":null,"state":null}
+{"fn":"humanize:ordinal","args":[9223372036854775807],"kwargs":{},"result":"9223372036854775807th","error":null,"state":null}
+{"fn":"humanize:ordinal","args":[9223372036854775808],"kwargs":{},"result":"9223372036854775808th","error":null,"state":null}
+{"fn":"humanize:ordinal","args":[-9223372036854775808],"kwargs":{},"result":"-9223372036854775808nd","error":null,"state":null}
+{"fn":"humanize:ordinal","args":[-9223372036854775809],"kwargs":{},"result":"-9223372036854775809st","error":null,"state":null}
+{"fn":"humanize:ordinal","args":[18446744073709551616],"kwargs":{},"result":"18446744073709551616th","error":null,"state":null}
+{"fn":"humanize:ordinal","args":[1000000000000000000000000000000],"kwargs":{},"result":"1000000000000000000000000000000th","error":null,"state":null}
+{"fn":"humanize:ordinal","args":[1,"İ"],"kwargs":{},"result":"1st","error":null,"state":null}
+{"fn":"humanize:ordinal","args":[1,"ı"],"kwargs":{},"result":"1st","error":null,"state":null}
+{"fn":"humanize:ordinal","args":[1,"i"],"kwargs":{},"result":"1st","error":null,"state":null}
+{"fn":"humanize:ordinal","args":[1,"I"],"kwargs":{},"result":"1st","error":null,"state":null}
+{"fn":"humanize:ordinal","args":[1,"ß"],"kwargs":{},"result":"1st","error":null,"state":null}
+{"fn":"humanize:ordinal","args":[1,"STRASSE"],"kwargs":{},"result":"1st","error":null,"state":null}
+{"fn":"humanize:ordinal","args":[1,"ǅ"],"kwargs":{},"result":"1st","error":null,"state":null}
+{"fn":"humanize:ordinal","args":[1,"1,5"],"kwargs":{},"result":"1st","error":null,"state":null}
+{"fn":"humanize:ordinal","args":[1,"1.000,5"],"kwargs":{},"result":"1st","error":null,"state":null}
+{"fn":"humanize:ordinal","args":[1,"ΟΔΟΣ"],"kwargs":{},"result":"1st","error":null,"state":null}
+{"fn":"humanize:ordinal","args":[1,"ẞ"],"kwargs":{},"result":"1st","error":null,"state":null}
+{"fn":"humanize:ordinal","args":[1,"Ångström"],"kwargs":{},"result":"1st","error":null,"state":null}
+{"fn":"humanize:ordinal","args":[1,"a\n"],"kwargs":{},"result":"1st","error":null,"state":null}
+{"fn":"humanize:ordinal","args":[1,"line1\nline2"],"kwargs":{},"result":"1st","error":null,"state":null}
+{"fn":"humanize:ordinal","args":[1,"$"],"kwargs":{},"result":"1st","error":null,"state":null}
+{"fn":"humanize:ordinal","args":[1,"^"],"kwargs":{},"result":"1st","error":null,"state":null}
+{"fn":"humanize:ordinal","args":[1,".*"],"kwargs":{},"result":"1st","error":null,"state":null}
+{"fn":"humanize:ordinal","args":[1,"a.b"],"kwargs":{},"result":"1st","error":null,"state":null}
+{"fn":"humanize:ordinal","args":[1,"١٢"],"kwargs":{},"result":"1st","error":null,"state":null}
+{"fn":"humanize:ordinal","args":[1," x "],"kwargs":{},"result":"1st","error":null,"state":null}
+{"fn":"humanize:ordinal","args":[1,"\t\u000b\f"],"kwargs":{},"result":"1st","error":null,"state":null}
+{"fn":"humanize:ordinal","args":[1,"wordé"],"kwargs":{},"result":"1st","error":null,"state":null}
+{"fn":"humanize:ordinal","args":[1,"a\r\nb"],"kwargs":{},"result":"1st","error":null,"state":null}
+{"fn":"humanize:ordinal","args":[1,"x y"],"kwargs":{},"result":"1st","error":null,"state":null}
+{"fn":"humanize:ordinal","args":[1,"ab"],"kwargs":{},"result":"1st","error":null,"state":null}
+{"fn":"humanize:ordinal","args":[1,"(a|b)"],"kwargs":{},"result":"1st","error":null,"state":null}
+{"fn":"humanize:ordinal","args":[1,"é"],"kwargs":{},"result":"1st","error":null,"state":null}
+{"fn":"humanize:ordinal","args":[1,"é"],"kwargs":{},"result":"1st","error":null,"state":null}
+{"fn":"humanize:ordinal","args":[1,"İstanbul"],"kwargs":{},"result":"1st","error":null,"state":null}
+{"fn":"humanize:ordinal","args":[1,"straße"],"kwargs":{},"result":"1st","error":null,"state":null}
+{"fn":"humanize:ordinal","args":[1,"𝄞"],"kwargs":{},"result":"1st","error":null,"state":null}
+{"fn":"humanize:ordinal","args":[1,"a​b"],"kwargs":{},"result":"1st","error":null,"state":null}
+{"fn":"humanize:ordinal","args":[1,"x y"],"kwargs":{},"result":"1st","error":null,"state":null}
+{"fn":"humanize:ordinal","args":[1,"﻿bom"],"kwargs":{},"result":"1st","error":null,"state":null}
+{"fn":"humanize:ordinal","args":[1,"٠١٢"],"kwargs":{},"result":"1st","error":null,"state":null}
+{"fn":"humanize:ordinal","args":[1,"שלום abc"],"kwargs":{},"result":"1st","error":null,"state":null}
+{"fn":"humanize:ordinal","args":[1,"Ä"],"kwargs":{},"result":"1st","error":null,"state":null}
+{"fn":"humanize:ordinal","args":[1,"ＡＢ"],"kwargs":{},"result":"1st","error":null,"state":null}
+{"fn":"humanize:ordinal","args":[1,"ǅungla"],"kwargs":{},"result":"1st","error":null,"state":null}
+{"fn":"humanize:intcomma","args":[9007199254740992],"kwargs":{},"result":"9,007,199,254,740,992","error":null,"state":null}
+{"fn":"humanize:intcomma","args":[9007199254740993],"kwargs":{},"result":"9,007,199,254,740,993","error":null,"state":null}
+{"fn":"humanize:intcomma","args":[-9007199254740993],"kwargs":{},"result":"-9,007,199,254,740,993","error":null,"state":null}
+{"fn":"humanize:intcomma","args":[9223372036854775807],"kwargs":{},"result":"9,223,372,036,854,775,807","error":null,"state":null}
+{"fn":"humanize:intcomma","args":[9223372036854775808],"kwargs":{},"result":"9,223,372,036,854,775,808","error":null,"state":null}
+{"fn":"humanize:intcomma","args":[-9223372036854775808],"kwargs":{},"result":"-9,223,372,036,854,775,808","error":null,"state":null}
+{"fn":"humanize:intcomma","args":[-9223372036854775809],"kwargs":{},"result":"-9,223,372,036,854,775,809","error":null,"state":null}
+{"fn":"humanize:intcomma","args":[18446744073709551616],"kwargs":{},"result":"18,446,744,073,709,551,616","error":null,"state":null}
+{"fn":"humanize:intcomma","args":[1000000000000000000000000000000],"kwargs":{},"result":"1,000,000,000,000,000,000,000,000,000,000","error":null,"state":null}
+{"fn":"humanize:intcomma","args":[1234567,9007199254740992],"kwargs":{},"result":null,"error":"ValueError","state":null}
+{"fn":"humanize:intcomma","args":[1234567,9007199254740993],"kwargs":{},"result":null,"error":"ValueError","state":null}
+{"fn":"humanize:intcomma","args":[1234567,-9007199254740993],"kwargs":{},"result":null,"error":"ValueError","state":null}
+{"fn":"humanize:intcomma","args":[1234567,9223372036854775807],"kwargs":{},"result":null,"error":"ValueError","state":null}
+{"fn":"humanize:intcomma","args":[1234567,9223372036854775808],"kwargs":{},"result":null,"error":"ValueError","state":null}
+{"fn":"humanize:intcomma","args":[1234567,-9223372036854775808],"kwargs":{},"result":null,"error":"ValueError","state":null}
+{"fn":"humanize:intcomma","args":[1234567,-9223372036854775809],"kwargs":{},"result":null,"error":"ValueError","state":null}
+{"fn":"humanize:intcomma","args":[1234567,18446744073709551616],"kwargs":{},"result":null,"error":"ValueError","state":null}
+{"fn":"humanize:intcomma","args":[1234567,1000000000000000000000000000000],"kwargs":{},"result":null,"error":"ValueError","state":null}
+{"fn":"humanize:intword","args":[9007199254740992],"kwargs":{},"result":"9.0 quadrillion","error":null,"state":null}
+{"fn":"humanize:intword","args":[9007199254740993],"kwargs":{},"result":"9.0 quadrillion","error":null,"state":null}
+{"fn":"humanize:intword","args":[-9007199254740993],"kwargs":{},"result":"-9.0 quadrillion","error":null,"state":null}
+{"fn":"humanize:intword","args":[9223372036854775807],"kwargs":{},"result":"9.2 quintillion","error":null,"state":null}
+{"fn":"humanize:intword","args":[9223372036854775808],"kwargs":{},"result":"9.2 quintillion","error":null,"state":null}
+{"fn":"humanize:intword","args":[-9223372036854775808],"kwargs":{},"result":"-9.2 quintillion","error":null,"state":null}
+{"fn":"humanize:intword","args":[-9223372036854775809],"kwargs":{},"result":"-9.2 quintillion","error":null,"state":null}
+{"fn":"humanize:intword","args":[18446744073709551616],"kwargs":{},"result":"18.4 quintillion","error":null,"state":null}
+{"fn":"humanize:intword","args":[1000000000000000000000000000000],"kwargs":{},"result":"1.0 nonillion","error":null,"state":null}
+{"fn":"humanize:intword","args":[1200000000,"İ"],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:intword","args":[1200000000,"ı"],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:intword","args":[1200000000,"i"],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:intword","args":[1200000000,"I"],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:intword","args":[1200000000,"ß"],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:intword","args":[1200000000,"STRASSE"],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:intword","args":[1200000000,"ǅ"],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:intword","args":[1200000000,"1,5"],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:intword","args":[1200000000,"1.000,5"],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:intword","args":[1200000000,"ΟΔΟΣ"],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:intword","args":[1200000000,"ẞ"],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:intword","args":[1200000000,"Ångström"],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:intword","args":[1200000000,"a\n"],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:intword","args":[1200000000,"line1\nline2"],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:intword","args":[1200000000,"$"],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:intword","args":[1200000000,"^"],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:intword","args":[1200000000,".*"],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:intword","args":[1200000000,"a.b"],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:intword","args":[1200000000,"١٢"],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:intword","args":[1200000000," x "],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:intword","args":[1200000000,"\t\u000b\f"],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:intword","args":[1200000000,"wordé"],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:intword","args":[1200000000,"a\r\nb"],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:intword","args":[1200000000,"x y"],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:intword","args":[1200000000,"ab"],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:intword","args":[1200000000,"(a|b)"],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:intword","args":[1200000000,"é"],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:intword","args":[1200000000,"é"],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:intword","args":[1200000000,"İstanbul"],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:intword","args":[1200000000,"straße"],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:intword","args":[1200000000,"𝄞"],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:intword","args":[1200000000,"a​b"],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:intword","args":[1200000000,"x y"],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:intword","args":[1200000000,"﻿bom"],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:intword","args":[1200000000,"٠١٢"],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:intword","args":[1200000000,"שלום abc"],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:intword","args":[1200000000,"Ä"],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:intword","args":[1200000000,"ＡＢ"],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:intword","args":[1200000000,"ǅungla"],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:apnumber","args":[9007199254740992],"kwargs":{},"result":"9007199254740992","error":null,"state":null}
+{"fn":"humanize:apnumber","args":[9007199254740993],"kwargs":{},"result":"9007199254740993","error":null,"state":null}
+{"fn":"humanize:apnumber","args":[-9007199254740993],"kwargs":{},"result":"-9007199254740993","error":null,"state":null}
+{"fn":"humanize:apnumber","args":[9223372036854775807],"kwargs":{},"result":"9223372036854775807","error":null,"state":null}
+{"fn":"humanize:apnumber","args":[9223372036854775808],"kwargs":{},"result":"9223372036854775808","error":null,"state":null}
+{"fn":"humanize:apnumber","args":[-9223372036854775808],"kwargs":{},"result":"-9223372036854775808","error":null,"state":null}
+{"fn":"humanize:apnumber","args":[-9223372036854775809],"kwargs":{},"result":"-9223372036854775809","error":null,"state":null}
+{"fn":"humanize:apnumber","args":[18446744073709551616],"kwargs":{},"result":"18446744073709551616","error":null,"state":null}
+{"fn":"humanize:apnumber","args":[1000000000000000000000000000000],"kwargs":{},"result":"1000000000000000000000000000000","error":null,"state":null}
+{"fn":"humanize:fractional","args":[9007199254740993],"kwargs":{},"result":"9007199254740992","error":null,"state":null}
+{"fn":"humanize:fractional","args":[9223372036854775808],"kwargs":{},"result":"9223372036854775808","error":null,"state":null}
+{"fn":"humanize:fractional","args":[0.1],"kwargs":{},"result":"1/10","error":null,"state":null}
+{"fn":"humanize:fractional","args":[0.2],"kwargs":{},"result":"1/5","error":null,"state":null}
+{"fn":"humanize:fractional","args":[0.30000000000000004],"kwargs":{},"result":"3/10","error":null,"state":null}
+{"fn":"humanize:fractional","args":[1e-7],"kwargs":{},"result":"0","error":null,"state":null}
+{"fn":"humanize:fractional","args":[1e+21],"kwargs":{},"result":"1000000000000000000000","error":null,"state":null}
+{"fn":"humanize:fractional","args":[0.5],"kwargs":{},"result":"1/2","error":null,"state":null}
+{"fn":"humanize:fractional","args":[1.5],"kwargs":{},"result":"1 1/2","error":null,"state":null}
+{"fn":"humanize:fractional","args":[2.5],"kwargs":{},"result":"2 1/2","error":null,"state":null}
+{"fn":"humanize:fractional","args":[-2.5],"kwargs":{},"result":"-2 1/2","error":null,"state":null}
+{"fn":"humanize:fractional","args":[1.005],"kwargs":{},"result":"1 1/200","error":null,"state":null}
+{"fn":"humanize:fractional","args":[123456789.12345679],"kwargs":{},"result":"123456789 10/81","error":null,"state":null}
+{"fn":"humanize:fractional","args":[5e-324],"kwargs":{},"result":"0","error":null,"state":null}
+{"fn":"humanize:fractional","args":[1.7976931348623157e+308],"kwargs":{},"result":"179769313486231570814527423731704356798070567525844996598917476803157260780028538760589558632766878171540458953514382464234321326889464182768467546703537516986049910576551282076245490090389328944075868508455133942304583236903222948165808559332123348274797826204144723168738177180919299881250404026184124858368","error":null,"state":null}
+{"fn":"humanize:fractional","args":[-0.0],"kwargs":{},"result":"0","error":null,"state":null}
+{"fn":"humanize:fractional","args":[1e+16],"kwargs":{},"result":"10000000000000000","error":null,"state":null}
+{"fn":"humanize:scientific","args":[9007199254740993],"kwargs":{},"result":"9.01 x 10¹⁵","error":null,"state":null}
+{"fn":"humanize:scientific","args":[9223372036854775808],"kwargs":{},"result":"9.22 x 10¹⁸","error":null,"state":null}
+{"fn":"humanize:scientific","args":[0.3,9007199254740992],"kwargs":{},"result":null,"error":"ValueError","state":null}
+{"fn":"humanize:scientific","args":[0.3,9007199254740993],"kwargs":{},"result":null,"error":"ValueError","state":null}
+{"fn":"humanize:scientific","args":[0.3,-9007199254740993],"kwargs":{},"result":null,"error":"ValueError","state":null}
+{"fn":"humanize:scientific","args":[0.3,9223372036854775807],"kwargs":{},"result":null,"error":"ValueError","state":null}
+{"fn":"humanize:scientific","args":[0.3,9223372036854775808],"kwargs":{},"result":null,"error":"ValueError","state":null}
+{"fn":"humanize:scientific","args":[0.3,-9223372036854775808],"kwargs":{},"result":null,"error":"ValueError","state":null}
+{"fn":"humanize:scientific","args":[0.3,-9223372036854775809],"kwargs":{},"result":null,"error":"ValueError","state":null}
+{"fn":"humanize:scientific","args":[0.3,18446744073709551616],"kwargs":{},"result":null,"error":"ValueError","state":null}
+{"fn":"humanize:scientific","args":[0.3,1000000000000000000000000000000],"kwargs":{},"result":null,"error":"ValueError","state":null}
+{"fn":"humanize:scientific","args":[0.1],"kwargs":{},"result":"1.00 x 10⁻¹","error":null,"state":null}
+{"fn":"humanize:scientific","args":[0.2],"kwargs":{},"result":"2.00 x 10⁻¹","error":null,"state":null}
+{"fn":"humanize:scientific","args":[0.30000000000000004],"kwargs":{},"result":"3.00 x 10⁻¹","error":null,"state":null}
+{"fn":"humanize:scientific","args":[1e-7],"kwargs":{},"result":"1.00 x 10⁻⁷","error":null,"state":null}
+{"fn":"humanize:scientific","args":[1e+21],"kwargs":{},"result":"1.00 x 10²¹","error":null,"state":null}
+{"fn":"humanize:scientific","args":[0.5],"kwargs":{},"result":"5.00 x 10⁻¹","error":null,"state":null}
+{"fn":"humanize:scientific","args":[1.5],"kwargs":{},"result":"1.50 x 10⁰","error":null,"state":null}
+{"fn":"humanize:scientific","args":[2.5],"kwargs":{},"result":"2.50 x 10⁰","error":null,"state":null}
+{"fn":"humanize:scientific","args":[-2.5],"kwargs":{},"result":"-2.50 x 10⁰","error":null,"state":null}
+{"fn":"humanize:scientific","args":[1.005],"kwargs":{},"result":"1.00 x 10⁰","error":null,"state":null}
+{"fn":"humanize:scientific","args":[123456789.12345679],"kwargs":{},"result":"1.23 x 10⁸","error":null,"state":null}
+{"fn":"humanize:scientific","args":[5e-324],"kwargs":{},"result":"4.94 x 10⁻³²⁴","error":null,"state":null}
+{"fn":"humanize:scientific","args":[1.7976931348623157e+308],"kwargs":{},"result":"1.80 x 10³⁰⁸","error":null,"state":null}
+{"fn":"humanize:scientific","args":[-0.0],"kwargs":{},"result":"-0.00 x 10⁰","error":null,"state":null}
+{"fn":"humanize:scientific","args":[1e+16],"kwargs":{},"result":"1.00 x 10¹⁶","error":null,"state":null}
+{"fn":"humanize:clamp","args":[9007199254740993],"kwargs":{},"result":"9007199254740993","error":null,"state":null}
+{"fn":"humanize:clamp","args":[9223372036854775808],"kwargs":{},"result":"9223372036854775808","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"floor":9007199254740993},"result":"<9007199254740993","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"floor":9223372036854775808},"result":"<9223372036854775808","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"ceil":9007199254740993},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"ceil":9223372036854775808},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[0.1],"kwargs":{},"result":"0.1","error":null,"state":null}
+{"fn":"humanize:clamp","args":[0.2],"kwargs":{},"result":"0.2","error":null,"state":null}
+{"fn":"humanize:clamp","args":[0.30000000000000004],"kwargs":{},"result":"0.30000000000000004","error":null,"state":null}
+{"fn":"humanize:clamp","args":[1e-7],"kwargs":{},"result":"1e-07","error":null,"state":null}
+{"fn":"humanize:clamp","args":[1e+21],"kwargs":{},"result":"1e+21","error":null,"state":null}
+{"fn":"humanize:clamp","args":[0.5],"kwargs":{},"result":"0.5","error":null,"state":null}
+{"fn":"humanize:clamp","args":[1.5],"kwargs":{},"result":"1.5","error":null,"state":null}
+{"fn":"humanize:clamp","args":[2.5],"kwargs":{},"result":"2.5","error":null,"state":null}
+{"fn":"humanize:clamp","args":[-2.5],"kwargs":{},"result":"-2.5","error":null,"state":null}
+{"fn":"humanize:clamp","args":[1.005],"kwargs":{},"result":"1.005","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123456789.12345679],"kwargs":{},"result":"123456789.12345679","error":null,"state":null}
+{"fn":"humanize:clamp","args":[5e-324],"kwargs":{},"result":"5e-324","error":null,"state":null}
+{"fn":"humanize:clamp","args":[1.7976931348623157e+308],"kwargs":{},"result":"1.7976931348623157e+308","error":null,"state":null}
+{"fn":"humanize:clamp","args":[-0.0],"kwargs":{},"result":"-0.0","error":null,"state":null}
+{"fn":"humanize:clamp","args":[1e+16],"kwargs":{},"result":"1e+16","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"floor":0.1},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"floor":0.2},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"floor":0.30000000000000004},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"floor":1e-7},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"floor":1e+21},"result":"<1e+21","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"floor":0.5},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"floor":1.5},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"floor":2.5},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"floor":-2.5},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"floor":1.005},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"floor":123456789.12345679},"result":"<123456789.12345679","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"floor":5e-324},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"floor":1.7976931348623157e+308},"result":"<1.7976931348623157e+308","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"floor":-0.0},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"floor":1e+16},"result":"<1e+16","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"ceil":0.1},"result":">0.1","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"ceil":0.2},"result":">0.2","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"ceil":0.30000000000000004},"result":">0.30000000000000004","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"ceil":1e-7},"result":">1e-07","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"ceil":1e+21},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"ceil":0.5},"result":">0.5","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"ceil":1.5},"result":">1.5","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"ceil":2.5},"result":">2.5","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"ceil":-2.5},"result":">-2.5","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"ceil":1.005},"result":">1.005","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"ceil":123456789.12345679},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"ceil":5e-324},"result":">5e-324","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"ceil":1.7976931348623157e+308},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"ceil":-0.0},"result":">-0.0","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"ceil":1e+16},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456,"İ"],"kwargs":{},"result":"İ","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456,"ı"],"kwargs":{},"result":"ı","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456,"i"],"kwargs":{},"result":"i","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456,"I"],"kwargs":{},"result":"I","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456,"ß"],"kwargs":{},"result":"ß","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456,"STRASSE"],"kwargs":{},"result":"STRASSE","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456,"ǅ"],"kwargs":{},"result":"ǅ","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456,"1,5"],"kwargs":{},"result":"1,5","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456,"1.000,5"],"kwargs":{},"result":"1.000,5","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456,"ΟΔΟΣ"],"kwargs":{},"result":"ΟΔΟΣ","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456,"ẞ"],"kwargs":{},"result":"ẞ","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456,"Ångström"],"kwargs":{},"result":"Ångström","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"floor_token":"İ"},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"floor_token":"ı"},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"floor_token":"i"},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"floor_token":"I"},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"floor_token":"ß"},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"floor_token":"STRASSE"},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"floor_token":"ǅ"},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"floor_token":"1,5"},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"floor_token":"1.000,5"},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"floor_token":"ΟΔΟΣ"},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"floor_token":"ẞ"},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"floor_token":"Ångström"},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"ceil_token":"İ"},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"ceil_token":"ı"},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"ceil_token":"i"},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"ceil_token":"I"},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"ceil_token":"ß"},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"ceil_token":"STRASSE"},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"ceil_token":"ǅ"},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"ceil_token":"1,5"},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"ceil_token":"1.000,5"},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"ceil_token":"ΟΔΟΣ"},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"ceil_token":"ẞ"},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"ceil_token":"Ångström"},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456,"a\n"],"kwargs":{},"result":"a\n","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456,"line1\nline2"],"kwargs":{},"result":"line1\nline2","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456,"$"],"kwargs":{},"result":"$","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456,"^"],"kwargs":{},"result":"^","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456,".*"],"kwargs":{},"result":".*","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456,"a.b"],"kwargs":{},"result":"a.b","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456,"١٢"],"kwargs":{},"result":"١٢","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456," x "],"kwargs":{},"result":" x ","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456,"\t\u000b\f"],"kwargs":{},"result":"\t\u000b\f","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456,"wordé"],"kwargs":{},"result":"wordé","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456,"a\r\nb"],"kwargs":{},"result":"a\r\nb","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456,"x y"],"kwargs":{},"result":"x y","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456,"ab"],"kwargs":{},"result":"ab","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456,"(a|b)"],"kwargs":{},"result":"(a|b)","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"floor_token":"a\n"},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"floor_token":"line1\nline2"},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"floor_token":"$"},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"floor_token":"^"},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"floor_token":".*"},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"floor_token":"a.b"},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"floor_token":"١٢"},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"floor_token":" x "},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"floor_token":"\t\u000b\f"},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"floor_token":"wordé"},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"floor_token":"a\r\nb"},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"floor_token":"x y"},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"floor_token":"ab"},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"floor_token":"(a|b)"},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"ceil_token":"a\n"},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"ceil_token":"line1\nline2"},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"ceil_token":"$"},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"ceil_token":"^"},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"ceil_token":".*"},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"ceil_token":"a.b"},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"ceil_token":"١٢"},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"ceil_token":" x "},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"ceil_token":"\t\u000b\f"},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"ceil_token":"wordé"},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"ceil_token":"a\r\nb"},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"ceil_token":"x y"},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"ceil_token":"ab"},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"ceil_token":"(a|b)"},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456,"é"],"kwargs":{},"result":"é","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456,"é"],"kwargs":{},"result":"é","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456,"İstanbul"],"kwargs":{},"result":"İstanbul","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456,"straße"],"kwargs":{},"result":"straße","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456,"𝄞"],"kwargs":{},"result":"𝄞","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456,"a​b"],"kwargs":{},"result":"a​b","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456,"x y"],"kwargs":{},"result":"x y","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456,"﻿bom"],"kwargs":{},"result":"﻿bom","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456,"٠١٢"],"kwargs":{},"result":"٠١٢","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456,"שלום abc"],"kwargs":{},"result":"שלום abc","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456,"Ä"],"kwargs":{},"result":"Ä","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456,"ＡＢ"],"kwargs":{},"result":"ＡＢ","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456,"ǅungla"],"kwargs":{},"result":"ǅungla","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"floor_token":"é"},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"floor_token":"é"},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"floor_token":"İstanbul"},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"floor_token":"straße"},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"floor_token":"𝄞"},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"floor_token":"a​b"},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"floor_token":"x y"},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"floor_token":"﻿bom"},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"floor_token":"٠١٢"},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"floor_token":"שלום abc"},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"floor_token":"Ä"},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"floor_token":"ＡＢ"},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"floor_token":"ǅungla"},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"ceil_token":"é"},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"ceil_token":"é"},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"ceil_token":"İstanbul"},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"ceil_token":"straße"},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"ceil_token":"𝄞"},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"ceil_token":"a​b"},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"ceil_token":"x y"},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"ceil_token":"﻿bom"},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"ceil_token":"٠١٢"},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"ceil_token":"שלום abc"},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"ceil_token":"Ä"},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"ceil_token":"ＡＢ"},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456],"kwargs":{"ceil_token":"ǅungla"},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:metric","args":[9007199254740993],"kwargs":{},"result":"9.01 P","error":null,"state":null}
+{"fn":"humanize:metric","args":[9223372036854775808],"kwargs":{},"result":"9.22 E","error":null,"state":null}
+{"fn":"humanize:metric","args":[1500],"kwargs":{"precision":9007199254740992},"result":null,"error":"ValueError","state":null}
+{"fn":"humanize:metric","args":[1500],"kwargs":{"precision":9007199254740993},"result":null,"error":"ValueError","state":null}
+{"fn":"humanize:metric","args":[1500],"kwargs":{"precision":-9007199254740993},"result":"2 k","error":null,"state":null}
+{"fn":"humanize:metric","args":[1500],"kwargs":{"precision":9223372036854775807},"result":null,"error":"ValueError","state":null}
+{"fn":"humanize:metric","args":[1500],"kwargs":{"precision":9223372036854775808},"result":null,"error":"ValueError","state":null}
+{"fn":"humanize:metric","args":[1500],"kwargs":{"precision":-9223372036854775808},"result":"2 k","error":null,"state":null}
+{"fn":"humanize:metric","args":[1500],"kwargs":{"precision":-9223372036854775809},"result":"2 k","error":null,"state":null}
+{"fn":"humanize:metric","args":[1500],"kwargs":{"precision":18446744073709551616},"result":null,"error":"ValueError","state":null}
+{"fn":"humanize:metric","args":[1500],"kwargs":{"precision":1000000000000000000000000000000},"result":null,"error":"ValueError","state":null}
+{"fn":"humanize:metric","args":[0.1],"kwargs":{},"result":"100 m","error":null,"state":null}
+{"fn":"humanize:metric","args":[0.2],"kwargs":{},"result":"200 m","error":null,"state":null}
+{"fn":"humanize:metric","args":[0.30000000000000004],"kwargs":{},"result":"300 m","error":null,"state":null}
+{"fn":"humanize:metric","args":[1e-7],"kwargs":{},"result":"100 n","error":null,"state":null}
+{"fn":"humanize:metric","args":[1e+21],"kwargs":{},"result":"1.00 Z","error":null,"state":null}
+{"fn":"humanize:metric","args":[0.5],"kwargs":{},"result":"500 m","error":null,"state":null}
+{"fn":"humanize:metric","args":[1.5],"kwargs":{},"result":"1.50","error":null,"state":null}
+{"fn":"humanize:metric","args":[2.5],"kwargs":{},"result":"2.50","error":null,"state":null}
+{"fn":"humanize:metric","args":[-2.5],"kwargs":{},"result":"-2.50","error":null,"state":null}
+{"fn":"humanize:metric","args":[1.005],"kwargs":{},"result":"1.00","error":null,"state":null}
+{"fn":"humanize:metric","args":[123456789.12345679],"kwargs":{},"result":"123 M","error":null,"state":null}
+{"fn":"humanize:metric","args":[5e-324],"kwargs":{},"result":"4.94 x 10⁻³²⁴","error":null,"state":null}
+{"fn":"humanize:metric","args":[1.7976931348623157e+308],"kwargs":{},"result":"1.80 x 10³⁰⁸","error":null,"state":null}
+{"fn":"humanize:metric","args":[-0.0],"kwargs":{},"result":"-0.00","error":null,"state":null}
+{"fn":"humanize:metric","args":[1e+16],"kwargs":{},"result":"10.0 P","error":null,"state":null}
+{"fn":"humanize:metric","args":[1500,"İ"],"kwargs":{},"result":"1.50 kİ","error":null,"state":null}
+{"fn":"humanize:metric","args":[1500,"ı"],"kwargs":{},"result":"1.50 kı","error":null,"state":null}
+{"fn":"humanize:metric","args":[1500,"i"],"kwargs":{},"result":"1.50 ki","error":null,"state":null}
+{"fn":"humanize:metric","args":[1500,"I"],"kwargs":{},"result":"1.50 kI","error":null,"state":null}
+{"fn":"humanize:metric","args":[1500,"ß"],"kwargs":{},"result":"1.50 kß","error":null,"state":null}
+{"fn":"humanize:metric","args":[1500,"STRASSE"],"kwargs":{},"result":"1.50 kSTRASSE","error":null,"state":null}
+{"fn":"humanize:metric","args":[1500,"ǅ"],"kwargs":{},"result":"1.50 kǅ","error":null,"state":null}
+{"fn":"humanize:metric","args":[1500,"1,5"],"kwargs":{},"result":"1.50 k1,5","error":null,"state":null}
+{"fn":"humanize:metric","args":[1500,"1.000,5"],"kwargs":{},"result":"1.50 k1.000,5","error":null,"state":null}
+{"fn":"humanize:metric","args":[1500,"ΟΔΟΣ"],"kwargs":{},"result":"1.50 kΟΔΟΣ","error":null,"state":null}
+{"fn":"humanize:metric","args":[1500,"ẞ"],"kwargs":{},"result":"1.50 kẞ","error":null,"state":null}
+{"fn":"humanize:metric","args":[1500,"Ångström"],"kwargs":{},"result":"1.50 kÅngström","error":null,"state":null}
+{"fn":"humanize:metric","args":[1500,"a\n"],"kwargs":{},"result":"1.50 ka\n","error":null,"state":null}
+{"fn":"humanize:metric","args":[1500,"line1\nline2"],"kwargs":{},"result":"1.50 kline1\nline2","error":null,"state":null}
+{"fn":"humanize:metric","args":[1500,"$"],"kwargs":{},"result":"1.50 k$","error":null,"state":null}
+{"fn":"humanize:metric","args":[1500,"^"],"kwargs":{},"result":"1.50 k^","error":null,"state":null}
+{"fn":"humanize:metric","args":[1500,".*"],"kwargs":{},"result":"1.50 k.*","error":null,"state":null}
+{"fn":"humanize:metric","args":[1500,"a.b"],"kwargs":{},"result":"1.50 ka.b","error":null,"state":null}
+{"fn":"humanize:metric","args":[1500,"١٢"],"kwargs":{},"result":"1.50 k١٢","error":null,"state":null}
+{"fn":"humanize:metric","args":[1500," x "],"kwargs":{},"result":"1.50 k x ","error":null,"state":null}
+{"fn":"humanize:metric","args":[1500,"\t\u000b\f"],"kwargs":{},"result":"1.50 k\t\u000b\f","error":null,"state":null}
+{"fn":"humanize:metric","args":[1500,"wordé"],"kwargs":{},"result":"1.50 kwordé","error":null,"state":null}
+{"fn":"humanize:metric","args":[1500,"a\r\nb"],"kwargs":{},"result":"1.50 ka\r\nb","error":null,"state":null}
+{"fn":"humanize:metric","args":[1500,"x y"],"kwargs":{},"result":"1.50 kx y","error":null,"state":null}
+{"fn":"humanize:metric","args":[1500,"ab"],"kwargs":{},"result":"1.50 kab","error":null,"state":null}
+{"fn":"humanize:metric","args":[1500,"(a|b)"],"kwargs":{},"result":"1.50 k(a|b)","error":null,"state":null}
+{"fn":"humanize:metric","args":[1500,"é"],"kwargs":{},"result":"1.50 ké","error":null,"state":null}
+{"fn":"humanize:metric","args":[1500,"é"],"kwargs":{},"result":"1.50 ké","error":null,"state":null}
+{"fn":"humanize:metric","args":[1500,"İstanbul"],"kwargs":{},"result":"1.50 kİstanbul","error":null,"state":null}
+{"fn":"humanize:metric","args":[1500,"straße"],"kwargs":{},"result":"1.50 kstraße","error":null,"state":null}
+{"fn":"humanize:metric","args":[1500,"𝄞"],"kwargs":{},"result":"1.50 k𝄞","error":null,"state":null}
+{"fn":"humanize:metric","args":[1500,"a​b"],"kwargs":{},"result":"1.50 ka​b","error":null,"state":null}
+{"fn":"humanize:metric","args":[1500,"x y"],"kwargs":{},"result":"1.50 kx y","error":null,"state":null}
+{"fn":"humanize:metric","args":[1500,"﻿bom"],"kwargs":{},"result":"1.50 k﻿bom","error":null,"state":null}
+{"fn":"humanize:metric","args":[1500,"٠١٢"],"kwargs":{},"result":"1.50 k٠١٢","error":null,"state":null}
+{"fn":"humanize:metric","args":[1500,"שלום abc"],"kwargs":{},"result":"1.50 kשלום abc","error":null,"state":null}
+{"fn":"humanize:metric","args":[1500,"Ä"],"kwargs":{},"result":"1.50 kÄ","error":null,"state":null}
+{"fn":"humanize:metric","args":[1500,"ＡＢ"],"kwargs":{},"result":"1.50 kＡＢ","error":null,"state":null}
+{"fn":"humanize:metric","args":[1500,"ǅungla"],"kwargs":{},"result":"1.50 kǅungla","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[9007199254740992],"kwargs":{},"result":"9.0 PB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[9007199254740993],"kwargs":{},"result":"9.0 PB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[-9007199254740993],"kwargs":{},"result":"-9.0 PB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[9223372036854775807],"kwargs":{},"result":"9.2 EB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[9223372036854775808],"kwargs":{},"result":"9.2 EB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[-9223372036854775808],"kwargs":{},"result":"-9.2 EB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[-9223372036854775809],"kwargs":{},"result":"-9.2 EB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[18446744073709551616],"kwargs":{},"result":"18.4 EB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[1000000000000000000000000000000],"kwargs":{},"result":"1.0 QB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[3000000],"kwargs":{"format":"İ"},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:naturalsize","args":[3000000],"kwargs":{"format":"ı"},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:naturalsize","args":[3000000],"kwargs":{"format":"i"},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:naturalsize","args":[3000000],"kwargs":{"format":"I"},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:naturalsize","args":[3000000],"kwargs":{"format":"ß"},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:naturalsize","args":[3000000],"kwargs":{"format":"STRASSE"},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:naturalsize","args":[3000000],"kwargs":{"format":"ǅ"},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:naturalsize","args":[3000000],"kwargs":{"format":"1,5"},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:naturalsize","args":[3000000],"kwargs":{"format":"1.000,5"},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:naturalsize","args":[3000000],"kwargs":{"format":"ΟΔΟΣ"},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:naturalsize","args":[3000000],"kwargs":{"format":"ẞ"},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:naturalsize","args":[3000000],"kwargs":{"format":"Ångström"},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:naturalsize","args":[3000000],"kwargs":{"format":"a\n"},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:naturalsize","args":[3000000],"kwargs":{"format":"line1\nline2"},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:naturalsize","args":[3000000],"kwargs":{"format":"$"},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:naturalsize","args":[3000000],"kwargs":{"format":"^"},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:naturalsize","args":[3000000],"kwargs":{"format":".*"},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:naturalsize","args":[3000000],"kwargs":{"format":"a.b"},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:naturalsize","args":[3000000],"kwargs":{"format":"١٢"},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:naturalsize","args":[3000000],"kwargs":{"format":" x "},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:naturalsize","args":[3000000],"kwargs":{"format":"\t\u000b\f"},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:naturalsize","args":[3000000],"kwargs":{"format":"wordé"},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:naturalsize","args":[3000000],"kwargs":{"format":"a\r\nb"},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:naturalsize","args":[3000000],"kwargs":{"format":"x y"},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:naturalsize","args":[3000000],"kwargs":{"format":"ab"},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:naturalsize","args":[3000000],"kwargs":{"format":"(a|b)"},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:naturalsize","args":[3000000],"kwargs":{"format":"é"},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:naturalsize","args":[3000000],"kwargs":{"format":"é"},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:naturalsize","args":[3000000],"kwargs":{"format":"İstanbul"},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:naturalsize","args":[3000000],"kwargs":{"format":"straße"},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:naturalsize","args":[3000000],"kwargs":{"format":"𝄞"},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:naturalsize","args":[3000000],"kwargs":{"format":"a​b"},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:naturalsize","args":[3000000],"kwargs":{"format":"x y"},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:naturalsize","args":[3000000],"kwargs":{"format":"﻿bom"},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:naturalsize","args":[3000000],"kwargs":{"format":"٠١٢"},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:naturalsize","args":[3000000],"kwargs":{"format":"שלום abc"},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:naturalsize","args":[3000000],"kwargs":{"format":"Ä"},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:naturalsize","args":[3000000],"kwargs":{"format":"ＡＢ"},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:naturalsize","args":[3000000],"kwargs":{"format":"ǅungla"},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:clamp","args":[3.5,"{0.real}"],"kwargs":{},"result":"3.5","error":null,"state":null}
+{"fn":"humanize:clamp","args":[2,"{0.imag:.2f}"],"kwargs":{},"result":"0.00","error":null,"state":null}
+{"fn":"humanize:clamp","args":[1.5,"{0.numerator}"],"kwargs":{},"result":null,"error":"AttributeError","state":null}
+{"fn":"humanize:clamp","args":[4,"{0.denominator}"],"kwargs":{},"result":"1","error":null,"state":null}
+{"fn":"humanize:clamp","args":[1,"{0[a]:>5}"],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:clamp","args":[1.5,"{!r}"],"kwargs":{},"result":"1.5","error":null,"state":null}
+{"fn":"humanize:ordinal","args":["-NaN"],"kwargs":{},"result":"NaN","error":null,"state":null}
+{"fn":"humanize:intcomma","args":["-nan"],"kwargs":{},"result":"NaN","error":null,"state":null}
+{"fn":"humanize:intword","args":["+NaN"],"kwargs":{},"result":"NaN","error":null,"state":null}
+{"fn":"humanize:apnumber","args":["-nan"],"kwargs":{},"result":"NaN","error":null,"state":null}
+{"fn":"humanize:fractional","args":["-NaN"],"kwargs":{},"result":"NaN","error":null,"state":null}
+{"fn":"humanize:scientific","args":["-nan"],"kwargs":{},"result":"NaN","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":["-nan"],"kwargs":{},"result":null,"error":"ValueError","state":null}
+{"fn":"humanize:natural_list","args":[[1e+16,9999999999999998.0,0.0001,0.00009999999999999999]],"kwargs":{},"result":"1e+16, 9999999999999998.0, 0.0001 and 9.999999999999999e-05","error":null,"state":null}
+{"fn":"humanize:clamp","args":[1e+16],"kwargs":{},"result":"1e+16","error":null,"state":null}
+{"fn":"humanize:clamp","args":[9999999999999998.0],"kwargs":{},"result":"9999999999999998.0","error":null,"state":null}
+{"fn":"humanize:clamp","args":[0.0001],"kwargs":{},"result":"0.0001","error":null,"state":null}
+{"fn":"humanize:clamp","args":[0.00009999999999999999],"kwargs":{},"result":"9.999999999999999e-05","error":null,"state":null}
+{"fn":"humanize:ordinal","args":["𐵁𐵂"],"kwargs":{},"result":"𐵁𐵂","error":null,"state":null}
+{"fn":"humanize:intcomma","args":["𐵀"],"kwargs":{},"result":"𐵀","error":null,"state":null}
+{"fn":"humanize:apnumber","args":["𜳵"],"kwargs":{},"result":"𜳵","error":null,"state":null}
+{"fn":"humanize:fractional","args":["𜳱.𜳵"],"kwargs":{},"result":"𜳱.𜳵","error":null,"state":null}
+{"fn":"humanize:natural_list","args":[[["🫩","𐵎"]]],"kwargs":{},"result":"['\\U0001fae9', '\\U00010d4e']","error":null,"state":null}
+{"fn":"humanize:clamp","args":[1,"🫩{:}"],"kwargs":{},"result":"🫩1","error":null,"state":null}
+{"fn":"humanize:intcomma","args":["0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001"],"kwargs":{},"result":"1","error":null,"state":null}
+{"fn":"humanize:apnumber","args":[18446744073709551616],"kwargs":{},"result":"18446744073709551616","error":null,"state":null}
+{"fn":"humanize:intword","args":[18446744073709551616],"kwargs":{},"result":"18.4 quintillion","error":null,"state":null}
+{"fn":"humanize:ordinal","args":[9223372036854775808],"kwargs":{},"result":"9223372036854775808th","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[9223372036854775807],"kwargs":{},"result":"9.2 EB","error":null,"state":null}
+{"fn":"humanize:intword","args":[1234567,"%.12f"],"kwargs":{},"result":"1.234567000000 million","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[1234567],"kwargs":{"format":"%.13f"},"result":"1.2345670000000 MB","error":null,"state":null}
+{"fn":"humanize:intcomma","args":[1234.5678,11],"kwargs":{},"result":"1,234.56780000000","error":null,"state":null}
+{"fn":"humanize:intword","args":[999950000],"kwargs":{},"result":"1.0 billion","error":null,"state":null}
+{"fn":"humanize:intword","args":[999999999999999999999999],"kwargs":{},"result":"1.0 septillion","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[999999],"kwargs":{},"result":"1.0 MB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[1048575],"kwargs":{"binary":true},"result":"1.0 MiB","error":null,"state":null}
+{"fn":"humanize:metric","args":[999.95],"kwargs":{},"result":"1.00 k","error":null,"state":null}
+{"fn":"humanize:metric","args":[9.9995e-7,"F"],"kwargs":{},"result":"1.00 μF","error":null,"state":null}
+{"fn":"humanize:natural_list","args":[["ab","c d","e f"]],"kwargs":{},"result":"ab, c d and e f","error":null,"state":null}
+{"fn":"humanize:ordinal","args":[" "],"kwargs":{},"result":" ","error":null,"state":null}
+{"fn":"humanize:natural_list","args":[[[""]]],"kwargs":{},"result":"['\\x85']","error":null,"state":null}
+{"fn":"humanize:intcomma","args":[1234567890123456789],"kwargs":{},"result":"1,234,567,890,123,456,789","error":null,"state":null}
+{"fn":"humanize:intcomma","args":[-1234567.891,2],"kwargs":{},"result":"-1,234,567.89","error":null,"state":null}
+{"fn":"humanize:intcomma","args":["1.000,5"],"kwargs":{},"result":"1.0005","error":null,"state":null}
+{"fn":"humanize:intcomma","args":["1,5"],"kwargs":{},"result":"15","error":null,"state":null}
+{"fn":"humanize:clamp","args":[1.5,"{٠}"],"kwargs":{},"result":"1.5","error":null,"state":null}
+{"fn":"humanize:clamp","args":[1.5,"{𝟎:.2f}"],"kwargs":{},"result":"1.50","error":null,"state":null}
+{"fn":"humanize:clamp","args":[1.5,"{0٠}"],"kwargs":{},"result":"1.5","error":null,"state":null}
+{"fn":"humanize:clamp","args":[1.5,"{99999999999999999999}"],"kwargs":{},"result":null,"error":"ValueError","state":null}
+{"fn":"humanize:clamp","args":[1.5,"{9223372036854775807}"],"kwargs":{},"result":null,"error":"IndexError","state":null}
+{"fn":"humanize:clamp","args":[1.5,"{9223372036854775808}"],"kwargs":{},"result":null,"error":"ValueError","state":null}
+{"fn":"humanize:clamp","args":[1.5,"{²}"],"kwargs":{},"result":null,"error":"KeyError","state":null}
+{"fn":"humanize:clamp","args":[0.0,"{a{}}"],"kwargs":{},"result":null,"error":"ValueError","state":null}
+{"fn":"humanize:clamp","args":[0.0,"{0.{}}"],"kwargs":{},"result":null,"error":"ValueError","state":null}
+{"fn":"humanize:clamp","args":[0.0,"{0[{}]}"],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:clamp","args":[0.0,"{0[}]}"],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:clamp","args":[0.0,"{[}"],"kwargs":{},"result":null,"error":"ValueError","state":null}
+{"fn":"humanize:clamp","args":[0.0,"{0!{}}"],"kwargs":{},"result":null,"error":"ValueError","state":null}
+{"fn":"humanize:clamp","args":[0.0,"{0!r{}}"],"kwargs":{},"result":null,"error":"ValueError","state":null}
+{"fn":"humanize:clamp","args":[0.0,"{!}"],"kwargs":{},"result":null,"error":"ValueError","state":null}
+{"fn":"humanize:clamp","args":[0.0,"{0!"],"kwargs":{},"result":null,"error":"ValueError","state":null}
+{"fn":"humanize:clamp","args":[0.0,"{:"],"kwargs":{},"result":null,"error":"ValueError","state":null}
+{"fn":"humanize:clamp","args":[1.5,"{:{}}"],"kwargs":{},"result":null,"error":"IndexError","state":null}
+{"fn":"humanize:clamp","args":[1.5,"{0{:}{}1}x"],"kwargs":{},"result":null,"error":"ValueError","state":null}
+{"fn":"humanize:intcomma","args":[1234567,2147483648],"kwargs":{},"result":null,"error":"ValueError","state":null}
+{"fn":"humanize:intcomma","args":[1234567,9223372036854775807],"kwargs":{},"result":null,"error":"ValueError","state":null}
+{"fn":"humanize:intcomma","args":[1234567,9223372036854775808],"kwargs":{},"result":null,"error":"ValueError","state":null}
+{"fn":"humanize:metric","args":[1500,"",2147483649],"kwargs":{},"result":null,"error":"ValueError","state":null}
+{"fn":"humanize:metric","args":[1500,"",1e+300],"kwargs":{},"result":null,"error":"ValueError","state":null}
+{"fn":"humanize:metric","args":[1e+40,"",9223372036854775807],"kwargs":{},"result":null,"error":"ValueError","state":null}
+{"fn":"humanize:scientific","args":[1.5,2147483648],"kwargs":{},"result":null,"error":"ValueError","state":null}
+{"fn":"humanize:intword","args":[1200000000,5],"kwargs":{},"result":null,"error":"AttributeError","state":null}
+{"fn":"humanize:intword","args":[1953,0.0],"kwargs":{},"result":null,"error":"ZeroDivisionError","state":null}
+{"fn":"humanize:intword","args":[2000,2],"kwargs":{},"result":null,"error":"ZeroDivisionError","state":null}
+{"fn":"humanize:intword","args":[2000,true],"kwargs":{},"result":null,"error":"AttributeError","state":null}
+{"fn":"humanize:intword","args":[2000,false],"kwargs":{},"result":null,"error":"ZeroDivisionError","state":null}
+{"fn":"humanize:intword","args":[2000,-3.5],"kwargs":{},"result":null,"error":"AttributeError","state":null}
+{"fn":"humanize:intword","args":[999999,1000],"kwargs":{},"result":null,"error":"AttributeError","state":null}
+{"fn":"humanize:naturalsize","args":[867361737988,true,false,-1],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:naturalsize","args":["inf",false,false,5],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:naturalsize","args":[3000,false,false,true],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:clamp","args":[1.5,"{:9223372036854775807}"],"kwargs":{},"result":null,"error":"MemoryError","state":null}
+{"fn":"humanize:clamp","args":[1.5,"{:281474976710656}"],"kwargs":{},"result":null,"error":"MemoryError","state":null}
+{"fn":"humanize:clamp","args":[7,"{:0=281474976710656}"],"kwargs":{},"result":null,"error":"MemoryError","state":null}
+{"fn":"humanize:clamp","args":[1,"{!s:281474976710656}"],"kwargs":{},"result":null,"error":"MemoryError","state":null}
+{"fn":"humanize:intword","args":[1234567,"%9223372036854775807f"],"kwargs":{},"result":null,"error":"MemoryError","state":null}
+{"fn":"humanize:intword","args":[1234567,"%9223372036854775808f"],"kwargs":{},"result":null,"error":"ValueError","state":null}
+{"fn":"humanize:intword","args":[1234567,"%.2147483648f"],"kwargs":{},"result":null,"error":"ValueError","state":null}
+{"fn":"humanize:intword","args":[1234567,"%.99999999999999999999s"],"kwargs":{},"result":null,"error":"ValueError","state":null}
+{"fn":"humanize:naturalsize","args":[3000,false,false,"%-281474976710656f"],"kwargs":{},"result":null,"error":"MemoryError","state":null}

@@ -1,0 +1,1579 @@
+{
+  "port": "humanize-go",
+  "upstream": {
+    "package": "humanize",
+    "version": "4.17.0",
+    "commit": "a95004512dde4e8f0269946bb4af754382347441",
+    "python": "3.12.3",
+    "license": "MIT",
+    "source": "https://github.com/python-humanize/humanize/tree/4.17.0"
+  },
+  "toolchain": "go1.27.1 (cgo for the C library's log, log10 and pow)",
+  "harness": {
+    "repo": "https://github.com/Pushkal-Gupta/pgchangeling",
+    "commit": "95919aa51911883105b5b36cfaedf37dd817fddb",
+    "note": "measured with the harness at this commit, with its package renamed from shapeshifter to pgchangeling (no other change)"
+  },
+  "comparison": [
+    "Every ported function returns a str, or None. go test (humanize/tape_test.go) and the PGchangeling replay both compare the text exactly.",
+    "Exceptions are compared by type name only, not by message.",
+    "A call the port does not support answers unsupported, which never matches.",
+    "Calls whose arguments or result do not survive JSON were skipped by the recorder: NaN and infinite floats, ints of more than 4,300 digits, functions. Calls with U+0085, U+2028 or U+2029 were dropped by the generators (9 edge, 18 holdout)."
+  ],
+  "tapes": [
+    {
+      "file": "shadow/edge.jsonl",
+      "role": "edge",
+      "sha256": "8326829d47448b426455bbf8558e8f3cd594333f5cec14fe9c65210c6e98cd18",
+      "calls": 18858,
+      "matched": 18858,
+      "origin": "python fuzz/edge_tape.py shadow/edge.jsonl: format specifications on clamp(), printf formats on intword() and naturalsize(), metric() and fractional() at rounding boundaries, repr() escapes, characters Unicode added after 15.0; then 353 calls added after the first mutation check (mutant_cases()). The first 18,505 lines are the v0.1.0 edge tape, byte for byte.",
+      "seed": null
+    },
+    {
+      "file": "shadow/holdout.jsonl",
+      "role": "holdout",
+      "sha256": "eb4655502fd14b19b7136c91dca45379ec311fb1ca24c677cb0a1ccd560715c4",
+      "calls": 19982,
+      "matched": 19982,
+      "origin": "python fuzz/gen_tape.py shadow/holdout.jsonl 2000 7, recorded after the port matched the suite, random and edge tapes; never used to change the port; recorded again on 2026-12-03 with --coverage, byte for byte the same tape",
+      "seed": 7
+    },
+    {
+      "file": "shadow/random.jsonl",
+      "role": "random",
+      "sha256": "2348032563c24c7f6a4ec9e565fa972f3ceb43ed9b577dfd80be3dbf39b1deb1",
+      "calls": 4000,
+      "matched": 4000,
+      "origin": "python fuzz/gen_tape.py shadow/random.jsonl 400 20261202; recorded again on 2026-12-03 with --coverage, byte for byte the same tape",
+      "seed": 20261202
+    },
+    {
+      "file": "shadow/suite.jsonl",
+      "role": "suite",
+      "sha256": "17c0dfb277a11ea9777c526c3d348d069303388c3cfc2b214efd6be94d0eddb7",
+      "calls": 475,
+      "matched": 475,
+      "origin": "humanize 4.17.0's tests/test_number.py, tests/test_filesize.py and tests/test_lists.py and the doctests of number.py, filesize.py and lists.py, run under pytest inside the recorder with a humanize:NAME and a humanize.MODULE:NAME target for each ported function; recorded again on 2026-12-03 with python -m pgchangeling --coverage from a checkout of tag 4.17.0, byte for byte the same tape",
+      "seed": null
+    }
+  ],
+  "coverage": {
+    "tool": "coverage.py 7.18.0 --branch",
+    "scope": [
+      "humanize/filesize.py",
+      "humanize/lists.py",
+      "humanize/number.py"
+    ],
+    "lines": [
+      208,
+      210
+    ],
+    "branches": [
+      80,
+      82
+    ],
+    "by_tape": {
+      "edge": {
+        "lines": [
+          196,
+          210
+        ],
+        "branches": [
+          70,
+          82
+        ]
+      },
+      "holdout": {
+        "lines": [
+          201,
+          210
+        ],
+        "branches": [
+          74,
+          82
+        ]
+      },
+      "random": {
+        "lines": [
+          200,
+          210
+        ],
+        "branches": [
+          73,
+          82
+        ]
+      },
+      "suite": {
+        "lines": [
+          206,
+          210
+        ],
+        "branches": [
+          79,
+          82
+        ]
+      }
+    },
+    "missed": [
+      "Scope: humanize/number.py, filesize.py and lists.py, the modules the port reproduces. The recorder measures the whole humanize package; fuzz/coverage_scope.py drops the time functions, the locale machinery (i18n.py) and the version file, and recounts.",
+      "number.py line 91: the final return \"\" of _format_not_finite, which its callers only reach with NaN or an infinity.",
+      "number.py line 203: intcomma() translating its separators for a locale other than English; the port has English only.",
+      "Each tape was recorded again with --coverage into a scratch directory; every re-recorded tape was byte for byte the committed one."
+    ]
+  },
+  "mutation": {
+    "tool": "pgchangeling mutate",
+    "driven_by": "tape replay only",
+    "mutants": 1460,
+    "killed": 1057,
+    "survived": 332,
+    "unviable": 62,
+    "timeout": 9,
+    "score": 0.761,
+    "by_tape": {
+      "shadow/edge.jsonl": 918,
+      "shadow/holdout.jsonl": 1008,
+      "shadow/random.jsonl": 948,
+      "shadow/suite.jsonl": 644
+    },
+    "operators": [
+      "arithmetic",
+      "boolean",
+      "integer",
+      "logical",
+      "not",
+      "relational"
+    ],
+    "survivors": [
+      {
+        "where": "humanize/call.go:19",
+        "change": "'true' -> 'false'"
+      },
+      {
+        "where": "humanize/call.go:24",
+        "change": "'1' -> '0'",
+        "why": "equivalent: passes the value as ordinal()'s gender, which has no effect in the English locale"
+      },
+      {
+        "where": "humanize/call.go:59",
+        "change": "'false' -> 'true'"
+      },
+      {
+        "where": "humanize/call.go:89",
+        "change": "'>=' -> '>'"
+      },
+      {
+        "where": "humanize/call.go:89",
+        "change": "'0' -> '1'",
+        "why": "equivalent: only differs for a name with ':' as its first character; every recorded name has a module before the colon"
+      },
+      {
+        "where": "humanize/call.go:112",
+        "change": "'!=' -> '=='"
+      },
+      {
+        "where": "humanize/call.go:157",
+        "change": "'!=' -> '=='"
+      },
+      {
+        "where": "humanize/filesize.go:18",
+        "change": "'||' -> '&&'"
+      },
+      {
+        "where": "humanize/filesize.go:18",
+        "change": "'1' -> '2'"
+      },
+      {
+        "where": "humanize/filesize.go:18",
+        "change": "'1' -> '0'"
+      },
+      {
+        "where": "humanize/filesize.go:21",
+        "change": "'<=' -> '<'"
+      },
+      {
+        "where": "humanize/filesize.go:21",
+        "change": "'0' -> '1'",
+        "why": "equivalent: mLog is only called with a byte count of at least the base (1000 or 1024) and with the base, both above 1"
+      },
+      {
+        "where": "humanize/filesize.go:54",
+        "change": "'<' -> '<='"
+      },
+      {
+        "where": "humanize/filesize.go:78",
+        "change": "'||' -> '&&'",
+        "why": "equivalent: naturalsize's exponent is between 1 and the number of suffixes, so the index is always in range"
+      },
+      {
+        "where": "humanize/filesize.go:78",
+        "change": "'>=' -> '>'",
+        "why": "equivalent: as above"
+      },
+      {
+        "where": "humanize/format.go:38",
+        "change": "'1' -> '2'",
+        "why": "equivalent: any negative precision asks strconv for the shortest digits"
+      },
+      {
+        "where": "humanize/format.go:45",
+        "change": "'1' -> '2'"
+      },
+      {
+        "where": "humanize/format.go:73",
+        "change": "'<' -> '<='"
+      },
+      {
+        "where": "humanize/format.go:73",
+        "change": "'0' -> '1'"
+      },
+      {
+        "where": "humanize/format.go:78",
+        "change": "'0' -> '1'"
+      },
+      {
+        "where": "humanize/format.go:91",
+        "change": "'0' -> '1'"
+      },
+      {
+        "where": "humanize/format.go:92",
+        "change": "'0' -> '1'"
+      },
+      {
+        "where": "humanize/format.go:113",
+        "change": "'<=' -> '<'"
+      },
+      {
+        "where": "humanize/format.go:113",
+        "change": "'4' -> '5'"
+      },
+      {
+        "where": "humanize/format.go:124",
+        "change": "'0' -> '1'"
+      },
+      {
+        "where": "humanize/format.go:130",
+        "change": "'0' -> '1'"
+      },
+      {
+        "where": "humanize/format.go:137",
+        "change": "'<' -> '<='"
+      },
+      {
+        "where": "humanize/format.go:209",
+        "change": "'0' -> '1'"
+      },
+      {
+        "where": "humanize/format.go:215",
+        "change": "'>' -> '>='"
+      },
+      {
+        "where": "humanize/format.go:215",
+        "change": "'10' -> '11'"
+      },
+      {
+        "where": "humanize/format.go:215",
+        "change": "'10' -> '9'"
+      },
+      {
+        "where": "humanize/format.go:227",
+        "change": "'1' -> '2'"
+      },
+      {
+        "where": "humanize/format.go:227",
+        "change": "'1' -> '0'",
+        "why": "equivalent: a missing width of 0 instead of -1: both are below every text length, so no padding either way"
+      },
+      {
+        "where": "humanize/format.go:230",
+        "change": "'-' -> '+'"
+      },
+      {
+        "where": "humanize/format.go:232",
+        "change": "'true' -> 'false'"
+      },
+      {
+        "where": "humanize/format.go:234",
+        "change": "'-' -> '+'"
+      },
+      {
+        "where": "humanize/format.go:234",
+        "change": "'>=' -> '>'"
+      },
+      {
+        "where": "humanize/format.go:234",
+        "change": "'1' -> '2'"
+      },
+      {
+        "where": "humanize/format.go:234",
+        "change": "'1' -> '0'"
+      },
+      {
+        "where": "humanize/format.go:259",
+        "change": "'>' -> '>='"
+      },
+      {
+        "where": "humanize/format.go:273",
+        "change": "'==' -> '!='"
+      },
+      {
+        "where": "humanize/format.go:284",
+        "change": "'1' -> '2'"
+      },
+      {
+        "where": "humanize/format.go:300",
+        "change": "'>' -> '>='"
+      },
+      {
+        "where": "humanize/format.go:300",
+        "change": "'32' -> '33'"
+      },
+      {
+        "where": "humanize/format.go:300",
+        "change": "'32' -> '31'"
+      },
+      {
+        "where": "humanize/format.go:300",
+        "change": "'&&' -> '||'"
+      },
+      {
+        "where": "humanize/format.go:300",
+        "change": "'<' -> '<='"
+      },
+      {
+        "where": "humanize/format.go:300",
+        "change": "'128' -> '129'"
+      },
+      {
+        "where": "humanize/format.go:300",
+        "change": "'128' -> '127'",
+        "why": "equivalent: changes only the message of the ValueError for type DEL; the replay compares exception types"
+      },
+      {
+        "where": "humanize/format.go:330",
+        "change": "'0' -> '1'"
+      },
+      {
+        "where": "humanize/format.go:344",
+        "change": "'1' -> '0'"
+      },
+      {
+        "where": "humanize/format.go:357",
+        "change": "'0' -> '1'"
+      },
+      {
+        "where": "humanize/format.go:392",
+        "change": "'0' -> '1'",
+        "why": "equivalent: zero padding to width 1 adds nothing: the digit string is never empty there"
+      },
+      {
+        "where": "humanize/format.go:402",
+        "change": "'>' -> '>='"
+      },
+      {
+        "where": "humanize/format.go:448",
+        "change": "'<' -> '<='"
+      },
+      {
+        "where": "humanize/format.go:448",
+        "change": "'0' -> '1'"
+      },
+      {
+        "where": "humanize/format.go:448",
+        "change": "'||' -> '&&'"
+      },
+      {
+        "where": "humanize/format.go:448",
+        "change": "'>' -> '>='"
+      },
+      {
+        "where": "humanize/format.go:451",
+        "change": "'0' -> '1'"
+      },
+      {
+        "where": "humanize/format.go:451",
+        "change": "'false' -> 'true'"
+      },
+      {
+        "where": "humanize/format.go:469",
+        "change": "'10' -> '11'",
+        "why": "unrecordable: base 10 then skips intStr's 4,300-digit check; only an int argument of more than 4,300 digits reaches it, and the recorder cannot write one"
+      },
+      {
+        "where": "humanize/format.go:469",
+        "change": "'10' -> '9'"
+      },
+      {
+        "where": "humanize/format.go:492",
+        "change": "'0' -> '1'"
+      },
+      {
+        "where": "humanize/format.go:546",
+        "change": "'>' -> '>='"
+      },
+      {
+        "where": "humanize/format.go:552",
+        "change": "'>' -> '>='"
+      },
+      {
+        "where": "humanize/format.go:599",
+        "change": "'==' -> '!='"
+      },
+      {
+        "where": "humanize/number.go:18",
+        "change": "'10' -> '11'"
+      },
+      {
+        "where": "humanize/number.go:20",
+        "change": "'10' -> '11'"
+      },
+      {
+        "where": "humanize/number.go:26",
+        "change": "'1' -> '2'",
+        "why": "equivalent: math.IsInf only looks at the sign of its second argument"
+      },
+      {
+        "where": "humanize/number.go:28",
+        "change": "'1' -> '2'"
+      },
+      {
+        "where": "humanize/number.go:28",
+        "change": "'1' -> '0'"
+      },
+      {
+        "where": "humanize/number.go:41",
+        "change": "'&&' -> '||'"
+      },
+      {
+        "where": "humanize/number.go:100",
+        "change": "removed '!'"
+      },
+      {
+        "where": "humanize/number.go:134",
+        "change": "'0' -> '1'"
+      },
+      {
+        "where": "humanize/number.go:153",
+        "change": "'0' -> '1'"
+      },
+      {
+        "where": "humanize/number.go:203",
+        "change": "'<=' -> '<'"
+      },
+      {
+        "where": "humanize/number.go:211",
+        "change": "'>' -> '>='"
+      },
+      {
+        "where": "humanize/number.go:223",
+        "change": "'<=' -> '<'"
+      },
+      {
+        "where": "humanize/number.go:231",
+        "change": "'0' -> '1'"
+      },
+      {
+        "where": "humanize/number.go:231",
+        "change": "'<' -> '<='"
+      },
+      {
+        "where": "humanize/number.go:231",
+        "change": "'0' -> '1'"
+      },
+      {
+        "where": "humanize/number.go:231",
+        "change": "'<' -> '<='"
+      },
+      {
+        "where": "humanize/number.go:231",
+        "change": "'0' -> '1'"
+      },
+      {
+        "where": "humanize/number.go:232",
+        "change": "'1' -> '2'"
+      },
+      {
+        "where": "humanize/number.go:342",
+        "change": "'>=' -> '>'"
+      },
+      {
+        "where": "humanize/number.go:342",
+        "change": "'0' -> '1'"
+      },
+      {
+        "where": "humanize/number.go:412",
+        "change": "'<' -> '<='"
+      },
+      {
+        "where": "humanize/number.go:412",
+        "change": "'0' -> '1'"
+      },
+      {
+        "where": "humanize/number.go:415",
+        "change": "'||' -> '&&'"
+      },
+      {
+        "where": "humanize/number.go:415",
+        "change": "'>' -> '>='"
+      },
+      {
+        "where": "humanize/number.go:415",
+        "change": "'1' -> '2'"
+      },
+      {
+        "where": "humanize/number.go:415",
+        "change": "'30' -> '31'"
+      },
+      {
+        "where": "humanize/number.go:415",
+        "change": "'30' -> '29'"
+      },
+      {
+        "where": "humanize/number.go:421",
+        "change": "'>' -> '>='"
+      },
+      {
+        "where": "humanize/number.go:421",
+        "change": "'0' -> '1'"
+      },
+      {
+        "where": "humanize/number.go:424",
+        "change": "'>' -> '>='"
+      },
+      {
+        "where": "humanize/number.go:424",
+        "change": "'1' -> '2'"
+      },
+      {
+        "where": "humanize/number.go:424",
+        "change": "'30' -> '31'"
+      },
+      {
+        "where": "humanize/number.go:424",
+        "change": "'30' -> '29'"
+      },
+      {
+        "where": "humanize/number.go:430",
+        "change": "'0' -> '1'"
+      },
+      {
+        "where": "humanize/number.go:435",
+        "change": "'>' -> '>='"
+      },
+      {
+        "where": "humanize/number.go:435",
+        "change": "'330' -> '331'"
+      },
+      {
+        "where": "humanize/number.go:435",
+        "change": "'330' -> '329'"
+      },
+      {
+        "where": "humanize/number.go:438",
+        "change": "'64' -> '65'"
+      },
+      {
+        "where": "humanize/number.go:438",
+        "change": "'64' -> '63'"
+      },
+      {
+        "where": "humanize/printf.go:12",
+        "change": "'1' -> '2'"
+      },
+      {
+        "where": "humanize/printf.go:69",
+        "change": "'1' -> '2'"
+      },
+      {
+        "where": "humanize/printf.go:69",
+        "change": "'1' -> '0'",
+        "why": "equivalent: a missing printf width of 0 instead of -1: printfOutput raises it to the text length either way"
+      },
+      {
+        "where": "humanize/printf.go:69",
+        "change": "'1' -> '2'"
+      },
+      {
+        "where": "humanize/printf.go:78",
+        "change": "removed '!'"
+      },
+      {
+        "where": "humanize/printf.go:82",
+        "change": "'>=' -> '>'",
+        "why": "equivalent: a '0' is always taken as a flag before the width is read, so a width never starts with it"
+      },
+      {
+        "where": "humanize/printf.go:86",
+        "change": "'>' -> '>='"
+      },
+      {
+        "where": "humanize/printf.go:93",
+        "change": "'0' -> '1'"
+      },
+      {
+        "where": "humanize/printf.go:96",
+        "change": "removed '!'",
+        "why": "equivalent: both branches raise TypeError; only the message differs"
+      },
+      {
+        "where": "humanize/printf.go:100",
+        "change": "'&&' -> '||'"
+      },
+      {
+        "where": "humanize/printf.go:100",
+        "change": "'<=' -> '<'"
+      },
+      {
+        "where": "humanize/printf.go:104",
+        "change": "'>' -> '>='"
+      },
+      {
+        "where": "humanize/printf.go:129",
+        "change": "'>' -> '>='"
+      },
+      {
+        "where": "humanize/printf.go:142",
+        "change": "'false' -> 'true'",
+        "why": "equivalent: noNeg0 only changes a result of negative zero, and intword and naturalsize only format numbers of magnitude 1 or more"
+      },
+      {
+        "where": "humanize/printf.go:146",
+        "change": "removed '!'"
+      },
+      {
+        "where": "humanize/printf.go:146",
+        "change": "'||' -> '&&'"
+      },
+      {
+        "where": "humanize/printf.go:146",
+        "change": "'<' -> '<='"
+      },
+      {
+        "where": "humanize/printf.go:146",
+        "change": "'0' -> '1'"
+      },
+      {
+        "where": "humanize/printf.go:146",
+        "change": "'||' -> '&&'"
+      },
+      {
+        "where": "humanize/printf.go:146",
+        "change": "'>' -> '>='"
+      },
+      {
+        "where": "humanize/printf.go:151",
+        "change": "'!=' -> '=='"
+      },
+      {
+        "where": "humanize/printf.go:151",
+        "change": "'1' -> '2'"
+      },
+      {
+        "where": "humanize/printf.go:151",
+        "change": "'1' -> '0'"
+      },
+      {
+        "where": "humanize/printf.go:159",
+        "change": "'-' -> '+'"
+      },
+      {
+        "where": "humanize/printf.go:159",
+        "change": "'1' -> '2'",
+        "why": "equivalent: changes only the index in the ValueError message"
+      },
+      {
+        "where": "humanize/printf.go:159",
+        "change": "'1' -> '0'"
+      },
+      {
+        "where": "humanize/printf.go:180",
+        "change": "'==' -> '!='"
+      },
+      {
+        "where": "humanize/printf.go:180",
+        "change": "'||' -> '&&'"
+      },
+      {
+        "where": "humanize/printf.go:180",
+        "change": "'==' -> '!='"
+      },
+      {
+        "where": "humanize/printf.go:180",
+        "change": "'||' -> '&&'"
+      },
+      {
+        "where": "humanize/printf.go:180",
+        "change": "'==' -> '!='",
+        "why": "equivalent: both branches raise TypeError; only the message differs"
+      },
+      {
+        "where": "humanize/printf.go:188",
+        "change": "'8' -> '9'"
+      },
+      {
+        "where": "humanize/printf.go:188",
+        "change": "'8' -> '7'"
+      },
+      {
+        "where": "humanize/printf.go:190",
+        "change": "'16' -> '17'"
+      },
+      {
+        "where": "humanize/printf.go:190",
+        "change": "'16' -> '15'"
+      },
+      {
+        "where": "humanize/printf.go:194",
+        "change": "'==' -> '!='"
+      },
+      {
+        "where": "humanize/printf.go:194",
+        "change": "'10' -> '11'"
+      },
+      {
+        "where": "humanize/printf.go:194",
+        "change": "'10' -> '9'"
+      },
+      {
+        "where": "humanize/printf.go:199",
+        "change": "'==' -> '!='"
+      },
+      {
+        "where": "humanize/printf.go:202",
+        "change": "'>' -> '>='"
+      },
+      {
+        "where": "humanize/printf.go:205",
+        "change": "'!=' -> '=='"
+      },
+      {
+        "where": "humanize/printf.go:205",
+        "change": "'0' -> '1'"
+      },
+      {
+        "where": "humanize/printf.go:230",
+        "change": "'>' -> '>='"
+      },
+      {
+        "where": "humanize/printf.go:230",
+        "change": "'0' -> '1'"
+      },
+      {
+        "where": "humanize/printf.go:242",
+        "change": "'<' -> '<='"
+      },
+      {
+        "where": "humanize/printf.go:250",
+        "change": "'>' -> '>='"
+      },
+      {
+        "where": "humanize/printf.go:255",
+        "change": "'!=' -> '=='"
+      },
+      {
+        "where": "humanize/printf.go:255",
+        "change": "'0' -> '1'"
+      },
+      {
+        "where": "humanize/printf.go:255",
+        "change": "'||' -> '&&'"
+      },
+      {
+        "where": "humanize/printf.go:255",
+        "change": "'||' -> '&&'"
+      },
+      {
+        "where": "humanize/printf.go:256",
+        "change": "'2' -> '3'"
+      },
+      {
+        "where": "humanize/printf.go:256",
+        "change": "'2' -> '1'"
+      },
+      {
+        "where": "humanize/printf.go:257",
+        "change": "'!=' -> '=='"
+      },
+      {
+        "where": "humanize/printf.go:258",
+        "change": "'2' -> '3'"
+      },
+      {
+        "where": "humanize/printf.go:258",
+        "change": "'2' -> '1'"
+      },
+      {
+        "where": "humanize/printf.go:260",
+        "change": "'2' -> '3'"
+      },
+      {
+        "where": "humanize/printf.go:260",
+        "change": "'2' -> '1'",
+        "why": "equivalent: the '#' prefix width only matters for %x and %o, which raise TypeError here because intword and naturalsize pass floats"
+      },
+      {
+        "where": "humanize/printf.go:261",
+        "change": "'<' -> '<='"
+      },
+      {
+        "where": "humanize/printf.go:261",
+        "change": "'0' -> '1'"
+      },
+      {
+        "where": "humanize/printf.go:262",
+        "change": "'0' -> '1'"
+      },
+      {
+        "where": "humanize/printf.go:264",
+        "change": "'2' -> '3'"
+      },
+      {
+        "where": "humanize/printf.go:264",
+        "change": "'2' -> '1'"
+      },
+      {
+        "where": "humanize/printf.go:266",
+        "change": "'>' -> '>='"
+      },
+      {
+        "where": "humanize/printf.go:274",
+        "change": "'0' -> '1'"
+      },
+      {
+        "where": "humanize/printf.go:275",
+        "change": "'2' -> '3'"
+      },
+      {
+        "where": "humanize/printf.go:275",
+        "change": "'2' -> '1'"
+      },
+      {
+        "where": "humanize/printf.go:279",
+        "change": "'>' -> '>='"
+      },
+      {
+        "where": "humanize/py.go:53",
+        "change": "'0' -> '1'"
+      },
+      {
+        "where": "humanize/py.go:58",
+        "change": "'<' -> '<='",
+        "why": "equivalent: U+0080 is not whitespace in either branch"
+      },
+      {
+        "where": "humanize/py.go:59",
+        "change": "'>=' -> '>'"
+      },
+      {
+        "where": "humanize/py.go:59",
+        "change": "'<=' -> '<'"
+      },
+      {
+        "where": "humanize/py.go:59",
+        "change": "'||' -> '&&'"
+      },
+      {
+        "where": "humanize/py.go:59",
+        "change": "'>=' -> '>'"
+      },
+      {
+        "where": "humanize/py.go:59",
+        "change": "'<=' -> '<'"
+      },
+      {
+        "where": "humanize/py.go:59",
+        "change": "'||' -> '&&'"
+      },
+      {
+        "where": "humanize/py.go:67",
+        "change": "'||' -> '&&'"
+      },
+      {
+        "where": "humanize/py.go:67",
+        "change": "'||' -> '&&'"
+      },
+      {
+        "where": "humanize/py.go:77",
+        "change": "'<' -> '<='"
+      },
+      {
+        "where": "humanize/py.go:78",
+        "change": "'1' -> '2'"
+      },
+      {
+        "where": "humanize/py.go:83",
+        "change": "'1' -> '2'"
+      },
+      {
+        "where": "humanize/py.go:89",
+        "change": "'true' -> 'false'"
+      },
+      {
+        "where": "humanize/py.go:90",
+        "change": "'0' -> '1'"
+      },
+      {
+        "where": "humanize/py.go:91",
+        "change": "'>=' -> '>'"
+      },
+      {
+        "where": "humanize/py.go:102",
+        "change": "'<' -> '<='"
+      },
+      {
+        "where": "humanize/py.go:102",
+        "change": "'127' -> '128'"
+      },
+      {
+        "where": "humanize/py.go:102",
+        "change": "'127' -> '126'"
+      },
+      {
+        "where": "humanize/py.go:122",
+        "change": "'>' -> '>='",
+        "why": "equivalent: Go's int64 to float64 conversion rounds to nearest even, like big.Float and like Python, so the fast path's bounds do not change the result"
+      },
+      {
+        "where": "humanize/py.go:122",
+        "change": "'1' -> '2'",
+        "why": "equivalent: as above"
+      },
+      {
+        "where": "humanize/py.go:122",
+        "change": "'1' -> '0'"
+      },
+      {
+        "where": "humanize/py.go:122",
+        "change": "'53' -> '54'"
+      },
+      {
+        "where": "humanize/py.go:122",
+        "change": "'53' -> '52'"
+      },
+      {
+        "where": "humanize/py.go:122",
+        "change": "'&&' -> '||'",
+        "why": "equivalent: as above"
+      },
+      {
+        "where": "humanize/py.go:122",
+        "change": "'<' -> '<='"
+      },
+      {
+        "where": "humanize/py.go:122",
+        "change": "'1' -> '2'"
+      },
+      {
+        "where": "humanize/py.go:122",
+        "change": "'1' -> '0'"
+      },
+      {
+        "where": "humanize/py.go:122",
+        "change": "'53' -> '54'"
+      },
+      {
+        "where": "humanize/py.go:122",
+        "change": "'53' -> '52'"
+      },
+      {
+        "where": "humanize/py.go:127",
+        "change": "'0' -> '1'"
+      },
+      {
+        "where": "humanize/py.go:153",
+        "change": "'0' -> '1'"
+      },
+      {
+        "where": "humanize/py.go:164",
+        "change": "'0' -> '1'"
+      },
+      {
+        "where": "humanize/py.go:179",
+        "change": "'false' -> 'true'"
+      },
+      {
+        "where": "humanize/py.go:183",
+        "change": "'&&' -> '||'"
+      },
+      {
+        "where": "humanize/py.go:184",
+        "change": "'false' -> 'true'"
+      },
+      {
+        "where": "humanize/py.go:190",
+        "change": "'false' -> 'true'"
+      },
+      {
+        "where": "humanize/py.go:198",
+        "change": "'0' -> '1'"
+      },
+      {
+        "where": "humanize/py.go:209",
+        "change": "'0' -> '1'"
+      },
+      {
+        "where": "humanize/py.go:214",
+        "change": "'64' -> '65'"
+      },
+      {
+        "where": "humanize/py.go:214",
+        "change": "'64' -> '63'"
+      },
+      {
+        "where": "humanize/py.go:216",
+        "change": "'&&' -> '||'",
+        "why": "equivalent: strconv.ParseFloat's error is always a *NumError, so ok is always true"
+      },
+      {
+        "where": "humanize/py.go:219",
+        "change": "'0' -> '1'"
+      },
+      {
+        "where": "humanize/py.go:219",
+        "change": "'false' -> 'true'"
+      },
+      {
+        "where": "humanize/py.go:235",
+        "change": "'0' -> '1'",
+        "why": "equivalent: a string with no digits that the syntax check lets through is refused by strconv.ParseFloat a line later"
+      },
+      {
+        "where": "humanize/py.go:248",
+        "change": "'false' -> 'true'"
+      },
+      {
+        "where": "humanize/py.go:255",
+        "change": "'0' -> '1'"
+      },
+      {
+        "where": "humanize/py.go:261",
+        "change": "'false' -> 'true'",
+        "why": "equivalent: an exponent with no digits is refused by strconv.ParseFloat a line later"
+      },
+      {
+        "where": "humanize/py.go:271",
+        "change": "'<' -> '<='"
+      },
+      {
+        "where": "humanize/py.go:275",
+        "change": "'<' -> '<='"
+      },
+      {
+        "where": "humanize/py.go:280",
+        "change": "'false' -> 'true'"
+      },
+      {
+        "where": "humanize/py.go:289",
+        "change": "'||' -> '&&'"
+      },
+      {
+        "where": "humanize/py.go:289",
+        "change": "'+' -> '-'",
+        "why": "equivalent: a trailing underscore makes float() fail first, so int() never sees it"
+      },
+      {
+        "where": "humanize/py.go:289",
+        "change": "'1' -> '0'"
+      },
+      {
+        "where": "humanize/py.go:289",
+        "change": "'>=' -> '>'"
+      },
+      {
+        "where": "humanize/py.go:289",
+        "change": "'||' -> '&&'"
+      },
+      {
+        "where": "humanize/py.go:289",
+        "change": "'+' -> '-'"
+      },
+      {
+        "where": "humanize/py.go:289",
+        "change": "'1' -> '0'"
+      },
+      {
+        "where": "humanize/py.go:289",
+        "change": "'||' -> '&&'"
+      },
+      {
+        "where": "humanize/py.go:289",
+        "change": "'+' -> '-'"
+      },
+      {
+        "where": "humanize/py.go:290",
+        "change": "'false' -> 'true'"
+      },
+      {
+        "where": "humanize/py.go:292",
+        "change": "'false' -> 'true'"
+      },
+      {
+        "where": "humanize/py.go:299",
+        "change": "'false' -> 'true'"
+      },
+      {
+        "where": "humanize/py.go:321",
+        "change": "'0' -> '1'"
+      },
+      {
+        "where": "humanize/py.go:324",
+        "change": "'>' -> '>='"
+      },
+      {
+        "where": "humanize/py.go:324",
+        "change": "'1' -> '2'"
+      },
+      {
+        "where": "humanize/py.go:324",
+        "change": "'1' -> '0'"
+      },
+      {
+        "where": "humanize/py.go:324",
+        "change": "'62' -> '63'"
+      },
+      {
+        "where": "humanize/py.go:324",
+        "change": "'62' -> '61'"
+      },
+      {
+        "where": "humanize/py.go:324",
+        "change": "'<' -> '<='"
+      },
+      {
+        "where": "humanize/py.go:324",
+        "change": "'1' -> '2'",
+        "why": "equivalent: int64(f) is exact for every float below 2**63, so the wider fast path gives the same integer"
+      },
+      {
+        "where": "humanize/py.go:324",
+        "change": "'1' -> '0'"
+      },
+      {
+        "where": "humanize/py.go:324",
+        "change": "'62' -> '63'"
+      },
+      {
+        "where": "humanize/py.go:324",
+        "change": "'62' -> '61'"
+      },
+      {
+        "where": "humanize/py.go:372",
+        "change": "'!=' -> '=='"
+      },
+      {
+        "where": "humanize/py.go:372",
+        "change": "'0' -> '1'"
+      },
+      {
+        "where": "humanize/py.go:376",
+        "change": "'>' -> '>='"
+      },
+      {
+        "where": "humanize/py.go:376",
+        "change": "'0' -> '1'"
+      },
+      {
+        "where": "humanize/py.go:378",
+        "change": "'>' -> '>='"
+      },
+      {
+        "where": "humanize/py.go:378",
+        "change": "'0' -> '1'"
+      },
+      {
+        "where": "humanize/py.go:380",
+        "change": "'true' -> 'false'"
+      },
+      {
+        "where": "humanize/py.go:391",
+        "change": "'<' -> '<='"
+      },
+      {
+        "where": "humanize/py.go:391",
+        "change": "'0' -> '1'"
+      },
+      {
+        "where": "humanize/py.go:394",
+        "change": "'>' -> '>='"
+      },
+      {
+        "where": "humanize/py.go:402",
+        "change": "'0' -> '1'"
+      },
+      {
+        "where": "humanize/py.go:450",
+        "change": "'<' -> '<='"
+      },
+      {
+        "where": "humanize/py.go:469",
+        "change": "'<=' -> '<'"
+      },
+      {
+        "where": "humanize/py.go:473",
+        "change": "'<=' -> '<'"
+      },
+      {
+        "where": "humanize/py.go:489",
+        "change": "'>=' -> '>'"
+      },
+      {
+        "where": "humanize/py.go:489",
+        "change": "'0' -> '1'"
+      },
+      {
+        "where": "humanize/py.go:489",
+        "change": "'<' -> '<='"
+      },
+      {
+        "where": "humanize/py.go:489",
+        "change": "'0' -> '1'"
+      },
+      {
+        "where": "humanize/py.go:496",
+        "change": "'||' -> '&&'"
+      },
+      {
+        "where": "humanize/py.go:507",
+        "change": "'<' -> '<='"
+      },
+      {
+        "where": "humanize/py.go:550",
+        "change": "'<' -> '<='"
+      },
+      {
+        "where": "humanize/py.go:554",
+        "change": "'==' -> '!='"
+      },
+      {
+        "where": "humanize/py.go:557",
+        "change": "'2' -> '3'"
+      },
+      {
+        "where": "humanize/py.go:557",
+        "change": "'2' -> '1'",
+        "why": "equivalent: pyCompare never sees NaN: clamp and metric answer NaN and infinities first, floor and ceil are finite JSON numbers, and intword compares a formatted finite number"
+      },
+      {
+        "where": "humanize/py.go:559",
+        "change": "'||' -> '&&'"
+      },
+      {
+        "where": "humanize/py.go:559",
+        "change": "'0' -> '1'"
+      },
+      {
+        "where": "humanize/py.go:561",
+        "change": "'2' -> '3'"
+      },
+      {
+        "where": "humanize/py.go:561",
+        "change": "'2' -> '1'"
+      },
+      {
+        "where": "humanize/py.go:563",
+        "change": "'>' -> '>='"
+      },
+      {
+        "where": "humanize/py.go:563",
+        "change": "'0' -> '1'"
+      },
+      {
+        "where": "humanize/py.go:564",
+        "change": "'1' -> '2'"
+      },
+      {
+        "where": "humanize/py.go:564",
+        "change": "'1' -> '0'",
+        "why": "equivalent: as above, for an infinity"
+      },
+      {
+        "where": "humanize/py.go:566",
+        "change": "'-' -> '+'"
+      },
+      {
+        "where": "humanize/py.go:566",
+        "change": "'1' -> '2'"
+      },
+      {
+        "where": "humanize/py.go:566",
+        "change": "'1' -> '0'"
+      },
+      {
+        "where": "humanize/py.go:568",
+        "change": "'||' -> '&&'"
+      },
+      {
+        "where": "humanize/py.go:568",
+        "change": "'0' -> '1'"
+      },
+      {
+        "where": "humanize/py.go:570",
+        "change": "'2' -> '3'"
+      },
+      {
+        "where": "humanize/py.go:570",
+        "change": "'2' -> '1'"
+      },
+      {
+        "where": "humanize/py.go:572",
+        "change": "'>' -> '>='"
+      },
+      {
+        "where": "humanize/py.go:572",
+        "change": "'0' -> '1'"
+      },
+      {
+        "where": "humanize/py.go:573",
+        "change": "'-' -> '+'"
+      },
+      {
+        "where": "humanize/py.go:573",
+        "change": "'1' -> '2'",
+        "why": "equivalent: as above, for an infinity"
+      },
+      {
+        "where": "humanize/py.go:573",
+        "change": "'1' -> '0'"
+      },
+      {
+        "where": "humanize/py.go:575",
+        "change": "'1' -> '2'"
+      },
+      {
+        "where": "humanize/py.go:575",
+        "change": "'1' -> '0'"
+      },
+      {
+        "where": "humanize/py.go:589",
+        "change": "'0' -> '1'"
+      },
+      {
+        "where": "humanize/py.go:613",
+        "change": "'true' -> 'false'"
+      },
+      {
+        "where": "humanize/py.go:615",
+        "change": "'true' -> 'false'"
+      },
+      {
+        "where": "humanize/py.go:617",
+        "change": "'true' -> 'false'"
+      },
+      {
+        "where": "humanize/py.go:625",
+        "change": "removed '!'"
+      },
+      {
+        "where": "humanize/py.go:625",
+        "change": "'0' -> '1'",
+        "why": "equivalent: isFinite is never called"
+      },
+      {
+        "where": "humanize/py.go:625",
+        "change": "'&&' -> '||'"
+      },
+      {
+        "where": "humanize/py.go:625",
+        "change": "removed '!'"
+      },
+      {
+        "where": "humanize/py.go:637",
+        "change": "'<' -> '<='"
+      },
+      {
+        "where": "humanize/py.go:637",
+        "change": "'0' -> '1'"
+      },
+      {
+        "where": "humanize/py.go:637",
+        "change": "'<' -> '<='"
+      },
+      {
+        "where": "humanize/py.go:637",
+        "change": "'0' -> '1'"
+      },
+      {
+        "where": "humanize/py.go:645",
+        "change": "'0' -> '1'"
+      },
+      {
+        "where": "humanize/py.go:645",
+        "change": "'<' -> '<='"
+      },
+      {
+        "where": "humanize/py.go:645",
+        "change": "'0' -> '1'"
+      },
+      {
+        "where": "humanize/py.go:645",
+        "change": "'<' -> '<='"
+      },
+      {
+        "where": "humanize/py.go:645",
+        "change": "'0' -> '1'"
+      },
+      {
+        "where": "humanize/strformat.go:25",
+        "change": "'2' -> '3'"
+      },
+      {
+        "where": "humanize/strformat.go:29",
+        "change": "'<=' -> '<'"
+      },
+      {
+        "where": "humanize/strformat.go:38",
+        "change": "'1' -> '0'"
+      },
+      {
+        "where": "humanize/strformat.go:40",
+        "change": "'2' -> '3'"
+      },
+      {
+        "where": "humanize/strformat.go:50",
+        "change": "'1' -> '2'"
+      },
+      {
+        "where": "humanize/strformat.go:69",
+        "change": "'>=' -> '>'"
+      },
+      {
+        "where": "humanize/strformat.go:69",
+        "change": "'&&' -> '||'"
+      },
+      {
+        "where": "humanize/strformat.go:69",
+        "change": "'>=' -> '>'"
+      },
+      {
+        "where": "humanize/strformat.go:88",
+        "change": "'true' -> 'false'"
+      },
+      {
+        "where": "humanize/strformat.go:105",
+        "change": "'2' -> '3'"
+      },
+      {
+        "where": "humanize/strformat.go:125",
+        "change": "'1' -> '0'"
+      },
+      {
+        "where": "humanize/strformat.go:158",
+        "change": "'-' -> '+'"
+      },
+      {
+        "where": "humanize/strformat.go:158",
+        "change": "'1' -> '0'"
+      },
+      {
+        "where": "humanize/strformat.go:170",
+        "change": "'<' -> '<='"
+      },
+      {
+        "where": "humanize/strformat.go:170",
+        "change": "'0' -> '1'"
+      },
+      {
+        "where": "humanize/strformat.go:181",
+        "change": "'<' -> '<='"
+      },
+      {
+        "where": "humanize/strformat.go:181",
+        "change": "'0' -> '1'"
+      },
+      {
+        "where": "humanize/strformat.go:185",
+        "change": "'+' -> '-'"
+      },
+      {
+        "where": "humanize/strformat.go:185",
+        "change": "'1' -> '0'"
+      },
+      {
+        "where": "humanize/strformat.go:207",
+        "change": "'0' -> '1'"
+      },
+      {
+        "where": "humanize/strformat.go:209",
+        "change": "'1' -> '2'"
+      },
+      {
+        "where": "humanize/strformat.go:209",
+        "change": "'1' -> '0'"
+      },
+      {
+        "where": "humanize/value.go:51",
+        "change": "'!=' -> '=='"
+      }
+    ],
+    "mutated": "humanize/*.go except *_test.go and the generated humanize/unicode_tables.go; -j 12, timeout 30 s per answer",
+    "before": {
+      "edge_calls": 18505,
+      "mutants": 1460,
+      "killed": 1033,
+      "survived": 356,
+      "unviable": 62,
+      "timeout": 9,
+      "score": 0.7437,
+      "wall": "26 min 47 s (an earlier run on a quieter machine: 12 min 23 s, same counts)"
+    },
+    "wall": "20 min 57 s on an Apple M5 Max shared with other jobs",
+    "survivors_reviewed": "a sample of 40 of the 356 first-run survivors (random.Random(1)) was classified by hand: 30 equivalent, 9 missed calls, 1 needing a call the recorder cannot write. The missed ones were killed by the 353 edge calls added; 31 sampled survivors remain and carry their reason here. The other survivors are not reviewed."
+  },
+  "faults": [
+    {
+      "change": "repr() switches to an exponent at 1e15 instead of 1e16",
+      "caught_by": [
+        "random",
+        "edge",
+        "holdout"
+      ],
+      "calls_failed": 33,
+      "note": "counted with the replay when the edge tape had 18,470 calls (LOG.md, Mutation check)"
+    },
+    {
+      "change": "',' groups digits in fours instead of threes",
+      "caught_by": [
+        "suite",
+        "random",
+        "edge",
+        "holdout"
+      ],
+      "calls_failed": 1361,
+      "note": "counted with the replay when the edge tape had 18,470 calls (LOG.md, Mutation check)"
+    },
+    {
+      "change": "Fraction.limit_denominator breaks a tie toward the other bound",
+      "caught_by": [],
+      "calls_failed": 0,
+      "note": "counted with the replay when the edge tape had 18,470 calls (LOG.md, Mutation check)"
+    },
+    {
+      "change": "naturalsize steps up a suffix only above base, not at it",
+      "caught_by": [
+        "suite",
+        "edge",
+        "holdout"
+      ],
+      "calls_failed": 22,
+      "note": "counted with the replay when the edge tape had 18,470 calls (LOG.md, Mutation check)"
+    },
+    {
+      "change": "a signed \"-nan\" string is refused",
+      "caught_by": [
+        "suite",
+        "random",
+        "holdout"
+      ],
+      "calls_failed": 86,
+      "note": "counted with the replay when the edge tape had 18,470 calls (LOG.md, Mutation check)"
+    }
+  ],
+  "divergences": [],
+  "benchmark": {
+    "in_process": "100,000 calls each on the 1,000 integers of bench/inputs.json, best of five, three runs: intcomma Python 52.4 to 54.8 ms, Go 21.3 to 21.4 ms; intword 74.9 to 83.5 ms and 58.1 to 63.9 ms; naturalsize 72.8 to 76.2 ms and 44.3 to 46.1 ms (Python 3.12.3 with humanize 4.17.0, Go 1.27.1)",
+    "machine": "arm64, macOS"
+  },
+  "reproduce": "./verify.sh",
+  "verified": "2026-12-03"
+}

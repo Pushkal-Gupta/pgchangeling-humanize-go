@@ -1,0 +1,24 @@
+{"fn":"humanize:naturalsize","args":[52428800],"kwargs":{},"result":"52.4 MB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[52428800],"kwargs":{"binary":true},"result":"50.0 MiB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[52428800],"kwargs":{"gnu":true},"result":"50.0M","error":null,"state":null}
+{"fn":"humanize:intcomma","args":[52428800],"kwargs":{},"result":"52,428,800","error":null,"state":null}
+{"fn":"humanize:clamp","args":[0.4237],"kwargs":{"format":"{:.0%}"},"result":"42%","error":null,"state":null}
+{"fn":"humanize:intword","args":[7900000000],"kwargs":{},"result":"7.9 billion","error":null,"state":null}
+{"fn":"humanize:intcomma","args":[7900000000],"kwargs":{},"result":"7,900,000,000","error":null,"state":null}
+{"fn":"humanize:apnumber","args":[7],"kwargs":{},"result":"seven","error":null,"state":null}
+{"fn":"humanize:ordinal","args":[3],"kwargs":{},"result":"3rd","error":null,"state":null}
+{"fn":"humanize:scientific","args":[7900000000],"kwargs":{"precision":1},"result":"7.9 x 10⁹","error":null,"state":null}
+{"fn":"humanize:metric","args":[1500,"V"],"kwargs":{},"result":"1.50 kV","error":null,"state":null}
+{"fn":"humanize:metric","args":[0.00022,"F"],"kwargs":{},"result":"220 μF","error":null,"state":null}
+{"fn":"humanize:clamp","args":[0.999],"kwargs":{"format":"{:.0%}","ceil":0.99},"result":">99%","error":null,"state":null}
+{"fn":"humanize:clamp","args":[0.0001],"kwargs":{"floor":0.01},"result":"<0.01","error":null,"state":null}
+{"fn":"humanize:fractional","args":[1.3],"kwargs":{},"result":"1 3/10","error":null,"state":null}
+{"fn":"humanize:natural_list","args":[["Ann","Bo","Cy"]],"kwargs":{},"result":"Ann, Bo and Cy","error":null,"state":null}
+{"fn":"humanize:ordinal","args":[1],"kwargs":{},"result":"1st","error":null,"state":null}
+{"fn":"humanize:ordinal","args":[2],"kwargs":{"gender":"female"},"result":"2nd","error":null,"state":null}
+{"fn":"humanize:ordinal","args":[113],"kwargs":{},"result":"113th","error":null,"state":null}
+{"fn":"humanize:intcomma","args":["abc"],"kwargs":{},"result":"abc","error":null,"state":null}
+{"fn":"humanize:ordinal","args":[""],"kwargs":{},"result":"","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":["12 MB"],"kwargs":{},"result":null,"error":"ValueError","state":null}
+{"fn":"humanize:metric","args":["5"],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:intword","args":["1234000","%0.3f"],"kwargs":{},"result":"1.234 million","error":null,"state":null}

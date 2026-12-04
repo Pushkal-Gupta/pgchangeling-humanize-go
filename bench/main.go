@@ -12,7 +12,7 @@ import (
 	"runtime"
 	"time"
 
-	"github.com/Pushkal-Gupta/shapeshift-humanize-go/humanize"
+	"github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize"
 )
 
 const n = 100_000

@@ -1,0 +1,120 @@
+{
+  "tool": "coverage.py 7.18.0 --branch",
+  "scope": [
+    "humanize/number.py",
+    "humanize/filesize.py",
+    "humanize/lists.py"
+  ],
+  "lines": [
+    196,
+    210
+  ],
+  "branches": [
+    70,
+    82
+  ],
+  "files": {
+    "humanize/number.py": {
+      "lines": [
+        161,
+        173
+      ],
+      "branches": [
+        56,
+        66
+      ],
+      "missing_lines": [
+        91,
+        188,
+        193,
+        203,
+        512,
+        515,
+        518,
+        519,
+        521,
+        522,
+        530,
+        586
+      ],
+      "missing_branches": [
+        [
+          89,
+          91
+        ],
+        [
+          187,
+          188
+        ],
+        [
+          192,
+          193
+        ],
+        [
+          202,
+          203
+        ],
+        [
+          511,
+          512
+        ],
+        [
+          514,
+          515
+        ],
+        [
+          517,
+          518
+        ],
+        [
+          520,
+          521
+        ],
+        [
+          529,
+          530
+        ],
+        [
+          585,
+          586
+        ]
+      ]
+    },
+    "humanize/filesize.py": {
+      "lines": [
+        25,
+        25
+      ],
+      "branches": [
+        10,
+        10
+      ],
+      "missing_lines": [],
+      "missing_branches": []
+    },
+    "humanize/lists.py": {
+      "lines": [
+        10,
+        12
+      ],
+      "branches": [
+        4,
+        6
+      ],
+      "missing_lines": [
+        34,
+        40
+      ],
+      "missing_branches": [
+        [
+          33,
+          34
+        ],
+        [
+          37,
+          40
+        ]
+      ]
+    }
+  }
+}

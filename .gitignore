@@ -2,3 +2,4 @@
 /bin/
 *.test
 __pycache__/
+/qa/work/

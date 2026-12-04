@@ -389,6 +389,9 @@ func fillNumber(f fmtSpec, signChar rune, prefix, digits string, hasDecimal bool
 		nDecimal = 1
 	}
 	nonDigit := len(sign) + runeLen(prefix) + nDecimal + runeLen(remainder)
+	if f.width > nonDigit+len(digits) {
+		checkLength(f.width)
+	}
 	minWidth := 0
 	if f.fill == '0' && f.align == '=' {
 		minWidth = f.width - nonDigit
@@ -500,6 +503,14 @@ func formatFloatSpec(x float64, f fmtSpec) string {
 		x *= 100
 		addPct = true
 	}
+	if precision > math.MaxInt32 {
+		// CPython's format_float_internal: a precision above INT_MAX is refused before
+		// any digit is produced.
+		raise("ValueError", "precision too big")
+	}
+	if precision > 1<<30 {
+		unsupported("a precision of more than 2**30 digits")
+	}
 	if precision < 0 {
 		precision = defaultPrecision
 	} else if typ == 'r' {
@@ -548,6 +559,9 @@ func formatString(s string, f fmtSpec) string {
 	}
 	n := len(rs)
 	pad := f.width - n
+	if pad > 0 {
+		checkLength(f.width)
+	}
 	var lpad, rpad int
 	if pad > 0 {
 		switch f.align {

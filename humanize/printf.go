@@ -4,6 +4,7 @@ package humanize
 // CPython 3.12 does it (Objects/unicodeobject.c, PyUnicode_Format).
 
 import (
+	"math"
 	"math/big"
 	"strings"
 )
@@ -86,6 +87,9 @@ func percentFormat(format string, arg Value) string {
 				if ch < '0' || ch > '9' {
 					break
 				}
+				if width > (math.MaxInt64-int(ch-'0'))/10 {
+					raise("ValueError", "width too big")
+				}
 				width = width*10 + int(ch-'0')
 			}
 		}
@@ -103,6 +107,9 @@ func percentFormat(format string, arg Value) string {
 					ch = next()
 					if ch < '0' || ch > '9' {
 						break
+					}
+					if prec > (math.MaxInt32-int(ch-'0'))/10 {
+						raise("ValueError", "precision too big")
 					}
 					prec = prec*10 + int(ch-'0')
 				}
@@ -138,6 +145,9 @@ func percentFormat(format string, arg Value) string {
 			p := prec
 			if p < 0 {
 				p = 6
+			}
+			if p > 1<<30 {
+				unsupported("a precision of more than 2**30 digits")
 			}
 			body = formatFloatShort(asDouble(v), byte(ch), p, flags&fAlt != 0, false, false)
 		case 'c':
@@ -200,6 +210,7 @@ func printfLong(v Value, ch rune, flags, prec int) string {
 		digits = strings.ToUpper(digits)
 	}
 	if prec > len(digits) {
+		checkLength(prec)
 		digits = strings.Repeat("0", prec-len(digits)) + digits
 	}
 	if flags&fAlt != 0 {
@@ -241,6 +252,8 @@ func printfOutput(body string, sign bool, flags, width int, ch rune) string {
 	length := len(rs)
 	if width < length {
 		width = length
+	} else if width > length {
+		checkLength(width)
 	}
 	var b strings.Builder
 	if sign {

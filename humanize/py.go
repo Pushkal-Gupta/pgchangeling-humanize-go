@@ -619,12 +619,6 @@ func asBigInt(v Value) (*big.Int, bool) {
 	return nil, false
 }
 
-// isFinite is math.isfinite(v).
-func isFinite(v Value) bool {
-	f := asDouble(v)
-	return !math.IsInf(f, 0) && !math.IsNaN(f)
-}
-
 var bigTen = big.NewInt(10)
 
 func pow10Int(n int) *big.Int {

@@ -20,18 +20,20 @@ gofmt -l .
 go vet ./...
 ```
 
-`go test ./...` replays every tape in `shadow/` without needing PGoblin. `gofmt -l .` must
-print nothing.
+`go test ./...` replays every tape in `shadow/` and checks each tape's hash against
+`shadow/verification.json`, without needing PGchangeling. `gofmt -l .` must
+print nothing. `./verify.sh` runs all of these and builds the adapter.
 
 Replay every tape before you call a change finished. `go test ./...` already does;
-PGoblin's replay also groups the calls that differ:
+PGchangeling's replay also groups the calls that differ:
 
 ```sh
+pip install pgchangeling
 go build -o adapter ./cmd/adapter
-goblin shapeshift replay shadow/suite.jsonl -- ./adapter
-goblin shapeshift replay shadow/random.jsonl -- ./adapter
-goblin shapeshift replay shadow/edge.jsonl -- ./adapter
-goblin shapeshift replay shadow/holdout.jsonl -- ./adapter
+pgchangeling replay shadow/suite.jsonl -- ./adapter
+pgchangeling replay shadow/random.jsonl -- ./adapter
+pgchangeling replay shadow/edge.jsonl -- ./adapter
+pgchangeling replay shadow/holdout.jsonl -- ./adapter
 ```
 
 ## What a change must keep
@@ -40,7 +42,7 @@ goblin shapeshift replay shadow/holdout.jsonl -- ./adapter
 |---|---|
 | `shadow/suite.jsonl` | 475 of 475 |
 | `shadow/random.jsonl` | 4,000 of 4,000 |
-| `shadow/edge.jsonl` | 18,505 of 18,505 |
+| `shadow/edge.jsonl` | 18,858 of 18,858 |
 | `shadow/holdout.jsonl` | 19,982 of 19,982 |
 
 Every tape matches in full today, and a change must keep it that way. The tapes were

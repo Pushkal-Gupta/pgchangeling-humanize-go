@@ -1,0 +1,72 @@
+{"fn":"humanize:ordinal","args":[1,"male"],"kwargs":{},"result":"1st","error":null,"state":null}
+{"fn":"humanize:ordinal","args":[-1,"neuter"],"kwargs":{},"result":"-1th","error":null,"state":null}
+{"fn":"humanize:ordinal","args":["1","female"],"kwargs":{},"result":"1st","error":null,"state":null}
+{"fn":"humanize:ordinal","args":[-1,"female"],"kwargs":{},"result":"-1th","error":null,"state":null}
+{"fn":"humanize:ordinal","args":["1","male"],"kwargs":{},"result":"1st","error":null,"state":null}
+{"fn":"humanize:ordinal","args":[1,"neuter"],"kwargs":{},"result":"1st","error":null,"state":null}
+{"fn":"humanize:ordinal","args":["1","neuter"],"kwargs":{},"result":"1st","error":null,"state":null}
+{"fn":"humanize:ordinal","args":[1,"female"],"kwargs":{},"result":"1st","error":null,"state":null}
+{"fn":"humanize:ordinal","args":[-1,"male"],"kwargs":{},"result":"-1th","error":null,"state":null}
+{"fn":"humanize:intcomma","args":[100,0],"kwargs":{},"result":"100","error":null,"state":null}
+{"fn":"humanize:intcomma","args":[1234567.25,"2"],"kwargs":{},"result":"1,234,567.25","error":null,"state":null}
+{"fn":"humanize:intcomma","args":["1000",10],"kwargs":{},"result":"1,000.0000000000","error":null,"state":null}
+{"fn":"humanize:intcomma","args":[1234567.25,10],"kwargs":{},"result":"1,234,567.2500000000","error":null,"state":null}
+{"fn":"humanize:intcomma","args":["1000",0],"kwargs":{},"result":"1,000","error":null,"state":null}
+{"fn":"humanize:intcomma","args":[100,"2"],"kwargs":{},"result":"100.00","error":null,"state":null}
+{"fn":"humanize:intcomma","args":["1000","2"],"kwargs":{},"result":"1,000.00","error":null,"state":null}
+{"fn":"humanize:intcomma","args":[100,10],"kwargs":{},"result":"100.0000000000","error":null,"state":null}
+{"fn":"humanize:intcomma","args":[1234567.25,0],"kwargs":{},"result":"1,234,567","error":null,"state":null}
+{"fn":"humanize:intword","args":[0,"%.1f"],"kwargs":{},"result":"0","error":null,"state":null}
+{"fn":"humanize:intword","args":[12400,"%d %d"],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:intword","args":[100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,"~%.1f~"],"kwargs":{},"result":null,"error":"ValueError","state":null}
+{"fn":"humanize:intword","args":[12400,"~%.1f~"],"kwargs":{},"result":null,"error":"ValueError","state":null}
+{"fn":"humanize:intword","args":[100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,"%.1f"],"kwargs":{},"result":"10000.0 googol","error":null,"state":null}
+{"fn":"humanize:intword","args":[0,"%d %d"],"kwargs":{},"result":"0","error":null,"state":null}
+{"fn":"humanize:intword","args":[100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000,"%d %d"],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:intword","args":[0,"~%.1f~"],"kwargs":{},"result":"0","error":null,"state":null}
+{"fn":"humanize:intword","args":[12400,"%.1f"],"kwargs":{},"result":"12.4 thousand","error":null,"state":null}
+{"fn":"humanize:scientific","args":[0.3,0],"kwargs":{},"result":"3 x 10⁻¹","error":null,"state":null}
+{"fn":"humanize:scientific","args":[500,2.9],"kwargs":{},"result":"5.00 x 10²","error":null,"state":null}
+{"fn":"humanize:scientific","args":["99",17],"kwargs":{},"result":"9.90000000000000000 x 10¹","error":null,"state":null}
+{"fn":"humanize:scientific","args":[500,17],"kwargs":{},"result":"5.00000000000000000 x 10²","error":null,"state":null}
+{"fn":"humanize:scientific","args":["99",0],"kwargs":{},"result":"1 x 10²","error":null,"state":null}
+{"fn":"humanize:scientific","args":[0.3,2.9],"kwargs":{},"result":"3.00 x 10⁻¹","error":null,"state":null}
+{"fn":"humanize:scientific","args":["99",2.9],"kwargs":{},"result":"9.90 x 10¹","error":null,"state":null}
+{"fn":"humanize:scientific","args":[0.3,17],"kwargs":{},"result":"2.99999999999999989 x 10⁻¹","error":null,"state":null}
+{"fn":"humanize:scientific","args":[500,0],"kwargs":{},"result":"5 x 10²","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456,"{:}",0.01,1000,"<",">"],"kwargs":{},"result":"123.456","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456,"{0.real}",1000,1000,"<",">"],"kwargs":{},"result":"<1000","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456,"{{}}","a",1000,"<",">"],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:clamp","args":[0.0001,"{:}",0.01,1000,"<",">"],"kwargs":{},"result":"<0.01","error":null,"state":null}
+{"fn":"humanize:clamp","args":[0.0001,"{0.real}",1000,1000,"<",">"],"kwargs":{},"result":"<1000","error":null,"state":null}
+{"fn":"humanize:clamp","args":[0.0001,"{{}}","a",1000,"<",">"],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:clamp","args":[0.999,"{:}",1000,1000,"<",">"],"kwargs":{},"result":"<1000","error":null,"state":null}
+{"fn":"humanize:clamp","args":[0.999,"{0.real}","a",1000,"<",">"],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:clamp","args":[0.999,"{{}}",0.01,1000,"<",">"],"kwargs":{},"result":"{}","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456,"{:}","a",-5,"<",">"],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:clamp","args":[123.456,"{0.real}",0.01,-5,"<",">"],"kwargs":{},"result":">-5","error":null,"state":null}
+{"fn":"humanize:clamp","args":[123.456,"{{}}",1000,-5,"<",">"],"kwargs":{},"result":"<{}","error":null,"state":null}
+{"fn":"humanize:clamp","args":[0.0001,"{:}",1000,-5,"<",">"],"kwargs":{},"result":"<1000","error":null,"state":null}
+{"fn":"humanize:clamp","args":[0.0001,"{0.real}","a",-5,"<",">"],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:clamp","args":[0.0001,"{{}}",0.01,-5,"<",">"],"kwargs":{},"result":"<{}","error":null,"state":null}
+{"fn":"humanize:clamp","args":[0.999,"{:}","a",-5,"<",">"],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:clamp","args":[0.999,"{0.real}",0.01,-5,"<",">"],"kwargs":{},"result":">-5","error":null,"state":null}
+{"fn":"humanize:clamp","args":[0.999,"{{}}",1000,-5,"<",">"],"kwargs":{},"result":"<{}","error":null,"state":null}
+{"fn":"humanize:metric","args":[1500,"V",3],"kwargs":{},"result":"1.50 kV","error":null,"state":null}
+{"fn":"humanize:metric","args":[999.9999,"°",0],"kwargs":{},"result":"1k°","error":null,"state":null}
+{"fn":"humanize:metric","args":[0,"",2.5],"kwargs":{},"result":"0.0","error":null,"state":null}
+{"fn":"humanize:metric","args":[999.9999,"",3],"kwargs":{},"result":"1.00 k","error":null,"state":null}
+{"fn":"humanize:metric","args":[0,"V",0],"kwargs":{},"result":"0 V","error":null,"state":null}
+{"fn":"humanize:metric","args":[1500,"°",2.5],"kwargs":{},"result":"1.5k°","error":null,"state":null}
+{"fn":"humanize:metric","args":[0,"°",3],"kwargs":{},"result":"0.00°","error":null,"state":null}
+{"fn":"humanize:metric","args":[1500,"",0],"kwargs":{},"result":"2 k","error":null,"state":null}
+{"fn":"humanize:metric","args":[999.9999,"V",2.5],"kwargs":{},"result":"1.0 kV","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[300,true,true,"%.1f"],"kwargs":{},"result":"300B","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[1,1,false,"%.1f"],"kwargs":{},"result":"1 Byte","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[3000,false,0,"%.1f"],"kwargs":{},"result":"3.0 kB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[1,false,true,"%d %d"],"kwargs":{},"result":"1B","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[3000,true,false,"%d %d"],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:naturalsize","args":[300,1,0,"%d %d"],"kwargs":{},"result":"300 Bytes","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[3000,1,true,"plain"],"kwargs":{},"result":null,"error":"TypeError","state":null}
+{"fn":"humanize:naturalsize","args":[300,false,false,"plain"],"kwargs":{},"result":"300 Bytes","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[1,true,0,"plain"],"kwargs":{},"result":"1 Byte","error":null,"state":null}

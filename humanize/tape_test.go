@@ -1,7 +1,7 @@
 package humanize
 
-// Replays the recorded tapes in shadow/ with go test, without PGoblin: every call must
-// give the recorded result, or raise the recorded exception type.
+// Replays the recorded tapes in shadow/ and shadow/qa/ with go test, without PGchangeling:
+// every call must give the recorded result, or raise the recorded exception type.
 
 import (
 	"bufio"
@@ -14,6 +14,8 @@ import (
 
 func TestTapes(t *testing.T) {
 	tapes, _ := filepath.Glob("../shadow/*.jsonl")
+	qa, _ := filepath.Glob("../shadow/qa/*.jsonl") // the release-testing tapes (qa/spec.toml)
+	tapes = append(tapes, qa...)
 	if len(tapes) == 0 {
 		t.Skip("no tapes in ../shadow")
 	}

@@ -45,20 +45,6 @@ func raise(typ, format string, a ...any) {
 	panic(&PyError{Type: typ, Msg: fmt.Sprintf(format, a...)})
 }
 
-// catch runs f and turns a raised PyError into an error.
-func catch(f func() Value) (v Value, err error) {
-	defer func() {
-		if r := recover(); r != nil {
-			if pe, ok := r.(*PyError); ok {
-				v, err = nil, pe
-				return
-			}
-			panic(r)
-		}
-	}()
-	return f(), nil
-}
-
 // Int returns a Value holding the integer n.
 func Int(n int64) Value { return big.NewInt(n) }
 

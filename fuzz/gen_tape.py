@@ -1,15 +1,16 @@
 """Record a tape of random calls to humanize's number, file size and list functions.
 
-The original functions are called directly, inside PGoblin's Shapeshifter recorder, so the
+The original functions are called directly, inside the PGchangeling recorder, so the
 tape holds what humanize really answered (a result, or the type of the exception it
 raised). Inputs are built from random parts: ints from 0 to 120 digits, floats across
 the whole exponent range, numeric strings with signs, spaces, underscores, commas and
 non-ASCII digits, malformed strings, None, booleans, lists and dicts, and random
 printf-style and str.format format strings.
 
-    python gen_tape.py OUT.jsonl [N_PER_FUNCTION] [SEED]
+    python fuzz/gen_tape.py OUT.jsonl [N_PER_FUNCTION] [SEED] [--coverage]
 
-humanize and pgoblin (pgoblin.shapeshift.Recorder) must be importable.
+humanize and the PGchangeling recorder (pgchangeling, or pgoblin.changeling) must be
+importable.
 """
 
 from __future__ import annotations
@@ -17,9 +18,23 @@ from __future__ import annotations
 import math
 import random
 import sys
+from contextlib import nullcontext
 
-import humanize
-from pgoblin.shapeshift import Recorder, save_tape
+try:
+    from pgchangeling import Recorder, save_tape
+    from pgchangeling.cover import CoverageProbe, coverage_path, write_report
+except ImportError:  # the same recorder, as PGoblin ships it
+    from pgoblin.changeling import Recorder, save_tape
+    from pgoblin.changeling.cover import CoverageProbe, coverage_path, write_report
+
+# --coverage: branch coverage of the original, measured inside recorded calls and during
+# its import, written to <OUT>.coverage.json. The tape is the same with or without it.
+PROBE = None
+if "--coverage" in sys.argv:
+    sys.argv.remove("--coverage")
+    PROBE = CoverageProbe(["humanize"])
+with PROBE.during() if PROBE else nullcontext():
+    import humanize
 
 FUNCS = ["ordinal", "intcomma", "intword", "apnumber", "fractional", "scientific",
          "clamp", "metric", "naturalsize", "natural_list"]
@@ -247,17 +262,27 @@ def line_safe(calls):
     return kept, len(calls) - len(kept)
 
 
+def finish(out: str) -> None:
+    if PROBE:
+        report = PROBE.report()
+        write_report(coverage_path(out), report)
+        print(f"coverage: lines {report['lines'][0]} of {report['lines'][1]}, branches "
+              f"{report['branches'][0]} of {report['branches'][1]}", file=sys.stderr)
+
+
 def main() -> int:
     out = sys.argv[1]
     per = int(sys.argv[2]) if len(sys.argv) > 2 else 400
     seed = int(sys.argv[3]) if len(sys.argv) > 3 else 20261202
     r = random.Random(seed)
-    with Recorder([f"humanize:{fn}" for fn in FUNCS]) as rec:
+    with Recorder([f"humanize:{fn}" for fn in FUNCS],
+                  around=PROBE.during if PROBE else None) as rec:
         for _ in range(per):
             for fn in FUNCS:
                 call(r, fn)
     kept, dropped = line_safe(rec.calls)
     save_tape(out, kept)
+    finish(out)
     print(f"recorded {len(kept)} call(s), skipped {rec.skipped}, dropped {dropped} with a "
           f"line separator in them", file=sys.stderr)
     return 0

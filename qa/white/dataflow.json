@@ -1,0 +1,3456 @@
+{
+  "defs": [
+    {
+      "def": "L140",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:ordinal:digit@L140",
+      "var": "digit"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:ordinal:gender@entry",
+      "var": "gender"
+    },
+    {
+      "def": "L139",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:ordinal:gender@L139",
+      "var": "gender"
+    },
+    {
+      "def": "L131",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:ordinal:math@L131",
+      "var": "math"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:ordinal:value@entry",
+      "var": "value"
+    },
+    {
+      "def": "L136",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:ordinal:value@L136",
+      "var": "value"
+    },
+    {
+      "def": "L181",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:intcomma:decimal_sep@L181",
+      "var": "decimal_sep"
+    },
+    {
+      "def": "L178",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:intcomma:math@L178",
+      "var": "math"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:intcomma:ndigits@entry",
+      "var": "ndigits"
+    },
+    {
+      "def": "L203",
+      "has_use": true,
+      "hit": false,
+      "id": "humanize:intcomma:result@L203",
+      "var": "result"
+    },
+    {
+      "def": "L199",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:intcomma:result@L199",
+      "var": "result"
+    },
+    {
+      "def": "L201",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:intcomma:result@L201",
+      "var": "result"
+    },
+    {
+      "def": "L180",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:intcomma:thousands_sep@L180",
+      "var": "thousands_sep"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:intcomma:value@entry",
+      "var": "value"
+    },
+    {
+      "def": "L188",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:intcomma:value@L188",
+      "var": "value"
+    },
+    {
+      "def": "L190",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:intcomma:value@L190",
+      "var": "value"
+    },
+    {
+      "def": "L184",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:intcomma:value@L184",
+      "var": "value"
+    },
+    {
+      "def": "L283",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:intword:chopped@L283",
+      "var": "chopped"
+    },
+    {
+      "def": "L297",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:intword:decimal_sep@L297",
+      "var": "decimal_sep"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:intword:format@entry",
+      "var": "format"
+    },
+    {
+      "def": "L278",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:intword:largest_ordinal@L278",
+      "var": "largest_ordinal"
+    },
+    {
+      "def": "L259",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:intword:math@L259",
+      "var": "math"
+    },
+    {
+      "def": "L270",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:intword:negative_prefix@L270",
+      "var": "negative_prefix"
+    },
+    {
+      "def": "L272",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:intword:negative_prefix@L272",
+      "var": "negative_prefix"
+    },
+    {
+      "def": "L298",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:intword:number@L298",
+      "var": "number"
+    },
+    {
+      "def": "L292",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:intword:ordinal@L292",
+      "var": "ordinal"
+    },
+    {
+      "def": "L281",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:intword:ordinal@L281",
+      "var": "ordinal"
+    },
+    {
+      "def": "L277",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:intword:ordinal@L277",
+      "var": "ordinal"
+    },
+    {
+      "def": "L295",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:intword:plural@L295",
+      "var": "plural"
+    },
+    {
+      "def": "L282",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:intword:power@L282",
+      "var": "power"
+    },
+    {
+      "def": "L293",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:intword:rounded_value@L293",
+      "var": "rounded_value"
+    },
+    {
+      "def": "L284",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:intword:rounded_value@L284",
+      "var": "rounded_value"
+    },
+    {
+      "def": "L295",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:intword:singular@L295",
+      "var": "singular"
+    },
+    {
+      "def": "L296",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:intword:unit@L296",
+      "var": "unit"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:intword:value@entry",
+      "var": "value"
+    },
+    {
+      "def": "L269",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:intword:value@L269",
+      "var": "value"
+    },
+    {
+      "def": "L264",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:intword:value@L264",
+      "var": "value"
+    },
+    {
+      "def": "L330",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:apnumber:math@L330",
+      "var": "math"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:apnumber:value@entry",
+      "var": "value"
+    },
+    {
+      "def": "L335",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:apnumber:value@L335",
+      "var": "value"
+    },
+    {
+      "def": "L390",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:fractional:Fraction@L390",
+      "var": "Fraction"
+    },
+    {
+      "def": "L395",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:fractional:denominator@L395",
+      "var": "denominator"
+    },
+    {
+      "def": "L393",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:fractional:frac@L393",
+      "var": "frac"
+    },
+    {
+      "def": "L382",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:fractional:math@L382",
+      "var": "math"
+    },
+    {
+      "def": "L385",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:fractional:number@L385",
+      "var": "number"
+    },
+    {
+      "def": "L394",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:fractional:numerator@L394",
+      "var": "numerator"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:fractional:value@entry",
+      "var": "value"
+    },
+    {
+      "def": "L392",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:fractional:whole_number@L392",
+      "var": "whole_number"
+    },
+    {
+      "def": "L453",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:scientific:fmt@L453",
+      "var": "fmt"
+    },
+    {
+      "def": "L445",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:scientific:math@L445",
+      "var": "math"
+    },
+    {
+      "def": "L454",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:scientific:n@L454",
+      "var": "n"
+    },
+    {
+      "def": "L455",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:scientific:part1@L455",
+      "var": "part1"
+    },
+    {
+      "def": "L455",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:scientific:part2@L455",
+      "var": "part2"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:scientific:precision@entry",
+      "var": "precision"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:scientific:value@entry",
+      "var": "value"
+    },
+    {
+      "def": "L448",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:scientific:value@L448",
+      "var": "value"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:clamp:ceil@entry",
+      "var": "ceil"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:clamp:ceil_token@entry",
+      "var": "ceil_token"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:clamp:floor@entry",
+      "var": "floor"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:clamp:floor_token@entry",
+      "var": "floor_token"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:clamp:format@entry",
+      "var": "format"
+    },
+    {
+      "def": "L509",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:clamp:math@L509",
+      "var": "math"
+    },
+    {
+      "def": "L532",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:clamp:msg@L532",
+      "var": "msg"
+    },
+    {
+      "def": "L519",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:clamp:token@L519",
+      "var": "token"
+    },
+    {
+      "def": "L522",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:clamp:token@L522",
+      "var": "token"
+    },
+    {
+      "def": "L524",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:clamp:token@L524",
+      "var": "token"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:clamp:value@entry",
+      "var": "value"
+    },
+    {
+      "def": "L518",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:clamp:value@L518",
+      "var": "value"
+    },
+    {
+      "def": "L521",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:clamp:value@L521",
+      "var": "value"
+    },
+    {
+      "def": "L600",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:metric:digits@L600",
+      "var": "digits"
+    },
+    {
+      "def": "L594",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:metric:digits@L594",
+      "var": "digits"
+    },
+    {
+      "def": "L597",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:metric:exponent@L597",
+      "var": "exponent"
+    },
+    {
+      "def": "L587",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:metric:exponent@L587",
+      "var": "exponent"
+    },
+    {
+      "def": "L583",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:metric:math@L583",
+      "var": "math"
+    },
+    {
+      "def": "L598",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:metric:new_bucket@L598",
+      "var": "new_bucket"
+    },
+    {
+      "def": "L592",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:metric:old_bucket@L592",
+      "var": "old_bucket"
+    },
+    {
+      "def": "L603",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:metric:ordinal_@L603",
+      "var": "ordinal_"
+    },
+    {
+      "def": "L605",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:metric:ordinal_@L605",
+      "var": "ordinal_"
+    },
+    {
+      "def": "L607",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:metric:ordinal_@L607",
+      "var": "ordinal_"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:metric:precision@entry",
+      "var": "precision"
+    },
+    {
+      "def": "L610",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:metric:space@L610",
+      "var": "space"
+    },
+    {
+      "def": "L612",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:metric:space@L612",
+      "var": "space"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:metric:unit@entry",
+      "var": "unit"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:metric:value@entry",
+      "var": "value"
+    },
+    {
+      "def": "L599",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:metric:value@L599",
+      "var": "value"
+    },
+    {
+      "def": "L593",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:metric:value@L593",
+      "var": "value"
+    },
+    {
+      "def": "L608",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:metric:value_@L608",
+      "var": "value_"
+    },
+    {
+      "def": "L92",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:naturalsize:abs_bytes@L92",
+      "var": "abs_bytes"
+    },
+    {
+      "def": "L90",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:naturalsize:base@L90",
+      "var": "base"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:naturalsize:binary@entry",
+      "var": "binary"
+    },
+    {
+      "def": "L91",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:naturalsize:bytes_@L91",
+      "var": "bytes_"
+    },
+    {
+      "def": "L108",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:naturalsize:exp@L108",
+      "var": "exp"
+    },
+    {
+      "def": "L102",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:naturalsize:exp@L102",
+      "var": "exp"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:naturalsize:format@entry",
+      "var": "format"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:naturalsize:gnu@entry",
+      "var": "gnu"
+    },
+    {
+      "def": "L100",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:naturalsize:log@L100",
+      "var": "log"
+    },
+    {
+      "def": "L110",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:naturalsize:ret@L110",
+      "var": "ret"
+    },
+    {
+      "def": "L109",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:naturalsize:space@L109",
+      "var": "space"
+    },
+    {
+      "def": "L84",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:naturalsize:suffix@L84",
+      "var": "suffix"
+    },
+    {
+      "def": "L86",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:naturalsize:suffix@L86",
+      "var": "suffix"
+    },
+    {
+      "def": "L88",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:naturalsize:suffix@L88",
+      "var": "suffix"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:naturalsize:value@entry",
+      "var": "value"
+    },
+    {
+      "def": "L32",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:natural_list:item_list@L32",
+      "var": "item_list"
+    },
+    {
+      "def": "entry",
+      "has_use": true,
+      "hit": true,
+      "id": "humanize:natural_list:items@entry",
+      "var": "items"
+    }
+  ],
+  "pairs": [
+    {
+      "def": "L140",
+      "hit": true,
+      "id": "humanize:ordinal:digit@L140->L141",
+      "kind": "c-use",
+      "use": "L141",
+      "var": "digit"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:ordinal:gender@entry->L139",
+      "kind": "c-use",
+      "use": "L139",
+      "var": "gender"
+    },
+    {
+      "def": "L139",
+      "hit": true,
+      "id": "humanize:ordinal:gender@L139->L141",
+      "kind": "c-use",
+      "use": "L141",
+      "var": "gender"
+    },
+    {
+      "def": "L131",
+      "hit": true,
+      "id": "humanize:ordinal:math@L131->L134->L136",
+      "kind": "p-use",
+      "use": "L134->L136",
+      "var": "math"
+    },
+    {
+      "def": "L131",
+      "hit": true,
+      "id": "humanize:ordinal:math@L131->L134->L135",
+      "kind": "p-use",
+      "use": "L134->L135",
+      "var": "math"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:ordinal:value@entry->L138",
+      "kind": "c-use",
+      "use": "L138",
+      "var": "value"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:ordinal:value@entry->L136",
+      "kind": "c-use",
+      "use": "L136",
+      "var": "value"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:ordinal:value@entry->L134->L136",
+      "kind": "p-use",
+      "use": "L134->L136",
+      "var": "value"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:ordinal:value@entry->L134->L135",
+      "kind": "p-use",
+      "use": "L134->L135",
+      "var": "value"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:ordinal:value@entry->L135",
+      "kind": "c-use",
+      "use": "L135",
+      "var": "value"
+    },
+    {
+      "def": "L136",
+      "hit": true,
+      "id": "humanize:ordinal:value@L136->L141",
+      "kind": "c-use",
+      "use": "L141",
+      "var": "value"
+    },
+    {
+      "def": "L136",
+      "hit": true,
+      "id": "humanize:ordinal:value@L136->L140",
+      "kind": "c-use",
+      "use": "L140",
+      "var": "value"
+    },
+    {
+      "def": "L181",
+      "hit": true,
+      "id": "humanize:intcomma:decimal_sep@L181->L202->L204",
+      "kind": "p-use",
+      "use": "L202->L204",
+      "var": "decimal_sep"
+    },
+    {
+      "def": "L181",
+      "hit": false,
+      "id": "humanize:intcomma:decimal_sep@L181->L202->L203",
+      "kind": "p-use",
+      "use": "L202->L203",
+      "var": "decimal_sep"
+    },
+    {
+      "def": "L181",
+      "hit": false,
+      "id": "humanize:intcomma:decimal_sep@L181->L203",
+      "kind": "c-use",
+      "use": "L203",
+      "var": "decimal_sep"
+    },
+    {
+      "def": "L181",
+      "hit": true,
+      "id": "humanize:intcomma:decimal_sep@L181->L184",
+      "kind": "c-use",
+      "use": "L184",
+      "var": "decimal_sep"
+    },
+    {
+      "def": "L178",
+      "hit": true,
+      "id": "humanize:intcomma:math@L178->L185->L187",
+      "kind": "p-use",
+      "use": "L185->L187",
+      "var": "math"
+    },
+    {
+      "def": "L178",
+      "hit": true,
+      "id": "humanize:intcomma:math@L178->L185->L186",
+      "kind": "p-use",
+      "use": "L185->L186",
+      "var": "math"
+    },
+    {
+      "def": "L178",
+      "hit": true,
+      "id": "humanize:intcomma:math@L178->L192->L194",
+      "kind": "p-use",
+      "use": "L192->L194",
+      "var": "math"
+    },
+    {
+      "def": "L178",
+      "hit": false,
+      "id": "humanize:intcomma:math@L178->L192->L193",
+      "kind": "p-use",
+      "use": "L192->L193",
+      "var": "math"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:intcomma:ndigits@entry->L198->L199",
+      "kind": "p-use",
+      "use": "L198->L199",
+      "var": "ndigits"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:intcomma:ndigits@entry->L198->L201",
+      "kind": "p-use",
+      "use": "L198->L201",
+      "var": "ndigits"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:intcomma:ndigits@entry->L199",
+      "kind": "c-use",
+      "use": "L199",
+      "var": "ndigits"
+    },
+    {
+      "def": "L203",
+      "hit": false,
+      "id": "humanize:intcomma:result@L203->L204",
+      "kind": "c-use",
+      "use": "L204",
+      "var": "result"
+    },
+    {
+      "def": "L199",
+      "hit": true,
+      "id": "humanize:intcomma:result@L199->L204",
+      "kind": "c-use",
+      "use": "L204",
+      "var": "result"
+    },
+    {
+      "def": "L199",
+      "hit": false,
+      "id": "humanize:intcomma:result@L199->L203",
+      "kind": "c-use",
+      "use": "L203",
+      "var": "result"
+    },
+    {
+      "def": "L201",
+      "hit": true,
+      "id": "humanize:intcomma:result@L201->L204",
+      "kind": "c-use",
+      "use": "L204",
+      "var": "result"
+    },
+    {
+      "def": "L201",
+      "hit": false,
+      "id": "humanize:intcomma:result@L201->L203",
+      "kind": "c-use",
+      "use": "L203",
+      "var": "result"
+    },
+    {
+      "def": "L180",
+      "hit": true,
+      "id": "humanize:intcomma:thousands_sep@L180->L202->L204",
+      "kind": "p-use",
+      "use": "L202->L204",
+      "var": "thousands_sep"
+    },
+    {
+      "def": "L180",
+      "hit": false,
+      "id": "humanize:intcomma:thousands_sep@L180->L202->L203",
+      "kind": "p-use",
+      "use": "L202->L203",
+      "var": "thousands_sep"
+    },
+    {
+      "def": "L180",
+      "hit": false,
+      "id": "humanize:intcomma:thousands_sep@L180->L203",
+      "kind": "c-use",
+      "use": "L203",
+      "var": "thousands_sep"
+    },
+    {
+      "def": "L180",
+      "hit": true,
+      "id": "humanize:intcomma:thousands_sep@L180->L184",
+      "kind": "c-use",
+      "use": "L184",
+      "var": "thousands_sep"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:intcomma:value@entry->L199",
+      "kind": "c-use",
+      "use": "L199",
+      "var": "value"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:intcomma:value@entry->L201",
+      "kind": "c-use",
+      "use": "L201",
+      "var": "value"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:intcomma:value@entry->L196",
+      "kind": "c-use",
+      "use": "L196",
+      "var": "value"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:intcomma:value@entry->L183->L184",
+      "kind": "p-use",
+      "use": "L183->L184",
+      "var": "value"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:intcomma:value@entry->L183->L191",
+      "kind": "p-use",
+      "use": "L183->L191",
+      "var": "value"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:intcomma:value@entry->L184",
+      "kind": "c-use",
+      "use": "L184",
+      "var": "value"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:intcomma:value@entry->L191->L198",
+      "kind": "p-use",
+      "use": "L191->L198",
+      "var": "value"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:intcomma:value@entry->L191->L192",
+      "kind": "p-use",
+      "use": "L191->L192",
+      "var": "value"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:intcomma:value@entry->L194",
+      "kind": "c-use",
+      "use": "L194",
+      "var": "value"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:intcomma:value@entry->L192->L194",
+      "kind": "p-use",
+      "use": "L192->L194",
+      "var": "value"
+    },
+    {
+      "def": "entry",
+      "hit": false,
+      "id": "humanize:intcomma:value@entry->L192->L193",
+      "kind": "p-use",
+      "use": "L192->L193",
+      "var": "value"
+    },
+    {
+      "def": "entry",
+      "hit": false,
+      "id": "humanize:intcomma:value@entry->L193",
+      "kind": "c-use",
+      "use": "L193",
+      "var": "value"
+    },
+    {
+      "def": "L188",
+      "hit": true,
+      "id": "humanize:intcomma:value@L188->L199",
+      "kind": "c-use",
+      "use": "L199",
+      "var": "value"
+    },
+    {
+      "def": "L188",
+      "hit": true,
+      "id": "humanize:intcomma:value@L188->L201",
+      "kind": "c-use",
+      "use": "L201",
+      "var": "value"
+    },
+    {
+      "def": "L190",
+      "hit": true,
+      "id": "humanize:intcomma:value@L190->L199",
+      "kind": "c-use",
+      "use": "L199",
+      "var": "value"
+    },
+    {
+      "def": "L190",
+      "hit": true,
+      "id": "humanize:intcomma:value@L190->L201",
+      "kind": "c-use",
+      "use": "L201",
+      "var": "value"
+    },
+    {
+      "def": "L184",
+      "hit": true,
+      "id": "humanize:intcomma:value@L184->L187->L188",
+      "kind": "p-use",
+      "use": "L187->L188",
+      "var": "value"
+    },
+    {
+      "def": "L184",
+      "hit": true,
+      "id": "humanize:intcomma:value@L184->L187->L190",
+      "kind": "p-use",
+      "use": "L187->L190",
+      "var": "value"
+    },
+    {
+      "def": "L184",
+      "hit": true,
+      "id": "humanize:intcomma:value@L184->L188",
+      "kind": "c-use",
+      "use": "L188",
+      "var": "value"
+    },
+    {
+      "def": "L184",
+      "hit": true,
+      "id": "humanize:intcomma:value@L184->L190",
+      "kind": "c-use",
+      "use": "L190",
+      "var": "value"
+    },
+    {
+      "def": "L184",
+      "hit": true,
+      "id": "humanize:intcomma:value@L184->L185->L187",
+      "kind": "p-use",
+      "use": "L185->L187",
+      "var": "value"
+    },
+    {
+      "def": "L184",
+      "hit": true,
+      "id": "humanize:intcomma:value@L184->L185->L186",
+      "kind": "p-use",
+      "use": "L185->L186",
+      "var": "value"
+    },
+    {
+      "def": "L184",
+      "hit": true,
+      "id": "humanize:intcomma:value@L184->L186",
+      "kind": "c-use",
+      "use": "L186",
+      "var": "value"
+    },
+    {
+      "def": "L283",
+      "hit": true,
+      "id": "humanize:intword:chopped@L283->L284",
+      "kind": "c-use",
+      "use": "L284",
+      "var": "chopped"
+    },
+    {
+      "def": "L297",
+      "hit": true,
+      "id": "humanize:intword:decimal_sep@L297->L298",
+      "kind": "c-use",
+      "use": "L298",
+      "var": "decimal_sep"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:intword:format@entry->L298",
+      "kind": "c-use",
+      "use": "L298",
+      "var": "format"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:intword:format@entry->L284",
+      "kind": "c-use",
+      "use": "L284",
+      "var": "format"
+    },
+    {
+      "def": "L278",
+      "hit": true,
+      "id": "humanize:intword:largest_ordinal@L278->L286->L295",
+      "kind": "p-use",
+      "use": "L286->L295",
+      "var": "largest_ordinal"
+    },
+    {
+      "def": "L278",
+      "hit": true,
+      "id": "humanize:intword:largest_ordinal@L278->L286->L292",
+      "kind": "p-use",
+      "use": "L286->L292",
+      "var": "largest_ordinal"
+    },
+    {
+      "def": "L259",
+      "hit": true,
+      "id": "humanize:intword:math@L259->L296",
+      "kind": "c-use",
+      "use": "L296",
+      "var": "math"
+    },
+    {
+      "def": "L259",
+      "hit": true,
+      "id": "humanize:intword:math@L259->L262->L264",
+      "kind": "p-use",
+      "use": "L262->L264",
+      "var": "math"
+    },
+    {
+      "def": "L259",
+      "hit": true,
+      "id": "humanize:intword:math@L259->L262->L263",
+      "kind": "p-use",
+      "use": "L262->L263",
+      "var": "math"
+    },
+    {
+      "def": "L270",
+      "hit": true,
+      "id": "humanize:intword:negative_prefix@L270->L299",
+      "kind": "c-use",
+      "use": "L299",
+      "var": "negative_prefix"
+    },
+    {
+      "def": "L270",
+      "hit": true,
+      "id": "humanize:intword:negative_prefix@L270->L275",
+      "kind": "c-use",
+      "use": "L275",
+      "var": "negative_prefix"
+    },
+    {
+      "def": "L272",
+      "hit": true,
+      "id": "humanize:intword:negative_prefix@L272->L299",
+      "kind": "c-use",
+      "use": "L299",
+      "var": "negative_prefix"
+    },
+    {
+      "def": "L272",
+      "hit": true,
+      "id": "humanize:intword:negative_prefix@L272->L275",
+      "kind": "c-use",
+      "use": "L275",
+      "var": "negative_prefix"
+    },
+    {
+      "def": "L298",
+      "hit": true,
+      "id": "humanize:intword:number@L298->L299",
+      "kind": "c-use",
+      "use": "L299",
+      "var": "number"
+    },
+    {
+      "def": "L292",
+      "hit": true,
+      "id": "humanize:intword:ordinal@L292->L295",
+      "kind": "c-use",
+      "use": "L295",
+      "var": "ordinal"
+    },
+    {
+      "def": "L281",
+      "hit": true,
+      "id": "humanize:intword:ordinal@L281->L295",
+      "kind": "c-use",
+      "use": "L295",
+      "var": "ordinal"
+    },
+    {
+      "def": "L281",
+      "hit": true,
+      "id": "humanize:intword:ordinal@L281->L286->L295",
+      "kind": "p-use",
+      "use": "L286->L295",
+      "var": "ordinal"
+    },
+    {
+      "def": "L281",
+      "hit": true,
+      "id": "humanize:intword:ordinal@L281->L286->L292",
+      "kind": "p-use",
+      "use": "L286->L292",
+      "var": "ordinal"
+    },
+    {
+      "def": "L281",
+      "hit": true,
+      "id": "humanize:intword:ordinal@L281->L292",
+      "kind": "c-use",
+      "use": "L292",
+      "var": "ordinal"
+    },
+    {
+      "def": "L281",
+      "hit": true,
+      "id": "humanize:intword:ordinal@L281->L282",
+      "kind": "c-use",
+      "use": "L282",
+      "var": "ordinal"
+    },
+    {
+      "def": "L277",
+      "hit": true,
+      "id": "humanize:intword:ordinal@L277->L281",
+      "kind": "c-use",
+      "use": "L281",
+      "var": "ordinal"
+    },
+    {
+      "def": "L277",
+      "hit": true,
+      "id": "humanize:intword:ordinal@L277->L278",
+      "kind": "c-use",
+      "use": "L278",
+      "var": "ordinal"
+    },
+    {
+      "def": "L295",
+      "hit": true,
+      "id": "humanize:intword:plural@L295->L296",
+      "kind": "c-use",
+      "use": "L296",
+      "var": "plural"
+    },
+    {
+      "def": "L282",
+      "hit": true,
+      "id": "humanize:intword:power@L282->L286->L295",
+      "kind": "p-use",
+      "use": "L286->L295",
+      "var": "power"
+    },
+    {
+      "def": "L282",
+      "hit": true,
+      "id": "humanize:intword:power@L282->L286->L292",
+      "kind": "p-use",
+      "use": "L286->L292",
+      "var": "power"
+    },
+    {
+      "def": "L282",
+      "hit": true,
+      "id": "humanize:intword:power@L282->L283",
+      "kind": "c-use",
+      "use": "L283",
+      "var": "power"
+    },
+    {
+      "def": "L293",
+      "hit": true,
+      "id": "humanize:intword:rounded_value@L293->L298",
+      "kind": "c-use",
+      "use": "L298",
+      "var": "rounded_value"
+    },
+    {
+      "def": "L293",
+      "hit": true,
+      "id": "humanize:intword:rounded_value@L293->L296",
+      "kind": "c-use",
+      "use": "L296",
+      "var": "rounded_value"
+    },
+    {
+      "def": "L284",
+      "hit": true,
+      "id": "humanize:intword:rounded_value@L284->L298",
+      "kind": "c-use",
+      "use": "L298",
+      "var": "rounded_value"
+    },
+    {
+      "def": "L284",
+      "hit": true,
+      "id": "humanize:intword:rounded_value@L284->L296",
+      "kind": "c-use",
+      "use": "L296",
+      "var": "rounded_value"
+    },
+    {
+      "def": "L284",
+      "hit": true,
+      "id": "humanize:intword:rounded_value@L284->L286->L295",
+      "kind": "p-use",
+      "use": "L286->L295",
+      "var": "rounded_value"
+    },
+    {
+      "def": "L284",
+      "hit": true,
+      "id": "humanize:intword:rounded_value@L284->L286->L292",
+      "kind": "p-use",
+      "use": "L286->L292",
+      "var": "rounded_value"
+    },
+    {
+      "def": "L295",
+      "hit": true,
+      "id": "humanize:intword:singular@L295->L296",
+      "kind": "c-use",
+      "use": "L296",
+      "var": "singular"
+    },
+    {
+      "def": "L296",
+      "hit": true,
+      "id": "humanize:intword:unit@L296->L299",
+      "kind": "c-use",
+      "use": "L299",
+      "var": "unit"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:intword:value@entry->L266",
+      "kind": "c-use",
+      "use": "L266",
+      "var": "value"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:intword:value@entry->L264",
+      "kind": "c-use",
+      "use": "L264",
+      "var": "value"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:intword:value@entry->L262->L264",
+      "kind": "p-use",
+      "use": "L262->L264",
+      "var": "value"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:intword:value@entry->L262->L263",
+      "kind": "p-use",
+      "use": "L262->L263",
+      "var": "value"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:intword:value@entry->L263",
+      "kind": "c-use",
+      "use": "L263",
+      "var": "value"
+    },
+    {
+      "def": "L269",
+      "hit": true,
+      "id": "humanize:intword:value@L269->L283",
+      "kind": "c-use",
+      "use": "L283",
+      "var": "value"
+    },
+    {
+      "def": "L269",
+      "hit": true,
+      "id": "humanize:intword:value@L269->L277",
+      "kind": "c-use",
+      "use": "L277",
+      "var": "value"
+    },
+    {
+      "def": "L269",
+      "hit": true,
+      "id": "humanize:intword:value@L269->L274->L277",
+      "kind": "p-use",
+      "use": "L274->L277",
+      "var": "value"
+    },
+    {
+      "def": "L269",
+      "hit": true,
+      "id": "humanize:intword:value@L269->L274->L275",
+      "kind": "p-use",
+      "use": "L274->L275",
+      "var": "value"
+    },
+    {
+      "def": "L269",
+      "hit": true,
+      "id": "humanize:intword:value@L269->L275",
+      "kind": "c-use",
+      "use": "L275",
+      "var": "value"
+    },
+    {
+      "def": "L264",
+      "hit": true,
+      "id": "humanize:intword:value@L264->L283",
+      "kind": "c-use",
+      "use": "L283",
+      "var": "value"
+    },
+    {
+      "def": "L264",
+      "hit": true,
+      "id": "humanize:intword:value@L264->L277",
+      "kind": "c-use",
+      "use": "L277",
+      "var": "value"
+    },
+    {
+      "def": "L264",
+      "hit": true,
+      "id": "humanize:intword:value@L264->L274->L277",
+      "kind": "p-use",
+      "use": "L274->L277",
+      "var": "value"
+    },
+    {
+      "def": "L264",
+      "hit": true,
+      "id": "humanize:intword:value@L264->L274->L275",
+      "kind": "p-use",
+      "use": "L274->L275",
+      "var": "value"
+    },
+    {
+      "def": "L264",
+      "hit": true,
+      "id": "humanize:intword:value@L264->L275",
+      "kind": "c-use",
+      "use": "L275",
+      "var": "value"
+    },
+    {
+      "def": "L264",
+      "hit": true,
+      "id": "humanize:intword:value@L264->L268->L269",
+      "kind": "p-use",
+      "use": "L268->L269",
+      "var": "value"
+    },
+    {
+      "def": "L264",
+      "hit": true,
+      "id": "humanize:intword:value@L264->L268->L272",
+      "kind": "p-use",
+      "use": "L268->L272",
+      "var": "value"
+    },
+    {
+      "def": "L264",
+      "hit": true,
+      "id": "humanize:intword:value@L264->L269",
+      "kind": "c-use",
+      "use": "L269",
+      "var": "value"
+    },
+    {
+      "def": "L330",
+      "hit": true,
+      "id": "humanize:apnumber:math@L330->L333->L335",
+      "kind": "p-use",
+      "use": "L333->L335",
+      "var": "math"
+    },
+    {
+      "def": "L330",
+      "hit": true,
+      "id": "humanize:apnumber:math@L330->L333->L334",
+      "kind": "p-use",
+      "use": "L333->L334",
+      "var": "math"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:apnumber:value@entry->L337",
+      "kind": "c-use",
+      "use": "L337",
+      "var": "value"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:apnumber:value@entry->L335",
+      "kind": "c-use",
+      "use": "L335",
+      "var": "value"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:apnumber:value@entry->L333->L335",
+      "kind": "p-use",
+      "use": "L333->L335",
+      "var": "value"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:apnumber:value@entry->L333->L334",
+      "kind": "p-use",
+      "use": "L333->L334",
+      "var": "value"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:apnumber:value@entry->L334",
+      "kind": "c-use",
+      "use": "L334",
+      "var": "value"
+    },
+    {
+      "def": "L335",
+      "hit": true,
+      "id": "humanize:apnumber:value@L335->L340",
+      "kind": "c-use",
+      "use": "L340",
+      "var": "value"
+    },
+    {
+      "def": "L335",
+      "hit": true,
+      "id": "humanize:apnumber:value@L335->L338->L340",
+      "kind": "p-use",
+      "use": "L338->L340",
+      "var": "value"
+    },
+    {
+      "def": "L335",
+      "hit": true,
+      "id": "humanize:apnumber:value@L335->L338->L339",
+      "kind": "p-use",
+      "use": "L338->L339",
+      "var": "value"
+    },
+    {
+      "def": "L335",
+      "hit": true,
+      "id": "humanize:apnumber:value@L335->L339",
+      "kind": "c-use",
+      "use": "L339",
+      "var": "value"
+    },
+    {
+      "def": "L390",
+      "hit": true,
+      "id": "humanize:fractional:Fraction@L390->L393",
+      "kind": "c-use",
+      "use": "L393",
+      "var": "Fraction"
+    },
+    {
+      "def": "L395",
+      "hit": true,
+      "id": "humanize:fractional:denominator@L395->L411",
+      "kind": "c-use",
+      "use": "L411",
+      "var": "denominator"
+    },
+    {
+      "def": "L395",
+      "hit": true,
+      "id": "humanize:fractional:denominator@L395->L404",
+      "kind": "c-use",
+      "use": "L404",
+      "var": "denominator"
+    },
+    {
+      "def": "L395",
+      "hit": true,
+      "id": "humanize:fractional:denominator@L395->L396->L403",
+      "kind": "p-use",
+      "use": "L396->L403",
+      "var": "denominator"
+    },
+    {
+      "def": "L395",
+      "hit": true,
+      "id": "humanize:fractional:denominator@L395->L396->L401",
+      "kind": "p-use",
+      "use": "L396->L401",
+      "var": "denominator"
+    },
+    {
+      "def": "L393",
+      "hit": true,
+      "id": "humanize:fractional:frac@L393->L395",
+      "kind": "c-use",
+      "use": "L395",
+      "var": "frac"
+    },
+    {
+      "def": "L393",
+      "hit": true,
+      "id": "humanize:fractional:frac@L393->L394",
+      "kind": "c-use",
+      "use": "L394",
+      "var": "frac"
+    },
+    {
+      "def": "L382",
+      "hit": true,
+      "id": "humanize:fractional:math@L382->L386->L390",
+      "kind": "p-use",
+      "use": "L386->L390",
+      "var": "math"
+    },
+    {
+      "def": "L382",
+      "hit": true,
+      "id": "humanize:fractional:math@L382->L386->L387",
+      "kind": "p-use",
+      "use": "L386->L387",
+      "var": "math"
+    },
+    {
+      "def": "L385",
+      "hit": true,
+      "id": "humanize:fractional:number@L385->L393",
+      "kind": "c-use",
+      "use": "L393",
+      "var": "number"
+    },
+    {
+      "def": "L385",
+      "hit": true,
+      "id": "humanize:fractional:number@L385->L392",
+      "kind": "c-use",
+      "use": "L392",
+      "var": "number"
+    },
+    {
+      "def": "L385",
+      "hit": true,
+      "id": "humanize:fractional:number@L385->L386->L390",
+      "kind": "p-use",
+      "use": "L386->L390",
+      "var": "number"
+    },
+    {
+      "def": "L385",
+      "hit": true,
+      "id": "humanize:fractional:number@L385->L386->L387",
+      "kind": "p-use",
+      "use": "L386->L387",
+      "var": "number"
+    },
+    {
+      "def": "L385",
+      "hit": true,
+      "id": "humanize:fractional:number@L385->L387",
+      "kind": "c-use",
+      "use": "L387",
+      "var": "number"
+    },
+    {
+      "def": "L394",
+      "hit": true,
+      "id": "humanize:fractional:numerator@L394->L411",
+      "kind": "c-use",
+      "use": "L411",
+      "var": "numerator"
+    },
+    {
+      "def": "L394",
+      "hit": true,
+      "id": "humanize:fractional:numerator@L394->L404",
+      "kind": "c-use",
+      "use": "L404",
+      "var": "numerator"
+    },
+    {
+      "def": "L394",
+      "hit": true,
+      "id": "humanize:fractional:numerator@L394->L401",
+      "kind": "c-use",
+      "use": "L401",
+      "var": "numerator"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:fractional:value@entry->L389",
+      "kind": "c-use",
+      "use": "L389",
+      "var": "value"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:fractional:value@entry->L385",
+      "kind": "c-use",
+      "use": "L385",
+      "var": "value"
+    },
+    {
+      "def": "L392",
+      "hit": true,
+      "id": "humanize:fractional:whole_number@L392->L411",
+      "kind": "c-use",
+      "use": "L411",
+      "var": "whole_number"
+    },
+    {
+      "def": "L392",
+      "hit": true,
+      "id": "humanize:fractional:whole_number@L392->L403->L411",
+      "kind": "p-use",
+      "use": "L403->L411",
+      "var": "whole_number"
+    },
+    {
+      "def": "L392",
+      "hit": true,
+      "id": "humanize:fractional:whole_number@L392->L403->L404",
+      "kind": "p-use",
+      "use": "L403->L404",
+      "var": "whole_number"
+    },
+    {
+      "def": "L392",
+      "hit": true,
+      "id": "humanize:fractional:whole_number@L392->L401",
+      "kind": "c-use",
+      "use": "L401",
+      "var": "whole_number"
+    },
+    {
+      "def": "L392",
+      "hit": true,
+      "id": "humanize:fractional:whole_number@L392->L393",
+      "kind": "c-use",
+      "use": "L393",
+      "var": "whole_number"
+    },
+    {
+      "def": "L453",
+      "hit": true,
+      "id": "humanize:scientific:fmt@L453->L454",
+      "kind": "c-use",
+      "use": "L454",
+      "var": "fmt"
+    },
+    {
+      "def": "L445",
+      "hit": true,
+      "id": "humanize:scientific:math@L445->L449->L453",
+      "kind": "p-use",
+      "use": "L449->L453",
+      "var": "math"
+    },
+    {
+      "def": "L445",
+      "hit": true,
+      "id": "humanize:scientific:math@L445->L449->L450",
+      "kind": "p-use",
+      "use": "L449->L450",
+      "var": "math"
+    },
+    {
+      "def": "L454",
+      "hit": true,
+      "id": "humanize:scientific:n@L454->L455",
+      "kind": "c-use",
+      "use": "L455",
+      "var": "n"
+    },
+    {
+      "def": "L455",
+      "hit": true,
+      "id": "humanize:scientific:part1@L455->L458",
+      "kind": "c-use",
+      "use": "L458",
+      "var": "part1"
+    },
+    {
+      "def": "L455",
+      "hit": true,
+      "id": "humanize:scientific:part2@L455->L458",
+      "kind": "c-use",
+      "use": "L458",
+      "var": "part2"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:scientific:precision@entry->L453",
+      "kind": "c-use",
+      "use": "L453",
+      "var": "precision"
+    },
+    {
+      "def": "entry",
+      "hit": false,
+      "id": "humanize:scientific:value@entry->L452",
+      "kind": "c-use",
+      "use": "L452",
+      "var": "value"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:scientific:value@entry->L448",
+      "kind": "c-use",
+      "use": "L448",
+      "var": "value"
+    },
+    {
+      "def": "L448",
+      "hit": true,
+      "id": "humanize:scientific:value@L448->L454",
+      "kind": "c-use",
+      "use": "L454",
+      "var": "value"
+    },
+    {
+      "def": "L448",
+      "hit": true,
+      "id": "humanize:scientific:value@L448->L449->L453",
+      "kind": "p-use",
+      "use": "L449->L453",
+      "var": "value"
+    },
+    {
+      "def": "L448",
+      "hit": true,
+      "id": "humanize:scientific:value@L448->L449->L450",
+      "kind": "p-use",
+      "use": "L449->L450",
+      "var": "value"
+    },
+    {
+      "def": "L448",
+      "hit": true,
+      "id": "humanize:scientific:value@L448->L450",
+      "kind": "c-use",
+      "use": "L450",
+      "var": "value"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:clamp:ceil@entry->L520->L521",
+      "kind": "p-use",
+      "use": "L520->L521",
+      "var": "ceil"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:clamp:ceil@entry->L520->L524",
+      "kind": "p-use",
+      "use": "L520->L524",
+      "var": "ceil"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:clamp:ceil@entry->L521",
+      "kind": "c-use",
+      "use": "L521",
+      "var": "ceil"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:clamp:ceil_token@entry->L522",
+      "kind": "c-use",
+      "use": "L522",
+      "var": "ceil_token"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:clamp:floor@entry->L517->L518",
+      "kind": "p-use",
+      "use": "L517->L518",
+      "var": "floor"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:clamp:floor@entry->L517->L520",
+      "kind": "p-use",
+      "use": "L517->L520",
+      "var": "floor"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:clamp:floor@entry->L518",
+      "kind": "c-use",
+      "use": "L518",
+      "var": "floor"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:clamp:floor_token@entry->L519",
+      "kind": "c-use",
+      "use": "L519",
+      "var": "floor_token"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:clamp:format@entry->L529->L532",
+      "kind": "p-use",
+      "use": "L529->L532",
+      "var": "format"
+    },
+    {
+      "def": "entry",
+      "hit": false,
+      "id": "humanize:clamp:format@entry->L529->L530",
+      "kind": "p-use",
+      "use": "L529->L530",
+      "var": "format"
+    },
+    {
+      "def": "entry",
+      "hit": false,
+      "id": "humanize:clamp:format@entry->L530",
+      "kind": "c-use",
+      "use": "L530",
+      "var": "format"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:clamp:format@entry->L526->L529",
+      "kind": "p-use",
+      "use": "L526->L529",
+      "var": "format"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:clamp:format@entry->L526->L527",
+      "kind": "p-use",
+      "use": "L526->L527",
+      "var": "format"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:clamp:format@entry->L527",
+      "kind": "c-use",
+      "use": "L527",
+      "var": "format"
+    },
+    {
+      "def": "L509",
+      "hit": true,
+      "id": "humanize:clamp:math@L509->L514->L517",
+      "kind": "p-use",
+      "use": "L514->L517",
+      "var": "math"
+    },
+    {
+      "def": "L509",
+      "hit": false,
+      "id": "humanize:clamp:math@L509->L514->L515",
+      "kind": "p-use",
+      "use": "L514->L515",
+      "var": "math"
+    },
+    {
+      "def": "L532",
+      "hit": true,
+      "id": "humanize:clamp:msg@L532->L536",
+      "kind": "c-use",
+      "use": "L536",
+      "var": "msg"
+    },
+    {
+      "def": "L519",
+      "hit": false,
+      "id": "humanize:clamp:token@L519->L530",
+      "kind": "c-use",
+      "use": "L530",
+      "var": "token"
+    },
+    {
+      "def": "L519",
+      "hit": true,
+      "id": "humanize:clamp:token@L519->L527",
+      "kind": "c-use",
+      "use": "L527",
+      "var": "token"
+    },
+    {
+      "def": "L522",
+      "hit": false,
+      "id": "humanize:clamp:token@L522->L530",
+      "kind": "c-use",
+      "use": "L530",
+      "var": "token"
+    },
+    {
+      "def": "L522",
+      "hit": true,
+      "id": "humanize:clamp:token@L522->L527",
+      "kind": "c-use",
+      "use": "L527",
+      "var": "token"
+    },
+    {
+      "def": "L524",
+      "hit": false,
+      "id": "humanize:clamp:token@L524->L530",
+      "kind": "c-use",
+      "use": "L530",
+      "var": "token"
+    },
+    {
+      "def": "L524",
+      "hit": true,
+      "id": "humanize:clamp:token@L524->L527",
+      "kind": "c-use",
+      "use": "L527",
+      "var": "token"
+    },
+    {
+      "def": "entry",
+      "hit": false,
+      "id": "humanize:clamp:value@entry->L530",
+      "kind": "c-use",
+      "use": "L530",
+      "var": "value"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:clamp:value@entry->L527",
+      "kind": "c-use",
+      "use": "L527",
+      "var": "value"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:clamp:value@entry->L517->L518",
+      "kind": "p-use",
+      "use": "L517->L518",
+      "var": "value"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:clamp:value@entry->L517->L520",
+      "kind": "p-use",
+      "use": "L517->L520",
+      "var": "value"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:clamp:value@entry->L520->L521",
+      "kind": "p-use",
+      "use": "L520->L521",
+      "var": "value"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:clamp:value@entry->L520->L524",
+      "kind": "p-use",
+      "use": "L520->L524",
+      "var": "value"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:clamp:value@entry->L514->L517",
+      "kind": "p-use",
+      "use": "L514->L517",
+      "var": "value"
+    },
+    {
+      "def": "entry",
+      "hit": false,
+      "id": "humanize:clamp:value@entry->L514->L515",
+      "kind": "p-use",
+      "use": "L514->L515",
+      "var": "value"
+    },
+    {
+      "def": "entry",
+      "hit": false,
+      "id": "humanize:clamp:value@entry->L515",
+      "kind": "c-use",
+      "use": "L515",
+      "var": "value"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:clamp:value@entry->L511->L514",
+      "kind": "p-use",
+      "use": "L511->L514",
+      "var": "value"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:clamp:value@entry->L511->L512",
+      "kind": "p-use",
+      "use": "L511->L512",
+      "var": "value"
+    },
+    {
+      "def": "L518",
+      "hit": false,
+      "id": "humanize:clamp:value@L518->L530",
+      "kind": "c-use",
+      "use": "L530",
+      "var": "value"
+    },
+    {
+      "def": "L518",
+      "hit": true,
+      "id": "humanize:clamp:value@L518->L527",
+      "kind": "c-use",
+      "use": "L527",
+      "var": "value"
+    },
+    {
+      "def": "L521",
+      "hit": false,
+      "id": "humanize:clamp:value@L521->L530",
+      "kind": "c-use",
+      "use": "L530",
+      "var": "value"
+    },
+    {
+      "def": "L521",
+      "hit": true,
+      "id": "humanize:clamp:value@L521->L527",
+      "kind": "c-use",
+      "use": "L527",
+      "var": "value"
+    },
+    {
+      "def": "L600",
+      "hit": true,
+      "id": "humanize:metric:digits@L600->L608",
+      "kind": "c-use",
+      "use": "L608",
+      "var": "digits"
+    },
+    {
+      "def": "L594",
+      "hit": true,
+      "id": "humanize:metric:digits@L594->L608",
+      "kind": "c-use",
+      "use": "L608",
+      "var": "digits"
+    },
+    {
+      "def": "L594",
+      "hit": true,
+      "id": "humanize:metric:digits@L594->L596->L602",
+      "kind": "p-use",
+      "use": "L596->L602",
+      "var": "digits"
+    },
+    {
+      "def": "L594",
+      "hit": true,
+      "id": "humanize:metric:digits@L594->L596->L597",
+      "kind": "p-use",
+      "use": "L596->L597",
+      "var": "digits"
+    },
+    {
+      "def": "L597",
+      "hit": true,
+      "id": "humanize:metric:exponent@L597->L602->L603",
+      "kind": "p-use",
+      "use": "L602->L603",
+      "var": "exponent"
+    },
+    {
+      "def": "L597",
+      "hit": true,
+      "id": "humanize:metric:exponent@L597->L602->L604",
+      "kind": "p-use",
+      "use": "L602->L604",
+      "var": "exponent"
+    },
+    {
+      "def": "L597",
+      "hit": true,
+      "id": "humanize:metric:exponent@L597->L603",
+      "kind": "c-use",
+      "use": "L603",
+      "var": "exponent"
+    },
+    {
+      "def": "L597",
+      "hit": true,
+      "id": "humanize:metric:exponent@L597->L604->L605",
+      "kind": "p-use",
+      "use": "L604->L605",
+      "var": "exponent"
+    },
+    {
+      "def": "L597",
+      "hit": true,
+      "id": "humanize:metric:exponent@L597->L604->L607",
+      "kind": "p-use",
+      "use": "L604->L607",
+      "var": "exponent"
+    },
+    {
+      "def": "L597",
+      "hit": true,
+      "id": "humanize:metric:exponent@L597->L605",
+      "kind": "c-use",
+      "use": "L605",
+      "var": "exponent"
+    },
+    {
+      "def": "L597",
+      "hit": true,
+      "id": "humanize:metric:exponent@L597->L600",
+      "kind": "c-use",
+      "use": "L600",
+      "var": "exponent"
+    },
+    {
+      "def": "L597",
+      "hit": true,
+      "id": "humanize:metric:exponent@L597->L598",
+      "kind": "c-use",
+      "use": "L598",
+      "var": "exponent"
+    },
+    {
+      "def": "L587",
+      "hit": true,
+      "id": "humanize:metric:exponent@L587->L602->L603",
+      "kind": "p-use",
+      "use": "L602->L603",
+      "var": "exponent"
+    },
+    {
+      "def": "L587",
+      "hit": true,
+      "id": "humanize:metric:exponent@L587->L602->L604",
+      "kind": "p-use",
+      "use": "L602->L604",
+      "var": "exponent"
+    },
+    {
+      "def": "L587",
+      "hit": true,
+      "id": "humanize:metric:exponent@L587->L603",
+      "kind": "c-use",
+      "use": "L603",
+      "var": "exponent"
+    },
+    {
+      "def": "L587",
+      "hit": true,
+      "id": "humanize:metric:exponent@L587->L604->L605",
+      "kind": "p-use",
+      "use": "L604->L605",
+      "var": "exponent"
+    },
+    {
+      "def": "L587",
+      "hit": true,
+      "id": "humanize:metric:exponent@L587->L604->L607",
+      "kind": "p-use",
+      "use": "L604->L607",
+      "var": "exponent"
+    },
+    {
+      "def": "L587",
+      "hit": true,
+      "id": "humanize:metric:exponent@L587->L605",
+      "kind": "c-use",
+      "use": "L605",
+      "var": "exponent"
+    },
+    {
+      "def": "L587",
+      "hit": true,
+      "id": "humanize:metric:exponent@L587->L596->L602",
+      "kind": "p-use",
+      "use": "L596->L602",
+      "var": "exponent"
+    },
+    {
+      "def": "L587",
+      "hit": true,
+      "id": "humanize:metric:exponent@L587->L596->L597",
+      "kind": "p-use",
+      "use": "L596->L597",
+      "var": "exponent"
+    },
+    {
+      "def": "L587",
+      "hit": true,
+      "id": "humanize:metric:exponent@L587->L597",
+      "kind": "c-use",
+      "use": "L597",
+      "var": "exponent"
+    },
+    {
+      "def": "L587",
+      "hit": true,
+      "id": "humanize:metric:exponent@L587->L594",
+      "kind": "c-use",
+      "use": "L594",
+      "var": "exponent"
+    },
+    {
+      "def": "L587",
+      "hit": true,
+      "id": "humanize:metric:exponent@L587->L592",
+      "kind": "c-use",
+      "use": "L592",
+      "var": "exponent"
+    },
+    {
+      "def": "L587",
+      "hit": true,
+      "id": "humanize:metric:exponent@L587->L589->L592",
+      "kind": "p-use",
+      "use": "L589->L592",
+      "var": "exponent"
+    },
+    {
+      "def": "L587",
+      "hit": true,
+      "id": "humanize:metric:exponent@L587->L589->L590",
+      "kind": "p-use",
+      "use": "L589->L590",
+      "var": "exponent"
+    },
+    {
+      "def": "L583",
+      "hit": true,
+      "id": "humanize:metric:math@L583->L587",
+      "kind": "c-use",
+      "use": "L587",
+      "var": "math"
+    },
+    {
+      "def": "L583",
+      "hit": true,
+      "id": "humanize:metric:math@L583->L585->L587",
+      "kind": "p-use",
+      "use": "L585->L587",
+      "var": "math"
+    },
+    {
+      "def": "L583",
+      "hit": false,
+      "id": "humanize:metric:math@L583->L585->L586",
+      "kind": "p-use",
+      "use": "L585->L586",
+      "var": "math"
+    },
+    {
+      "def": "L598",
+      "hit": true,
+      "id": "humanize:metric:new_bucket@L598->L599",
+      "kind": "c-use",
+      "use": "L599",
+      "var": "new_bucket"
+    },
+    {
+      "def": "L592",
+      "hit": true,
+      "id": "humanize:metric:old_bucket@L592->L599",
+      "kind": "c-use",
+      "use": "L599",
+      "var": "old_bucket"
+    },
+    {
+      "def": "L592",
+      "hit": true,
+      "id": "humanize:metric:old_bucket@L592->L593",
+      "kind": "c-use",
+      "use": "L593",
+      "var": "old_bucket"
+    },
+    {
+      "def": "L603",
+      "hit": true,
+      "id": "humanize:metric:ordinal_@L603->L614",
+      "kind": "c-use",
+      "use": "L614",
+      "var": "ordinal_"
+    },
+    {
+      "def": "L603",
+      "hit": true,
+      "id": "humanize:metric:ordinal_@L603->L609->L610",
+      "kind": "p-use",
+      "use": "L609->L610",
+      "var": "ordinal_"
+    },
+    {
+      "def": "L603",
+      "hit": true,
+      "id": "humanize:metric:ordinal_@L603->L609->L612",
+      "kind": "p-use",
+      "use": "L609->L612",
+      "var": "ordinal_"
+    },
+    {
+      "def": "L605",
+      "hit": true,
+      "id": "humanize:metric:ordinal_@L605->L614",
+      "kind": "c-use",
+      "use": "L614",
+      "var": "ordinal_"
+    },
+    {
+      "def": "L605",
+      "hit": true,
+      "id": "humanize:metric:ordinal_@L605->L609->L610",
+      "kind": "p-use",
+      "use": "L609->L610",
+      "var": "ordinal_"
+    },
+    {
+      "def": "L605",
+      "hit": true,
+      "id": "humanize:metric:ordinal_@L605->L609->L612",
+      "kind": "p-use",
+      "use": "L609->L612",
+      "var": "ordinal_"
+    },
+    {
+      "def": "L607",
+      "hit": true,
+      "id": "humanize:metric:ordinal_@L607->L614",
+      "kind": "c-use",
+      "use": "L614",
+      "var": "ordinal_"
+    },
+    {
+      "def": "L607",
+      "hit": true,
+      "id": "humanize:metric:ordinal_@L607->L609->L610",
+      "kind": "p-use",
+      "use": "L609->L610",
+      "var": "ordinal_"
+    },
+    {
+      "def": "L607",
+      "hit": true,
+      "id": "humanize:metric:ordinal_@L607->L609->L612",
+      "kind": "p-use",
+      "use": "L609->L612",
+      "var": "ordinal_"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:metric:precision@entry->L600",
+      "kind": "c-use",
+      "use": "L600",
+      "var": "precision"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:metric:precision@entry->L594",
+      "kind": "c-use",
+      "use": "L594",
+      "var": "precision"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:metric:precision@entry->L590",
+      "kind": "c-use",
+      "use": "L590",
+      "var": "precision"
+    },
+    {
+      "def": "L610",
+      "hit": true,
+      "id": "humanize:metric:space@L610->L614",
+      "kind": "c-use",
+      "use": "L614",
+      "var": "space"
+    },
+    {
+      "def": "L612",
+      "hit": true,
+      "id": "humanize:metric:space@L612->L614",
+      "kind": "c-use",
+      "use": "L614",
+      "var": "space"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:metric:unit@entry->L614",
+      "kind": "c-use",
+      "use": "L614",
+      "var": "unit"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:metric:unit@entry->L609->L610",
+      "kind": "p-use",
+      "use": "L609->L610",
+      "var": "unit"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:metric:unit@entry->L609->L612",
+      "kind": "p-use",
+      "use": "L609->L612",
+      "var": "unit"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:metric:unit@entry->L590",
+      "kind": "c-use",
+      "use": "L590",
+      "var": "unit"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:metric:value@entry->L593",
+      "kind": "c-use",
+      "use": "L593",
+      "var": "value"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:metric:value@entry->L590",
+      "kind": "c-use",
+      "use": "L590",
+      "var": "value"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:metric:value@entry->L587",
+      "kind": "c-use",
+      "use": "L587",
+      "var": "value"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:metric:value@entry->L585->L587",
+      "kind": "p-use",
+      "use": "L585->L587",
+      "var": "value"
+    },
+    {
+      "def": "entry",
+      "hit": false,
+      "id": "humanize:metric:value@entry->L585->L586",
+      "kind": "p-use",
+      "use": "L585->L586",
+      "var": "value"
+    },
+    {
+      "def": "entry",
+      "hit": false,
+      "id": "humanize:metric:value@entry->L586",
+      "kind": "c-use",
+      "use": "L586",
+      "var": "value"
+    },
+    {
+      "def": "L599",
+      "hit": true,
+      "id": "humanize:metric:value@L599->L608",
+      "kind": "c-use",
+      "use": "L608",
+      "var": "value"
+    },
+    {
+      "def": "L593",
+      "hit": true,
+      "id": "humanize:metric:value@L593->L608",
+      "kind": "c-use",
+      "use": "L608",
+      "var": "value"
+    },
+    {
+      "def": "L593",
+      "hit": true,
+      "id": "humanize:metric:value@L593->L596->L602",
+      "kind": "p-use",
+      "use": "L596->L602",
+      "var": "value"
+    },
+    {
+      "def": "L593",
+      "hit": true,
+      "id": "humanize:metric:value@L593->L596->L597",
+      "kind": "p-use",
+      "use": "L596->L597",
+      "var": "value"
+    },
+    {
+      "def": "L593",
+      "hit": true,
+      "id": "humanize:metric:value@L593->L599",
+      "kind": "c-use",
+      "use": "L599",
+      "var": "value"
+    },
+    {
+      "def": "L608",
+      "hit": true,
+      "id": "humanize:metric:value_@L608->L614",
+      "kind": "c-use",
+      "use": "L614",
+      "var": "value_"
+    },
+    {
+      "def": "L92",
+      "hit": true,
+      "id": "humanize:naturalsize:abs_bytes@L92->L107->L109",
+      "kind": "p-use",
+      "use": "L107->L109",
+      "var": "abs_bytes"
+    },
+    {
+      "def": "L92",
+      "hit": true,
+      "id": "humanize:naturalsize:abs_bytes@L92->L107->L108",
+      "kind": "p-use",
+      "use": "L107->L108",
+      "var": "abs_bytes"
+    },
+    {
+      "def": "L92",
+      "hit": true,
+      "id": "humanize:naturalsize:abs_bytes@L92->L102",
+      "kind": "c-use",
+      "use": "L102",
+      "var": "abs_bytes"
+    },
+    {
+      "def": "L92",
+      "hit": true,
+      "id": "humanize:naturalsize:abs_bytes@L92->L97->L100",
+      "kind": "p-use",
+      "use": "L97->L100",
+      "var": "abs_bytes"
+    },
+    {
+      "def": "L92",
+      "hit": true,
+      "id": "humanize:naturalsize:abs_bytes@L92->L97->L98",
+      "kind": "p-use",
+      "use": "L97->L98",
+      "var": "abs_bytes"
+    },
+    {
+      "def": "L92",
+      "hit": true,
+      "id": "humanize:naturalsize:abs_bytes@L92->L94->L97",
+      "kind": "p-use",
+      "use": "L94->L97",
+      "var": "abs_bytes"
+    },
+    {
+      "def": "L92",
+      "hit": true,
+      "id": "humanize:naturalsize:abs_bytes@L92->L94->L95",
+      "kind": "p-use",
+      "use": "L94->L95",
+      "var": "abs_bytes"
+    },
+    {
+      "def": "L90",
+      "hit": true,
+      "id": "humanize:naturalsize:base@L90->L110",
+      "kind": "c-use",
+      "use": "L110",
+      "var": "base"
+    },
+    {
+      "def": "L90",
+      "hit": true,
+      "id": "humanize:naturalsize:base@L90->L107->L109",
+      "kind": "p-use",
+      "use": "L107->L109",
+      "var": "base"
+    },
+    {
+      "def": "L90",
+      "hit": true,
+      "id": "humanize:naturalsize:base@L90->L107->L108",
+      "kind": "p-use",
+      "use": "L107->L108",
+      "var": "base"
+    },
+    {
+      "def": "L90",
+      "hit": true,
+      "id": "humanize:naturalsize:base@L90->L102",
+      "kind": "c-use",
+      "use": "L102",
+      "var": "base"
+    },
+    {
+      "def": "L90",
+      "hit": true,
+      "id": "humanize:naturalsize:base@L90->L97->L100",
+      "kind": "p-use",
+      "use": "L97->L100",
+      "var": "base"
+    },
+    {
+      "def": "L90",
+      "hit": true,
+      "id": "humanize:naturalsize:base@L90->L97->L98",
+      "kind": "p-use",
+      "use": "L97->L98",
+      "var": "base"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:naturalsize:binary@entry->L90",
+      "kind": "c-use",
+      "use": "L90",
+      "var": "binary"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:naturalsize:binary@entry->L85->L86",
+      "kind": "p-use",
+      "use": "L85->L86",
+      "var": "binary"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:naturalsize:binary@entry->L85->L88",
+      "kind": "p-use",
+      "use": "L85->L88",
+      "var": "binary"
+    },
+    {
+      "def": "L91",
+      "hit": true,
+      "id": "humanize:naturalsize:bytes_@L91->L110",
+      "kind": "c-use",
+      "use": "L110",
+      "var": "bytes_"
+    },
+    {
+      "def": "L91",
+      "hit": true,
+      "id": "humanize:naturalsize:bytes_@L91->L98",
+      "kind": "c-use",
+      "use": "L98",
+      "var": "bytes_"
+    },
+    {
+      "def": "L91",
+      "hit": true,
+      "id": "humanize:naturalsize:bytes_@L91->L95",
+      "kind": "c-use",
+      "use": "L95",
+      "var": "bytes_"
+    },
+    {
+      "def": "L91",
+      "hit": true,
+      "id": "humanize:naturalsize:bytes_@L91->L92",
+      "kind": "c-use",
+      "use": "L92",
+      "var": "bytes_"
+    },
+    {
+      "def": "L108",
+      "hit": true,
+      "id": "humanize:naturalsize:exp@L108->L110",
+      "kind": "c-use",
+      "use": "L110",
+      "var": "exp"
+    },
+    {
+      "def": "L102",
+      "hit": true,
+      "id": "humanize:naturalsize:exp@L102->L110",
+      "kind": "c-use",
+      "use": "L110",
+      "var": "exp"
+    },
+    {
+      "def": "L102",
+      "hit": true,
+      "id": "humanize:naturalsize:exp@L102->L107->L109",
+      "kind": "p-use",
+      "use": "L107->L109",
+      "var": "exp"
+    },
+    {
+      "def": "L102",
+      "hit": true,
+      "id": "humanize:naturalsize:exp@L102->L107->L108",
+      "kind": "p-use",
+      "use": "L107->L108",
+      "var": "exp"
+    },
+    {
+      "def": "L102",
+      "hit": true,
+      "id": "humanize:naturalsize:exp@L102->L108",
+      "kind": "c-use",
+      "use": "L108",
+      "var": "exp"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:naturalsize:format@entry->L110",
+      "kind": "c-use",
+      "use": "L110",
+      "var": "format"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:naturalsize:format@entry->L107->L109",
+      "kind": "p-use",
+      "use": "L107->L109",
+      "var": "format"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:naturalsize:format@entry->L107->L108",
+      "kind": "p-use",
+      "use": "L107->L108",
+      "var": "format"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:naturalsize:gnu@entry->L109",
+      "kind": "c-use",
+      "use": "L109",
+      "var": "gnu"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:naturalsize:gnu@entry->L98",
+      "kind": "c-use",
+      "use": "L98",
+      "var": "gnu"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:naturalsize:gnu@entry->L94->L97",
+      "kind": "p-use",
+      "use": "L94->L97",
+      "var": "gnu"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:naturalsize:gnu@entry->L94->L95",
+      "kind": "p-use",
+      "use": "L94->L95",
+      "var": "gnu"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:naturalsize:gnu@entry->L90",
+      "kind": "c-use",
+      "use": "L90",
+      "var": "gnu"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:naturalsize:gnu@entry->L83->L84",
+      "kind": "p-use",
+      "use": "L83->L84",
+      "var": "gnu"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:naturalsize:gnu@entry->L83->L85",
+      "kind": "p-use",
+      "use": "L83->L85",
+      "var": "gnu"
+    },
+    {
+      "def": "L100",
+      "hit": true,
+      "id": "humanize:naturalsize:log@L100->L102",
+      "kind": "c-use",
+      "use": "L102",
+      "var": "log"
+    },
+    {
+      "def": "L110",
+      "hit": true,
+      "id": "humanize:naturalsize:ret@L110->L111",
+      "kind": "c-use",
+      "use": "L111",
+      "var": "ret"
+    },
+    {
+      "def": "L109",
+      "hit": true,
+      "id": "humanize:naturalsize:space@L109->L110",
+      "kind": "c-use",
+      "use": "L110",
+      "var": "space"
+    },
+    {
+      "def": "L84",
+      "hit": true,
+      "id": "humanize:naturalsize:suffix@L84->L110",
+      "kind": "c-use",
+      "use": "L110",
+      "var": "suffix"
+    },
+    {
+      "def": "L84",
+      "hit": true,
+      "id": "humanize:naturalsize:suffix@L84->L107->L109",
+      "kind": "p-use",
+      "use": "L107->L109",
+      "var": "suffix"
+    },
+    {
+      "def": "L84",
+      "hit": true,
+      "id": "humanize:naturalsize:suffix@L84->L107->L108",
+      "kind": "p-use",
+      "use": "L107->L108",
+      "var": "suffix"
+    },
+    {
+      "def": "L84",
+      "hit": true,
+      "id": "humanize:naturalsize:suffix@L84->L102",
+      "kind": "c-use",
+      "use": "L102",
+      "var": "suffix"
+    },
+    {
+      "def": "L86",
+      "hit": true,
+      "id": "humanize:naturalsize:suffix@L86->L110",
+      "kind": "c-use",
+      "use": "L110",
+      "var": "suffix"
+    },
+    {
+      "def": "L86",
+      "hit": true,
+      "id": "humanize:naturalsize:suffix@L86->L107->L109",
+      "kind": "p-use",
+      "use": "L107->L109",
+      "var": "suffix"
+    },
+    {
+      "def": "L86",
+      "hit": true,
+      "id": "humanize:naturalsize:suffix@L86->L107->L108",
+      "kind": "p-use",
+      "use": "L107->L108",
+      "var": "suffix"
+    },
+    {
+      "def": "L86",
+      "hit": true,
+      "id": "humanize:naturalsize:suffix@L86->L102",
+      "kind": "c-use",
+      "use": "L102",
+      "var": "suffix"
+    },
+    {
+      "def": "L88",
+      "hit": true,
+      "id": "humanize:naturalsize:suffix@L88->L110",
+      "kind": "c-use",
+      "use": "L110",
+      "var": "suffix"
+    },
+    {
+      "def": "L88",
+      "hit": true,
+      "id": "humanize:naturalsize:suffix@L88->L107->L109",
+      "kind": "p-use",
+      "use": "L107->L109",
+      "var": "suffix"
+    },
+    {
+      "def": "L88",
+      "hit": true,
+      "id": "humanize:naturalsize:suffix@L88->L107->L108",
+      "kind": "p-use",
+      "use": "L107->L108",
+      "var": "suffix"
+    },
+    {
+      "def": "L88",
+      "hit": true,
+      "id": "humanize:naturalsize:suffix@L88->L102",
+      "kind": "c-use",
+      "use": "L102",
+      "var": "suffix"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:naturalsize:value@entry->L91",
+      "kind": "c-use",
+      "use": "L91",
+      "var": "value"
+    },
+    {
+      "def": "L32",
+      "hit": true,
+      "id": "humanize:natural_list:item_list@L32->L35->L36",
+      "kind": "p-use",
+      "use": "L35->L36",
+      "var": "item_list"
+    },
+    {
+      "def": "L32",
+      "hit": true,
+      "id": "humanize:natural_list:item_list@L32->L35->L37",
+      "kind": "p-use",
+      "use": "L35->L37",
+      "var": "item_list"
+    },
+    {
+      "def": "L32",
+      "hit": true,
+      "id": "humanize:natural_list:item_list@L32->L36",
+      "kind": "c-use",
+      "use": "L36",
+      "var": "item_list"
+    },
+    {
+      "def": "L32",
+      "hit": true,
+      "id": "humanize:natural_list:item_list@L32->L37->L38",
+      "kind": "p-use",
+      "use": "L37->L38",
+      "var": "item_list"
+    },
+    {
+      "def": "L32",
+      "hit": true,
+      "id": "humanize:natural_list:item_list@L32->L37->L40",
+      "kind": "p-use",
+      "use": "L37->L40",
+      "var": "item_list"
+    },
+    {
+      "def": "L32",
+      "hit": true,
+      "id": "humanize:natural_list:item_list@L32->L38",
+      "kind": "c-use",
+      "use": "L38",
+      "var": "item_list"
+    },
+    {
+      "def": "L32",
+      "hit": true,
+      "id": "humanize:natural_list:item_list@L32->L40",
+      "kind": "c-use",
+      "use": "L40",
+      "var": "item_list"
+    },
+    {
+      "def": "L32",
+      "hit": true,
+      "id": "humanize:natural_list:item_list@L32->L33->L35",
+      "kind": "p-use",
+      "use": "L33->L35",
+      "var": "item_list"
+    },
+    {
+      "def": "L32",
+      "hit": true,
+      "id": "humanize:natural_list:item_list@L32->L33->L34",
+      "kind": "p-use",
+      "use": "L33->L34",
+      "var": "item_list"
+    },
+    {
+      "def": "entry",
+      "hit": true,
+      "id": "humanize:natural_list:items@entry->L32",
+      "kind": "c-use",
+      "use": "L32",
+      "var": "items"
+    }
+  ],
+  "unreached": [
+    {
+      "def": "L181",
+      "id": "humanize:intcomma:decimal_sep@L181->L202->L203",
+      "kind": "p-use",
+      "reason": "Runs only when humanize.i18n.activate() has set a locale whose separators are not ',' and '.'; the port has the English locale only and does not port activate(), so no call can reach it.",
+      "use": "L202->L203",
+      "var": "decimal_sep"
+    },
+    {
+      "def": "L181",
+      "id": "humanize:intcomma:decimal_sep@L181->L203",
+      "kind": "c-use",
+      "reason": "Runs only when humanize.i18n.activate() has set a locale whose separators are not ',' and '.'; the port has the English locale only and does not port activate(), so no call can reach it.",
+      "use": "L203",
+      "var": "decimal_sep"
+    },
+    {
+      "def": "L178",
+      "id": "humanize:intcomma:math@L178->L192->L193",
+      "kind": "p-use",
+      "reason": "Needs a float infinity or NaN as the argument, which a JSON tape cannot carry; the strings 'inf' and 'nan' are on the tapes but take other branches, and the port's float path for them is checked through those strings.",
+      "use": "L192->L193",
+      "var": "math"
+    },
+    {
+      "def": "L203",
+      "id": "humanize:intcomma:result@L203->L204",
+      "kind": "c-use",
+      "reason": "Runs only when humanize.i18n.activate() has set a locale whose separators are not ',' and '.'; the port has the English locale only and does not port activate(), so no call can reach it.",
+      "use": "L204",
+      "var": "result"
+    },
+    {
+      "def": "L199",
+      "id": "humanize:intcomma:result@L199->L203",
+      "kind": "c-use",
+      "reason": "Runs only when humanize.i18n.activate() has set a locale whose separators are not ',' and '.'; the port has the English locale only and does not port activate(), so no call can reach it.",
+      "use": "L203",
+      "var": "result"
+    },
+    {
+      "def": "L201",
+      "id": "humanize:intcomma:result@L201->L203",
+      "kind": "c-use",
+      "reason": "Runs only when humanize.i18n.activate() has set a locale whose separators are not ',' and '.'; the port has the English locale only and does not port activate(), so no call can reach it.",
+      "use": "L203",
+      "var": "result"
+    },
+    {
+      "def": "L180",
+      "id": "humanize:intcomma:thousands_sep@L180->L202->L203",
+      "kind": "p-use",
+      "reason": "Runs only when humanize.i18n.activate() has set a locale whose separators are not ',' and '.'; the port has the English locale only and does not port activate(), so no call can reach it.",
+      "use": "L202->L203",
+      "var": "thousands_sep"
+    },
+    {
+      "def": "L180",
+      "id": "humanize:intcomma:thousands_sep@L180->L203",
+      "kind": "c-use",
+      "reason": "Runs only when humanize.i18n.activate() has set a locale whose separators are not ',' and '.'; the port has the English locale only and does not port activate(), so no call can reach it.",
+      "use": "L203",
+      "var": "thousands_sep"
+    },
+    {
+      "def": "entry",
+      "id": "humanize:intcomma:value@entry->L192->L193",
+      "kind": "p-use",
+      "reason": "Needs a float infinity or NaN as the argument, which a JSON tape cannot carry; the strings 'inf' and 'nan' are on the tapes but take other branches, and the port's float path for them is checked through those strings.",
+      "use": "L192->L193",
+      "var": "value"
+    },
+    {
+      "def": "entry",
+      "id": "humanize:intcomma:value@entry->L193",
+      "kind": "c-use",
+      "reason": "Needs a float infinity or NaN as the argument, which a JSON tape cannot carry; the strings 'inf' and 'nan' are on the tapes but take other branches, and the port's float path for them is checked through those strings.",
+      "use": "L193",
+      "var": "value"
+    },
+    {
+      "def": "entry",
+      "id": "humanize:scientific:value@entry->L452",
+      "kind": "c-use",
+      "reason": "Exercised: scientific('foo') and scientific(None) reach `return str(value)` with value still the argument, because float(value) raised (ep, 'not numeric text'). The line tracer counts line 448 as having assigned value although the assignment raised, so it credits this use to the definition at line 448 instead.",
+      "use": "L452",
+      "var": "value"
+    },
+    {
+      "def": "entry",
+      "id": "humanize:clamp:format@entry->L529->L530",
+      "kind": "p-use",
+      "reason": "Needs a Python function as clamp's format, which a JSON tape cannot carry; the port takes format strings only.",
+      "use": "L529->L530",
+      "var": "format"
+    },
+    {
+      "def": "entry",
+      "id": "humanize:clamp:format@entry->L530",
+      "kind": "c-use",
+      "reason": "Needs a Python function as clamp's format, which a JSON tape cannot carry; the port takes format strings only.",
+      "use": "L530",
+      "var": "format"
+    },
+    {
+      "def": "L509",
+      "id": "humanize:clamp:math@L509->L514->L515",
+      "kind": "p-use",
+      "reason": "Needs a float infinity or NaN as the argument, which a JSON tape cannot carry; the strings 'inf' and 'nan' are on the tapes but take other branches, and the port's float path for them is checked through those strings.",
+      "use": "L514->L515",
+      "var": "math"
+    },
+    {
+      "def": "L519",
+      "id": "humanize:clamp:token@L519->L530",
+      "kind": "c-use",
+      "reason": "Needs a Python function as clamp's format, which a JSON tape cannot carry; the port takes format strings only.",
+      "use": "L530",
+      "var": "token"
+    },
+    {
+      "def": "L522",
+      "id": "humanize:clamp:token@L522->L530",
+      "kind": "c-use",
+      "reason": "Needs a Python function as clamp's format, which a JSON tape cannot carry; the port takes format strings only.",
+      "use": "L530",
+      "var": "token"
+    },
+    {
+      "def": "L524",
+      "id": "humanize:clamp:token@L524->L530",
+      "kind": "c-use",
+      "reason": "Needs a Python function as clamp's format, which a JSON tape cannot carry; the port takes format strings only.",
+      "use": "L530",
+      "var": "token"
+    },
+    {
+      "def": "entry",
+      "id": "humanize:clamp:value@entry->L530",
+      "kind": "c-use",
+      "reason": "Needs a Python function as clamp's format, which a JSON tape cannot carry; the port takes format strings only.",
+      "use": "L530",
+      "var": "value"
+    },
+    {
+      "def": "entry",
+      "id": "humanize:clamp:value@entry->L514->L515",
+      "kind": "p-use",
+      "reason": "Needs a float infinity or NaN as the argument, which a JSON tape cannot carry; the strings 'inf' and 'nan' are on the tapes but take other branches, and the port's float path for them is checked through those strings.",
+      "use": "L514->L515",
+      "var": "value"
+    },
+    {
+      "def": "entry",
+      "id": "humanize:clamp:value@entry->L515",
+      "kind": "c-use",
+      "reason": "Needs a float infinity or NaN as the argument, which a JSON tape cannot carry; the strings 'inf' and 'nan' are on the tapes but take other branches, and the port's float path for them is checked through those strings.",
+      "use": "L515",
+      "var": "value"
+    },
+    {
+      "def": "L518",
+      "id": "humanize:clamp:value@L518->L530",
+      "kind": "c-use",
+      "reason": "Needs a Python function as clamp's format, which a JSON tape cannot carry; the port takes format strings only.",
+      "use": "L530",
+      "var": "value"
+    },
+    {
+      "def": "L521",
+      "id": "humanize:clamp:value@L521->L530",
+      "kind": "c-use",
+      "reason": "Needs a Python function as clamp's format, which a JSON tape cannot carry; the port takes format strings only.",
+      "use": "L530",
+      "var": "value"
+    },
+    {
+      "def": "L583",
+      "id": "humanize:metric:math@L583->L585->L586",
+      "kind": "p-use",
+      "reason": "Needs a float infinity or NaN as the argument, which a JSON tape cannot carry; the strings 'inf' and 'nan' are on the tapes but take other branches, and the port's float path for them is checked through those strings.",
+      "use": "L585->L586",
+      "var": "math"
+    },
+    {
+      "def": "entry",
+      "id": "humanize:metric:value@entry->L585->L586",
+      "kind": "p-use",
+      "reason": "Needs a float infinity or NaN as the argument, which a JSON tape cannot carry; the strings 'inf' and 'nan' are on the tapes but take other branches, and the port's float path for them is checked through those strings.",
+      "use": "L585->L586",
+      "var": "value"
+    },
+    {
+      "def": "entry",
+      "id": "humanize:metric:value@entry->L586",
+      "kind": "c-use",
+      "reason": "Needs a float infinity or NaN as the argument, which a JSON tape cannot carry; the strings 'inf' and 'nan' are on the tapes but take other branches, and the port's float path for them is checked through those strings.",
+      "use": "L586",
+      "var": "value"
+    }
+  ]
+}

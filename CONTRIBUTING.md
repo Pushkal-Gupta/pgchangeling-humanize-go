@@ -2,7 +2,8 @@
 
 This repository is a Go port of the number, file size and list functions of the Python
 package humanize 4.17.0, proved by replaying calls recorded from the original. It is a
-worked example of the Shapeshifter replay in [PGoblin](https://pgremlin.com).
+worked example of [PGchangeling](https://github.com/Pushkal-Gupta/pgchangeling), the
+replay tool used by [pgremlin](https://pgremlin.com).
 Fixes, new recorded cases and clearer documentation are all welcome.
 
 ## Set up
@@ -11,8 +12,8 @@ You need Go 1.22 or later and a C compiler (the port calls the C library's `log`
 and `pow` through cgo).
 
 ```sh
-git clone https://github.com/<you>/shapeshift-humanize-go
-cd shapeshift-humanize-go
+git clone https://github.com/<you>/pgchangeling-humanize-go
+cd pgchangeling-humanize-go
 ```
 
 ## Run the tests and linters
@@ -23,22 +24,24 @@ gofmt -l .
 go vet ./...
 ```
 
-`go test ./...` replays every tape in `shadow/` without needing PGoblin. `gofmt -l .` must
-print nothing.
+`go test ./...` replays every tape in `shadow/` and checks each tape's hash against
+`shadow/verification.json`, without needing PGchangeling. `gofmt -l .` must
+print nothing. `./verify.sh` runs all of these and builds the adapter.
 
 ## Replay the recorded calls
 
 Each line of a tape in `shadow/` is one call to the original Python library with its
 arguments and its result, or the name of the exception it raised. To replay them on the
-port, install PGoblin (`curl -fsSL https://pgremlin.com/install.sh | sh`) and run, from
-the repository root:
+port with PGchangeling, which also groups the calls that differ, run from the
+repository root:
 
 ```sh
+pip install pgchangeling
 go build -o adapter ./cmd/adapter
-goblin shapeshift replay shadow/suite.jsonl -- ./adapter
-goblin shapeshift replay shadow/random.jsonl -- ./adapter
-goblin shapeshift replay shadow/edge.jsonl -- ./adapter
-goblin shapeshift replay shadow/holdout.jsonl -- ./adapter
+pgchangeling replay shadow/suite.jsonl -- ./adapter
+pgchangeling replay shadow/random.jsonl -- ./adapter
+pgchangeling replay shadow/edge.jsonl -- ./adapter
+pgchangeling replay shadow/holdout.jsonl -- ./adapter
 ```
 
 Add `--out report.json` for the full list of calls that differ.
@@ -49,7 +52,7 @@ Add `--out report.json` for the full list of calls that differ.
 |---|---|
 | `shadow/suite.jsonl` | 475 of 475 |
 | `shadow/random.jsonl` | 4,000 of 4,000 |
-| `shadow/edge.jsonl` | 18,505 of 18,505 |
+| `shadow/edge.jsonl` | 18,858 of 18,858 |
 | `shadow/holdout.jsonl` | 19,982 of 19,982 |
 
 Every tape matches in full today, and a change must keep it that way. The tapes were
@@ -63,7 +66,7 @@ README), not typed by hand.
 ## How to work on an issue
 
 1. Pick an issue (the
-   [good first issues](https://github.com/Pushkal-Gupta/shapeshift-humanize-go/issues?q=is%3Aopen+label%3A%22good+first+issue%22)
+   [good first issues](https://github.com/Pushkal-Gupta/pgchangeling-humanize-go/issues?q=is%3Aopen+label%3A%22good+first+issue%22)
    are the place to start) and comment on it to say you are taking it. If someone has
    already claimed it, or a pull request for it is open, pick another one. For anything
    larger than a small fix, open an issue first so the approach can be agreed.
@@ -96,8 +99,8 @@ that fails, fixes the code, and opens a draft pull request in your own fork, nev
 curl -fsSL https://pgremlin.com/install.sh | sh
 goblin init
 goblin app-create
-goblin learn Pushkal-Gupta/shapeshift-humanize-go
-goblin fix Pushkal-Gupta/shapeshift-humanize-go#N
+goblin learn Pushkal-Gupta/pgchangeling-humanize-go
+goblin fix Pushkal-Gupta/pgchangeling-humanize-go#N
 ```
 
 Run these with your fork cloned under `~/Desktop` and an `upstream` remote pointing here;

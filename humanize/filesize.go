@@ -5,6 +5,7 @@ package humanize
 import (
 	"math"
 	"math/big"
+	"strings"
 )
 
 var (
@@ -55,6 +56,13 @@ func naturalsize(value, binary, gnu, format Value) string {
 		lg = n
 	}
 	exp := int(floatToInt(lg).Int64())
+	if isNumber(format) {
+		// `format % x` is Python's float modulo: it converts format to a float (an int
+		// too large raises OverflowError) and cannot fail otherwise, as x is never zero
+		// here; then float + str raises TypeError.
+		pyFloat(format)
+		raise("TypeError", "unsupported operand type(s) for +: 'float' and 'str'")
+	}
 	fmtStr := sizeFormatOperand(format)
 	if exp < len(suffix) {
 		scaled := abs / pyFloat(new(big.Int).Exp(big.NewInt(int64(base)), big.NewInt(int64(exp)), nil))
@@ -84,9 +92,6 @@ func pyIndex(i, n int) int {
 func sizeFormatOperand(format Value) string {
 	s, ok := format.(string)
 	if !ok {
-		if isNumber(format) {
-			unsupported("a number as naturalsize's format")
-		}
 		raise("TypeError", "unsupported operand type(s) for %%: '%s' and 'float'", typeName(format))
 	}
 	return s
@@ -116,9 +121,5 @@ func naturalList(items Value) string {
 	case 2:
 		return strs[0] + " and " + strs[1]
 	}
-	out := strs[0]
-	for _, s := range strs[1 : len(strs)-1] {
-		out += ", " + s
-	}
-	return out + " and " + strs[len(strs)-1]
+	return strings.Join(strs[:len(strs)-1], ", ") + " and " + strs[len(strs)-1]
 }

@@ -5,9 +5,10 @@ values (negative zero, subnormals, huge ints, booleans), printf-style formats fo
 intword() and naturalsize(), metric() and fractional() at rounding boundaries, and
 str() of text full of characters repr() has to escape.
 
-    python edge_tape.py OUT.jsonl
+    python fuzz/edge_tape.py OUT.jsonl [--coverage]
 
-humanize and pgoblin (pgoblin.shapeshift.Recorder) must be importable.
+humanize and the PGchangeling recorder (pgchangeling, or pgoblin.changeling) must be
+importable.
 """
 
 from __future__ import annotations
@@ -15,9 +16,23 @@ from __future__ import annotations
 import itertools
 import random
 import sys
+from contextlib import nullcontext
 
-import humanize
-from pgoblin.shapeshift import Recorder, save_tape
+try:
+    from pgchangeling import Recorder, save_tape
+    from pgchangeling.cover import CoverageProbe, coverage_path, write_report
+except ImportError:  # the same recorder, as PGoblin ships it
+    from pgoblin.changeling import Recorder, save_tape
+    from pgoblin.changeling.cover import CoverageProbe, coverage_path, write_report
+
+# --coverage: branch coverage of the original, measured inside recorded calls and during
+# its import, written to <OUT>.coverage.json. The tape is the same with or without it.
+PROBE = None
+if "--coverage" in sys.argv:
+    sys.argv.remove("--coverage")
+    PROBE = CoverageProbe(["humanize"])
+with PROBE.during() if PROBE else nullcontext():
+    import humanize
 
 VALUES = [0, 1, -1, 7, 255, -255, 1234567, -9876543210, 10**20, -(10**25) - 7, True, False,
           0.0, -0.0, 0.5, -0.5, 1.5, 2.5, 0.125, 1e-7, -1e-7, 5e-324, 2.2250738585072014e-308,
@@ -47,6 +62,69 @@ SEPARATORS = ("\u0085", "\u2028", "\u2029")
 def line_safe(calls):
     kept = [c for c in calls if not any(s in c.model_dump_json() for s in SEPARATORS)]
     return kept, len(calls) - len(kept)
+
+
+def mutant_cases():
+    """Calls the first mutation check showed missing (see the README's "Proof"). They are
+    recorded after all the others, so the earlier calls keep their order on the tape."""
+    out = []
+    add = out.append
+    # printf precision of two digits that do not end in 0 (%.20g and %.30f do).
+    for f in ["%.12f", "%.15e", "%.13g", "%.17f", "%.11e", "%13.12f", "%-21.19f|"]:
+        add(("intword", [1234567, f], {}))
+        add(("intword", [10**33, f], {}))
+        add(("naturalsize", [3000, False, False, f], {}))
+        add(("naturalsize", [10**9, True, False, f], {}))
+    # Strings int() and float() refuse or accept differently: no digits, stray
+    # underscores, and the 4,300-digit limit (leading zeros count, and float() of
+    # such a string is finite, so int() is reached).
+    for s in ["", "+", "-", " ", "_", "1_", "12_", "1__2", "_1", "+_1", " -", "\t+\t",
+              "1" * 4300, "1" * 4301, "-" + "1" * 4300, "1_" * 2150 + "1",
+              "0" * 4299 + "1", "0" * 4300 + "1", "-" + "0" * 4299 + "7", "0" * 4298 + "15"]:
+        for fn in ["ordinal", "intcomma", "intword", "apnumber", "fractional", "scientific",
+                   "metric"]:
+            add((fn, [s], {}))
+    # repr() of strings inside a list: control characters, the escapes \x7f and \x9f,
+    # and a plain space.
+    for t in ["\x7f", "\x01", "\x1b", "\x9f", "\xad", "\x8d", "a b", " ", "\x0b", "\x1f",
+              "\xa0"]:
+        add(("ordinal", [[t]], {}))
+        add(("natural_list", [[[t]]], {}))
+    # Infinities and NaN written as strings, as floor and ceil, and as the value.
+    for s in ["nan", "-nan", "inf", "-inf", "+inf", "Infinity", "-Infinity", "NaN"]:
+        for fn in ["ordinal", "intcomma", "intword", "apnumber", "fractional", "scientific",
+                   "metric", "naturalsize", "clamp"]:
+            add((fn, [s], {}))
+        add(("clamp", [1.5], {"floor": s}))
+        add(("clamp", [1.5], {"ceil": s}))
+        add(("clamp", [s], {"floor": 1}))
+        add(("clamp", [s], {"ceil": 1}))
+    # None where a flag or a unit is expected.
+    for args in [[3000, None, None], [3000, None, True], [3000, True, None], [3000, False, None],
+                 [1, None, None], [-3000, None, None]]:
+        add(("naturalsize", args, {}))
+    add(("naturalsize", [3000], {"binary": None}))
+    add(("naturalsize", [3000], {"gnu": None}))
+    for args in [[5, None], [5, None, 2], [1500, None], [0.001, None], [5, ""], [5, 0]]:
+        add(("metric", args, {}))
+    # str.format fields with an index, a conversion and a spec after the brackets.
+    for f in ["{0[a]:>5}", "{[0]!r}", "{0[a]!r}", "{!r}", "{0!s}", "{0!a}", "{0[a]}", "{0[]}",
+              "{[]}", "{0[a]x}", "{0[a].real}", "{!r:>4}", "{0!r:}", "{!}", "{0!}", "{0[a]!}",
+              "{0.real!r}", "{0[a][b]}", "{0[}", "{0]}"]:
+        add(("clamp", [1], {"format": f}))
+        add(("clamp", [2.5], {"format": f}))
+    # A format that is not a string: ValueError.
+    for f in [5, None, 1.5, ["{}"], True]:
+        add(("clamp", [1], {"format": f}))
+    return out
+
+
+def finish(out: str) -> None:
+    if PROBE:
+        report = PROBE.report()
+        write_report(coverage_path(out), report)
+        print(f"coverage: lines {report['lines'][0]} of {report['lines'][1]}, branches "
+              f"{report['branches'][0]} of {report['branches'][1]}", file=sys.stderr)
 
 
 def main() -> int:
@@ -116,7 +194,9 @@ def main() -> int:
             calls.append((fn, [t], {}))
         calls.append(("natural_list", [[t]], {}))
         calls.append(("ordinal", [[t]], {}))
-    with Recorder([f"humanize:{fn}" for fn in {c[0] for c in calls}]) as rec:
+    calls.extend(mutant_cases())
+    with Recorder([f"humanize:{fn}" for fn in {c[0] for c in calls}],
+                  around=PROBE.during if PROBE else None) as rec:
         for fn, args, kwargs in calls:
             try:
                 getattr(humanize, fn)(*args, **kwargs)
@@ -124,6 +204,7 @@ def main() -> int:
                 pass
     kept, dropped = line_safe(rec.calls)
     save_tape(out, kept)
+    finish(out)
     print(f"recorded {len(kept)} call(s), skipped {rec.skipped}, dropped {dropped} with a "
           f"line separator in them", file=sys.stderr)
     return 0

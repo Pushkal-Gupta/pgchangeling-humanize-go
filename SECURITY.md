@@ -11,7 +11,7 @@ Please do not report a vulnerability in a public issue, pull request or comment.
 
 Report it privately through GitHub instead: open the **Security** tab of this repository
 and choose **Report a vulnerability**, or go straight to
-<https://github.com/Pushkal-Gupta/shapeshift-humanize-go/security/advisories/new>. If that
+<https://github.com/Pushkal-Gupta/pgchangeling-humanize-go/security/advisories/new>. If that
 form is not
 available to you, email support@pgremlin.com.
 
@@ -24,5 +24,5 @@ the fix unless you would rather not be named.
 ## Scope
 
 The port itself and the adapter in `cmd/adapter/` are in scope, for example an input that
-makes a call hang or exhaust memory. Problems in pgremlin or PGoblin themselves go to
+makes a call hang or exhaust memory. Problems in pgremlin, PGoblin or PGchangeling go to
 support@pgremlin.com.

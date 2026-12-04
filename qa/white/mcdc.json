@@ -1,0 +1,855 @@
+{
+  "conditions": [
+    {
+      "condition": "math.isfinite(float(value))",
+      "decision": 0,
+      "false": true,
+      "id": "humanize:ordinal@L134d0c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 134,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "not math.isfinite(float(value))",
+      "true": true
+    },
+    {
+      "condition": "gender == 'male'",
+      "decision": 1,
+      "false": true,
+      "id": "humanize:ordinal@L139d1c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 139,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "gender == 'male'",
+      "true": true
+    },
+    {
+      "condition": "value % 100 in (11, 12, 13)",
+      "decision": 2,
+      "false": true,
+      "id": "humanize:ordinal@L140d2c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 140,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "value % 100 in (11, 12, 13)",
+      "true": true
+    },
+    {
+      "condition": "isinstance(value, str)",
+      "decision": 0,
+      "false": true,
+      "id": "humanize:intcomma@L183d0c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 183,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "isinstance(value, str)",
+      "true": true
+    },
+    {
+      "condition": "math.isfinite(float(value))",
+      "decision": 1,
+      "false": true,
+      "id": "humanize:intcomma@L185d1c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 185,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "not math.isfinite(float(value))",
+      "true": true
+    },
+    {
+      "condition": "'.' in value",
+      "decision": 2,
+      "false": true,
+      "id": "humanize:intcomma@L187d2c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 187,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "'.' in value",
+      "true": true
+    },
+    {
+      "condition": "isinstance(value, int)",
+      "decision": 3,
+      "false": true,
+      "id": "humanize:intcomma@L191d3c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 191,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "not isinstance(value, int)",
+      "true": true
+    },
+    {
+      "condition": "math.isfinite(float(value))",
+      "decision": 4,
+      "false": false,
+      "id": "humanize:intcomma@L192d4c0",
+      "index": 0,
+      "kind": "",
+      "line": 192,
+      "pair": [],
+      "text": "not math.isfinite(float(value))",
+      "true": true
+    },
+    {
+      "condition": "ndigits is not None",
+      "decision": 5,
+      "false": true,
+      "id": "humanize:intcomma@L198d5c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 198,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "ndigits is not None",
+      "true": true
+    },
+    {
+      "condition": "thousands_sep != ','",
+      "decision": 6,
+      "false": true,
+      "id": "humanize:intcomma@L202d6c0",
+      "index": 0,
+      "kind": "",
+      "line": 202,
+      "pair": [],
+      "text": "thousands_sep != ',' or decimal_sep != '.'",
+      "true": false
+    },
+    {
+      "condition": "decimal_sep != '.'",
+      "decision": 6,
+      "false": true,
+      "id": "humanize:intcomma@L202d6c1",
+      "index": 1,
+      "kind": "",
+      "line": 202,
+      "pair": [],
+      "text": "thousands_sep != ',' or decimal_sep != '.'",
+      "true": false
+    },
+    {
+      "condition": "math.isfinite(float(value))",
+      "decision": 0,
+      "false": true,
+      "id": "humanize:intword@L262d0c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 262,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "not math.isfinite(float(value))",
+      "true": true
+    },
+    {
+      "condition": "value < 0",
+      "decision": 1,
+      "false": true,
+      "id": "humanize:intword@L268d1c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 268,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "value < 0",
+      "true": true
+    },
+    {
+      "condition": "value < powers[0]",
+      "decision": 2,
+      "false": true,
+      "id": "humanize:intword@L274d2c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 274,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "value < powers[0]",
+      "true": true
+    },
+    {
+      "condition": "largest_ordinal",
+      "decision": 3,
+      "false": true,
+      "id": "humanize:intword@L286d3c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 286,
+      "pair": [
+        "FT",
+        "T-"
+      ],
+      "text": "not largest_ordinal and rounded_value == powers[ordinal + 1] // power",
+      "true": true
+    },
+    {
+      "condition": "rounded_value == powers[ordinal + 1] // power",
+      "decision": 3,
+      "false": true,
+      "id": "humanize:intword@L286d3c1",
+      "index": 1,
+      "kind": "unique-cause",
+      "line": 286,
+      "pair": [
+        "FF",
+        "FT"
+      ],
+      "text": "not largest_ordinal and rounded_value == powers[ordinal + 1] // power",
+      "true": true
+    },
+    {
+      "condition": "math.isfinite(float(value))",
+      "decision": 0,
+      "false": true,
+      "id": "humanize:apnumber@L333d0c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 333,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "not math.isfinite(float(value))",
+      "true": true
+    },
+    {
+      "condition": "0 <= value < 10",
+      "decision": 1,
+      "false": true,
+      "id": "humanize:apnumber@L338d1c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 338,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "not 0 <= value < 10",
+      "true": true
+    },
+    {
+      "condition": "math.isfinite(number)",
+      "decision": 0,
+      "false": true,
+      "id": "humanize:fractional@L386d0c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 386,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "not math.isfinite(number)",
+      "true": true
+    },
+    {
+      "condition": "denominator == 1",
+      "decision": 1,
+      "false": true,
+      "id": "humanize:fractional@L396d1c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 396,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "denominator == 1",
+      "true": true
+    },
+    {
+      "condition": "whole_number",
+      "decision": 2,
+      "false": true,
+      "id": "humanize:fractional@L403d2c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 403,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "not whole_number",
+      "true": true
+    },
+    {
+      "condition": "math.isfinite(value)",
+      "decision": 0,
+      "false": true,
+      "id": "humanize:scientific@L449d0c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 449,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "not math.isfinite(value)",
+      "true": true
+    },
+    {
+      "condition": "value is None",
+      "decision": 0,
+      "false": true,
+      "id": "humanize:clamp@L511d0c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 511,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "value is None",
+      "true": true
+    },
+    {
+      "condition": "math.isfinite(value)",
+      "decision": 1,
+      "false": false,
+      "id": "humanize:clamp@L514d1c0",
+      "index": 0,
+      "kind": "",
+      "line": 514,
+      "pair": [],
+      "text": "not math.isfinite(value)",
+      "true": true
+    },
+    {
+      "condition": "floor is not None",
+      "decision": 2,
+      "false": true,
+      "id": "humanize:clamp@L517d2c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 517,
+      "pair": [
+        "F-",
+        "TT"
+      ],
+      "text": "floor is not None and value < floor",
+      "true": true
+    },
+    {
+      "condition": "value < floor",
+      "decision": 2,
+      "false": true,
+      "id": "humanize:clamp@L517d2c1",
+      "index": 1,
+      "kind": "unique-cause",
+      "line": 517,
+      "pair": [
+        "TT",
+        "TF"
+      ],
+      "text": "floor is not None and value < floor",
+      "true": true
+    },
+    {
+      "condition": "ceil is not None",
+      "decision": 3,
+      "false": true,
+      "id": "humanize:clamp@L520d3c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 520,
+      "pair": [
+        "F-",
+        "TT"
+      ],
+      "text": "ceil is not None and value > ceil",
+      "true": true
+    },
+    {
+      "condition": "value > ceil",
+      "decision": 3,
+      "false": true,
+      "id": "humanize:clamp@L520d3c1",
+      "index": 1,
+      "kind": "unique-cause",
+      "line": 520,
+      "pair": [
+        "TF",
+        "TT"
+      ],
+      "text": "ceil is not None and value > ceil",
+      "true": true
+    },
+    {
+      "condition": "isinstance(format, str)",
+      "decision": 4,
+      "false": true,
+      "id": "humanize:clamp@L526d4c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 526,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "isinstance(format, str)",
+      "true": true
+    },
+    {
+      "condition": "callable(format)",
+      "decision": 5,
+      "false": true,
+      "id": "humanize:clamp@L529d5c0",
+      "index": 0,
+      "kind": "",
+      "line": 529,
+      "pair": [],
+      "text": "callable(format)",
+      "true": false
+    },
+    {
+      "condition": "math.isfinite(value)",
+      "decision": 0,
+      "false": false,
+      "id": "humanize:metric@L585d0c0",
+      "index": 0,
+      "kind": "",
+      "line": 585,
+      "pair": [],
+      "text": "not math.isfinite(value)",
+      "true": true
+    },
+    {
+      "condition": "value != 0",
+      "decision": 1,
+      "false": true,
+      "id": "humanize:metric@L587d1c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 587,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "value != 0",
+      "true": true
+    },
+    {
+      "condition": "exponent >= 33",
+      "decision": 2,
+      "false": true,
+      "id": "humanize:metric@L589d2c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 589,
+      "pair": [
+        "FF",
+        "T-"
+      ],
+      "text": "exponent >= 33 or exponent < -30",
+      "true": true
+    },
+    {
+      "condition": "exponent < -30",
+      "decision": 2,
+      "false": true,
+      "id": "humanize:metric@L589d2c1",
+      "index": 1,
+      "kind": "unique-cause",
+      "line": 589,
+      "pair": [
+        "FF",
+        "FT"
+      ],
+      "text": "exponent >= 33 or exponent < -30",
+      "true": true
+    },
+    {
+      "condition": "exponent < 30",
+      "decision": 3,
+      "false": true,
+      "id": "humanize:metric@L596d3c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 596,
+      "pair": [
+        "TT",
+        "F-"
+      ],
+      "text": "exponent < 30 and round(abs(value), digits) >= 10 ** (exponent % 3 + 1)",
+      "true": true
+    },
+    {
+      "condition": "round(abs(value), digits) >= 10 ** (exponent % 3 + 1)",
+      "decision": 3,
+      "false": true,
+      "id": "humanize:metric@L596d3c1",
+      "index": 1,
+      "kind": "unique-cause",
+      "line": 596,
+      "pair": [
+        "TF",
+        "TT"
+      ],
+      "text": "exponent < 30 and round(abs(value), digits) >= 10 ** (exponent % 3 + 1)",
+      "true": true
+    },
+    {
+      "condition": "exponent >= 3",
+      "decision": 4,
+      "false": true,
+      "id": "humanize:metric@L602d4c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 602,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "exponent >= 3",
+      "true": true
+    },
+    {
+      "condition": "exponent < 0",
+      "decision": 5,
+      "false": true,
+      "id": "humanize:metric@L604d5c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 604,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "exponent < 0",
+      "true": true
+    },
+    {
+      "condition": "unit",
+      "decision": 6,
+      "false": true,
+      "id": "humanize:metric@L609d6c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 609,
+      "pair": [
+        "FF-",
+        "T-F"
+      ],
+      "text": "not (unit or ordinal_) or unit in ('\u00b0', '\u2032', '\u2033')",
+      "true": true
+    },
+    {
+      "condition": "ordinal_",
+      "decision": 6,
+      "false": true,
+      "id": "humanize:metric@L609d6c1",
+      "index": 1,
+      "kind": "unique-cause",
+      "line": 609,
+      "pair": [
+        "FF-",
+        "FTF"
+      ],
+      "text": "not (unit or ordinal_) or unit in ('\u00b0', '\u2032', '\u2033')",
+      "true": true
+    },
+    {
+      "condition": "unit in ('\u00b0', '\u2032', '\u2033')",
+      "decision": 6,
+      "false": true,
+      "id": "humanize:metric@L609d6c2",
+      "index": 2,
+      "kind": "unique-cause",
+      "line": 609,
+      "pair": [
+        "T-F",
+        "T-T"
+      ],
+      "text": "not (unit or ordinal_) or unit in ('\u00b0', '\u2032', '\u2033')",
+      "true": true
+    },
+    {
+      "condition": "gnu",
+      "decision": 0,
+      "false": true,
+      "id": "humanize:naturalsize@L83d0c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 83,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "gnu",
+      "true": true
+    },
+    {
+      "condition": "binary",
+      "decision": 1,
+      "false": true,
+      "id": "humanize:naturalsize@L85d1c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 85,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "binary",
+      "true": true
+    },
+    {
+      "condition": "gnu",
+      "decision": 2,
+      "false": true,
+      "id": "humanize:naturalsize@L90d2c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 90,
+      "pair": [
+        "FF",
+        "T-"
+      ],
+      "text": "gnu or binary",
+      "true": true
+    },
+    {
+      "condition": "binary",
+      "decision": 2,
+      "false": true,
+      "id": "humanize:naturalsize@L90d2c1",
+      "index": 1,
+      "kind": "unique-cause",
+      "line": 90,
+      "pair": [
+        "FF",
+        "FT"
+      ],
+      "text": "gnu or binary",
+      "true": true
+    },
+    {
+      "condition": "abs_bytes == 1",
+      "decision": 3,
+      "false": true,
+      "id": "humanize:naturalsize@L94d3c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 94,
+      "pair": [
+        "F-",
+        "TF"
+      ],
+      "text": "abs_bytes == 1 and (not gnu)",
+      "true": true
+    },
+    {
+      "condition": "gnu",
+      "decision": 3,
+      "false": true,
+      "id": "humanize:naturalsize@L94d3c1",
+      "index": 1,
+      "kind": "unique-cause",
+      "line": 94,
+      "pair": [
+        "TF",
+        "TT"
+      ],
+      "text": "abs_bytes == 1 and (not gnu)",
+      "true": true
+    },
+    {
+      "condition": "abs_bytes < base",
+      "decision": 4,
+      "false": true,
+      "id": "humanize:naturalsize@L97d4c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 97,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "abs_bytes < base",
+      "true": true
+    },
+    {
+      "condition": "gnu",
+      "decision": 5,
+      "false": true,
+      "id": "humanize:naturalsize@L98d5c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 98,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "gnu",
+      "true": true
+    },
+    {
+      "condition": "exp < len(suffix)",
+      "decision": 6,
+      "false": true,
+      "id": "humanize:naturalsize@L107d6c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 107,
+      "pair": [
+        "TT",
+        "F-"
+      ],
+      "text": "exp < len(suffix) and abs(float(format % (abs_bytes / base ** exp))) >= base",
+      "true": true
+    },
+    {
+      "condition": "abs(float(format % (abs_bytes / base ** exp))) >= base",
+      "decision": 6,
+      "false": true,
+      "id": "humanize:naturalsize@L107d6c1",
+      "index": 1,
+      "kind": "unique-cause",
+      "line": 107,
+      "pair": [
+        "TF",
+        "TT"
+      ],
+      "text": "exp < len(suffix) and abs(float(format % (abs_bytes / base ** exp))) >= base",
+      "true": true
+    },
+    {
+      "condition": "gnu",
+      "decision": 7,
+      "false": true,
+      "id": "humanize:naturalsize@L109d7c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 109,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "gnu",
+      "true": true
+    },
+    {
+      "condition": "item_list",
+      "decision": 0,
+      "false": true,
+      "id": "humanize:natural_list@L33d0c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 33,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "not item_list",
+      "true": true
+    },
+    {
+      "condition": "len(item_list) == 1",
+      "decision": 1,
+      "false": true,
+      "id": "humanize:natural_list@L35d1c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 35,
+      "pair": [
+        "T",
+        "F"
+      ],
+      "text": "len(item_list) == 1",
+      "true": true
+    },
+    {
+      "condition": "len(item_list) == 2",
+      "decision": 2,
+      "false": true,
+      "id": "humanize:natural_list@L37d2c0",
+      "index": 0,
+      "kind": "unique-cause",
+      "line": 37,
+      "pair": [
+        "F",
+        "T"
+      ],
+      "text": "len(item_list) == 2",
+      "true": true
+    }
+  ],
+  "unreached": [
+    {
+      "condition": "math.isfinite(float(value))",
+      "decision": "not math.isfinite(float(value))",
+      "id": "humanize:intcomma@L192d4c0:mcdc",
+      "line": 192,
+      "reason": "Needs a float infinity or NaN as the argument, which a JSON tape cannot carry; the strings 'inf' and 'nan' are on the tapes but take other branches, and the port's float path for them is checked through those strings. The other outcome of this one-condition decision is seen, so independence needs the same argument."
+    },
+    {
+      "condition": "thousands_sep != ','",
+      "decision": "thousands_sep != ',' or decimal_sep != '.'",
+      "id": "humanize:intcomma@L202d6c0:mcdc",
+      "line": 202,
+      "reason": "Runs only when humanize.i18n.activate() has set a locale whose separators are not ',' and '.'; the port has the English locale only and does not port activate(), so no call can reach it."
+    },
+    {
+      "condition": "decimal_sep != '.'",
+      "decision": "thousands_sep != ',' or decimal_sep != '.'",
+      "id": "humanize:intcomma@L202d6c1:mcdc",
+      "line": 202,
+      "reason": "Runs only when humanize.i18n.activate() has set a locale whose separators are not ',' and '.'; the port has the English locale only and does not port activate(), so no call can reach it."
+    },
+    {
+      "condition": "math.isfinite(value)",
+      "decision": "not math.isfinite(value)",
+      "id": "humanize:clamp@L514d1c0:mcdc",
+      "line": 514,
+      "reason": "Needs a float infinity or NaN as the argument, which a JSON tape cannot carry; the strings 'inf' and 'nan' are on the tapes but take other branches, and the port's float path for them is checked through those strings. The other outcome of this one-condition decision is seen, so independence needs the same argument."
+    },
+    {
+      "condition": "callable(format)",
+      "decision": "callable(format)",
+      "id": "humanize:clamp@L529d5c0:mcdc",
+      "line": 529,
+      "reason": "Needs a Python function as clamp's format, which a JSON tape cannot carry; the port takes format strings only."
+    },
+    {
+      "condition": "math.isfinite(value)",
+      "decision": "not math.isfinite(value)",
+      "id": "humanize:metric@L585d0c0:mcdc",
+      "line": 585,
+      "reason": "Needs a float infinity or NaN as the argument, which a JSON tape cannot carry; the strings 'inf' and 'nan' are on the tapes but take other branches, and the port's float path for them is checked through those strings. The other outcome of this one-condition decision is seen, so independence needs the same argument."
+    }
+  ]
+}

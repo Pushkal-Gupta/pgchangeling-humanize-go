@@ -5,8 +5,8 @@ package humanize
 // name works for the attributes numbers have (real, imag, numerator, denominator).
 
 import (
+	"math"
 	"math/big"
-	"strconv"
 	"strings"
 )
 
@@ -14,6 +14,19 @@ import (
 type Unsupported struct{ What string }
 
 func unsupported(what string) { panic(&Unsupported{What: what}) }
+
+// checkLength guards a result padded to n characters. CPython raises MemoryError when it
+// cannot allocate the string (measured on the recording machine for 2**48 characters and
+// more); below that it builds a string of up to terabytes, which the port does not: above
+// 2**30 characters it answers unsupported.
+func checkLength(n int) {
+	if n >= 1<<48 {
+		raise("MemoryError", "")
+	}
+	if n > 1<<30 {
+		unsupported("a result of more than 2**30 characters")
+	}
+}
 
 type autoNumber struct {
 	state int // 0 unknown, 1 auto, 2 manual
@@ -52,30 +65,84 @@ func buildString(template string, args []Value, an *autoNumber, depth int) strin
 			i += 2
 			continue
 		}
-		// A replacement field: find its end, counting nested braces.
+		// A replacement field: find its end the way CPython's MarkupIterator does.
 		start := i + 1
-		level := 1
-		j := start
-		for j < len(rs) && level > 0 {
-			switch rs[j] {
-			case '{':
-				level++
-			case '}':
-				level--
-			}
-			j++
-		}
-		if level > 0 {
-			if j >= len(rs) && start >= len(rs) {
-				raise("ValueError", "Single '{' encountered in format string")
-			}
-			raise("ValueError", "expected '}' before end of string")
-		}
-		field := rs[start : j-1]
-		i = j
+		j := fieldEnd(rs, start)
+		field := rs[start:j]
+		i = j + 1
 		out.WriteString(renderField(field, args, an, depth))
 	}
 	return out.String()
+}
+
+// fieldEnd scans a replacement field that starts at rs[start] (just after its '{') and
+// returns the index of the '}' that closes it, raising the ValueError CPython's
+// MarkupIterator raises. The field name runs to ':', '!' or '}' outside square brackets
+// and may not hold '{'; a conversion is one character, followed by ':' or '}'; the format
+// spec counts nested braces.
+func fieldEnd(rs []rune, start int) int {
+	n := len(rs)
+	i := start
+	if i >= n {
+		raise("ValueError", "Single '{' encountered in format string")
+	}
+	bracket := false
+	for {
+		if i >= n {
+			raise("ValueError", "expected '}' before end of string")
+		}
+		c := rs[i]
+		if bracket {
+			if c == ']' {
+				bracket = false
+			}
+			i++
+			continue
+		}
+		if c == '[' {
+			bracket = true
+			i++
+			continue
+		}
+		if c == '{' {
+			raise("ValueError", "unexpected '{' in field name")
+		}
+		if c == ':' || c == '!' || c == '}' {
+			break
+		}
+		i++
+	}
+	if rs[i] == '!' {
+		i++
+		if i >= n {
+			raise("ValueError", "end of string while looking for conversion specifier")
+		}
+		i++
+		if i >= n {
+			raise("ValueError", "unmatched '{' in format spec")
+		}
+		if rs[i] != ':' && rs[i] != '}' {
+			raise("ValueError", "expected ':' after conversion specifier")
+		}
+	}
+	if rs[i] == ':' {
+		i++
+		level := 1
+		for ; i < n; i++ {
+			if rs[i] == '{' {
+				level++
+			} else if rs[i] == '}' {
+				level--
+				if level == 0 {
+					break
+				}
+			}
+		}
+		if i >= n {
+			raise("ValueError", "unmatched '{' in format spec")
+		}
+	}
+	return i
 }
 
 func renderField(field []rune, args []Value, an *autoNumber, depth int) string {
@@ -126,8 +193,8 @@ func renderField(field []rune, args []Value, an *autoNumber, depth int) string {
 		idx = an.next
 		an.next++
 	} else {
-		n, err := strconv.Atoi(first)
-		if err != nil || strings.ContainsAny(first, "+- ") {
+		n, ok := fieldNumber(first)
+		if !ok {
 			raise("KeyError", "%s", reprStr(first))
 		}
 		if an.state == 1 {
@@ -160,6 +227,24 @@ func renderField(field []rune, args []Value, an *autoNumber, depth int) string {
 	return pyFormat(v, spec)
 }
 
+// fieldNumber is CPython's get_integer for a field name: every character must be a
+// Unicode decimal digit (any script), and a number above 2**63-1 raises ValueError
+// as soon as it overflows, before any later character is read.
+func fieldNumber(s string) (int, bool) {
+	n := 0
+	for _, r := range s {
+		d := decimalValue(r)
+		if d < 0 {
+			return 0, false
+		}
+		if n > (math.MaxInt64-d)/10 {
+			raise("ValueError", "Too many decimal digits in format string")
+		}
+		n = n*10 + d
+	}
+	return n, true
+}
+
 // fieldAccess applies the ".attr" and "[key]" parts of a field name to v.
 func fieldAccess(v Value, rest string) Value {
 	for rest != "" {
@@ -182,7 +267,6 @@ func fieldAccess(v Value, rest string) Value {
 				raise("ValueError", "Missing ']' in format string")
 			}
 			key := rest[1:end]
-			rest = rest[end+1:]
 			if key == "" {
 				raise("ValueError", "Empty attribute in format string")
 			}

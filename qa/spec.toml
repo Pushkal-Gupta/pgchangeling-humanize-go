@@ -1,0 +1,2683 @@
+# Release-testing spec for pgchangeling-humanize-go, in the format of pgchangeling.qa.spec.
+# The original is humanize 4.17.0 on Python 3.12.3 (the Python the tapes and the port's
+# Unicode tables come from); qa/run.sh puts it on the path. Every case is recorded on the
+# original and replayed on the port's adapter.
+
+[package]
+name = "pgchangeling-humanize-go"
+version = "0.2.0"
+language = "go"
+upstream = "humanize"
+upstream_version = "4.17.0"
+original_path = "qa/work/orig"
+port_cmd = ["./adapter"]
+port_src = ["humanize/call.go", "humanize/filesize.go", "humanize/format.go",
+            "humanize/libm.go", "humanize/number.go", "humanize/printf.go", "humanize/py.go",
+            "humanize/strformat.go", "humanize/value.go", "cmd/adapter/main.go"]
+build = "go build -o adapter ./cmd/adapter"
+readme = "README.md"
+log = "LOG.md"
+
+[artifact]
+prepare = "go build -o adapter ./cmd/adapter"
+serve = ["./adapter"]
+
+[security]
+memory_mb = 2048
+big_timeout_s = 60
+
+[white]
+port_dir = "."
+
+[white.reasons]
+# Why each item of the original that no tape reaches is acceptable (ids from qa/white/*.json).
+"qa/work/orig/humanize/number.py:193" = "Needs a float infinity or NaN as the argument, which a JSON tape cannot carry; the strings 'inf' and 'nan' are on the tapes but take other branches, and the port's float path for them is checked through those strings."
+"qa/work/orig/humanize/number.py:192->193" = "Needs a float infinity or NaN as the argument, which a JSON tape cannot carry; the strings 'inf' and 'nan' are on the tapes but take other branches, and the port's float path for them is checked through those strings."
+"qa/work/orig/humanize/number.py:203" = "Runs only when humanize.i18n.activate() has set a locale whose separators are not ',' and '.'; the port has the English locale only and does not port activate(), so no call can reach it."
+"qa/work/orig/humanize/number.py:202->203" = "Runs only when humanize.i18n.activate() has set a locale whose separators are not ',' and '.'; the port has the English locale only and does not port activate(), so no call can reach it."
+"qa/work/orig/humanize/number.py:515" = "Needs a float infinity or NaN as the argument, which a JSON tape cannot carry; the strings 'inf' and 'nan' are on the tapes but take other branches, and the port's float path for them is checked through those strings."
+"qa/work/orig/humanize/number.py:514->515" = "Needs a float infinity or NaN as the argument, which a JSON tape cannot carry; the strings 'inf' and 'nan' are on the tapes but take other branches, and the port's float path for them is checked through those strings."
+"qa/work/orig/humanize/number.py:530" = "Needs a Python function as clamp's format, which a JSON tape cannot carry; the port takes format strings only."
+"qa/work/orig/humanize/number.py:529->530" = "Needs a Python function as clamp's format, which a JSON tape cannot carry; the port takes format strings only."
+"qa/work/orig/humanize/number.py:586" = "Needs a float infinity or NaN as the argument, which a JSON tape cannot carry; the strings 'inf' and 'nan' are on the tapes but take other branches, and the port's float path for them is checked through those strings."
+"qa/work/orig/humanize/number.py:585->586" = "Needs a float infinity or NaN as the argument, which a JSON tape cannot carry; the strings 'inf' and 'nan' are on the tapes but take other branches, and the port's float path for them is checked through those strings."
+"humanize:clamp#P6" = "Needs a Python function as clamp's format, which a JSON tape cannot carry; the port takes format strings only."
+"humanize:clamp#P7" = "Needs a float infinity or NaN as the argument, which a JSON tape cannot carry; the strings 'inf' and 'nan' are on the tapes but take other branches, and the port's float path for them is checked through those strings."
+"humanize:metric#P7" = "Needs a float infinity or NaN as the argument, which a JSON tape cannot carry; the strings 'inf' and 'nan' are on the tapes but take other branches, and the port's float path for them is checked through those strings."
+"humanize:intcomma@L192d4c0:false" = "Needs a float infinity or NaN as the argument, which a JSON tape cannot carry; the strings 'inf' and 'nan' are on the tapes but take other branches, and the port's float path for them is checked through those strings."
+"humanize:intcomma@L202d6c0:true" = "Runs only when humanize.i18n.activate() has set a locale whose separators are not ',' and '.'; the port has the English locale only and does not port activate(), so no call can reach it."
+"humanize:intcomma@L202d6c1:true" = "Runs only when humanize.i18n.activate() has set a locale whose separators are not ',' and '.'; the port has the English locale only and does not port activate(), so no call can reach it."
+"humanize:clamp@L514d1c0:false" = "Needs a float infinity or NaN as the argument, which a JSON tape cannot carry; the strings 'inf' and 'nan' are on the tapes but take other branches, and the port's float path for them is checked through those strings."
+"humanize:clamp@L529d5c0:true" = "Needs a Python function as clamp's format, which a JSON tape cannot carry; the port takes format strings only."
+"humanize:metric@L585d0c0:false" = "Needs a float infinity or NaN as the argument, which a JSON tape cannot carry; the strings 'inf' and 'nan' are on the tapes but take other branches, and the port's float path for them is checked through those strings."
+"humanize:intcomma@L192d4:F" = "Needs a float infinity or NaN as the argument, which a JSON tape cannot carry; the strings 'inf' and 'nan' are on the tapes but take other branches, and the port's float path for them is checked through those strings."
+"humanize:intcomma@L202d6:FT" = "Runs only when humanize.i18n.activate() has set a locale whose separators are not ',' and '.'; the port has the English locale only and does not port activate(), so no call can reach it."
+"humanize:intcomma@L202d6:T-" = "Runs only when humanize.i18n.activate() has set a locale whose separators are not ',' and '.'; the port has the English locale only and does not port activate(), so no call can reach it."
+"humanize:clamp@L514d1:F" = "Needs a float infinity or NaN as the argument, which a JSON tape cannot carry; the strings 'inf' and 'nan' are on the tapes but take other branches, and the port's float path for them is checked through those strings."
+"humanize:clamp@L529d5:T" = "Needs a Python function as clamp's format, which a JSON tape cannot carry; the port takes format strings only."
+"humanize:metric@L585d0:F" = "Needs a float infinity or NaN as the argument, which a JSON tape cannot carry; the strings 'inf' and 'nan' are on the tapes but take other branches, and the port's float path for them is checked through those strings."
+"humanize:metric@L609d6:FTT" = "Infeasible: the vector needs unit falsy and unit in ('°', '′', '″') at once, and none of those strings is falsy."
+"humanize:intcomma@L192d4c0:mcdc" = "Needs a float infinity or NaN as the argument, which a JSON tape cannot carry; the strings 'inf' and 'nan' are on the tapes but take other branches, and the port's float path for them is checked through those strings. The other outcome of this one-condition decision is seen, so independence needs the same argument."
+"humanize:clamp@L514d1c0:mcdc" = "Needs a float infinity or NaN as the argument, which a JSON tape cannot carry; the strings 'inf' and 'nan' are on the tapes but take other branches, and the port's float path for them is checked through those strings. The other outcome of this one-condition decision is seen, so independence needs the same argument."
+"humanize:metric@L585d0c0:mcdc" = "Needs a float infinity or NaN as the argument, which a JSON tape cannot carry; the strings 'inf' and 'nan' are on the tapes but take other branches, and the port's float path for them is checked through those strings. The other outcome of this one-condition decision is seen, so independence needs the same argument."
+"humanize:intcomma@L202d6c0:mcdc" = "Runs only when humanize.i18n.activate() has set a locale whose separators are not ',' and '.'; the port has the English locale only and does not port activate(), so no call can reach it."
+"humanize:intcomma@L202d6c1:mcdc" = "Runs only when humanize.i18n.activate() has set a locale whose separators are not ',' and '.'; the port has the English locale only and does not port activate(), so no call can reach it."
+"humanize:clamp@L529d5c0:mcdc" = "Needs a Python function as clamp's format, which a JSON tape cannot carry; the port takes format strings only."
+"humanize:intcomma:decimal_sep@L181->L202->L203" = "Runs only when humanize.i18n.activate() has set a locale whose separators are not ',' and '.'; the port has the English locale only and does not port activate(), so no call can reach it."
+"humanize:intcomma:decimal_sep@L181->L203" = "Runs only when humanize.i18n.activate() has set a locale whose separators are not ',' and '.'; the port has the English locale only and does not port activate(), so no call can reach it."
+"humanize:intcomma:result@L203->L204" = "Runs only when humanize.i18n.activate() has set a locale whose separators are not ',' and '.'; the port has the English locale only and does not port activate(), so no call can reach it."
+"humanize:intcomma:result@L199->L203" = "Runs only when humanize.i18n.activate() has set a locale whose separators are not ',' and '.'; the port has the English locale only and does not port activate(), so no call can reach it."
+"humanize:intcomma:result@L201->L203" = "Runs only when humanize.i18n.activate() has set a locale whose separators are not ',' and '.'; the port has the English locale only and does not port activate(), so no call can reach it."
+"humanize:intcomma:thousands_sep@L180->L202->L203" = "Runs only when humanize.i18n.activate() has set a locale whose separators are not ',' and '.'; the port has the English locale only and does not port activate(), so no call can reach it."
+"humanize:intcomma:thousands_sep@L180->L203" = "Runs only when humanize.i18n.activate() has set a locale whose separators are not ',' and '.'; the port has the English locale only and does not port activate(), so no call can reach it."
+"humanize:intcomma:math@L178->L192->L193" = "Needs a float infinity or NaN as the argument, which a JSON tape cannot carry; the strings 'inf' and 'nan' are on the tapes but take other branches, and the port's float path for them is checked through those strings."
+"humanize:intcomma:value@entry->L192->L193" = "Needs a float infinity or NaN as the argument, which a JSON tape cannot carry; the strings 'inf' and 'nan' are on the tapes but take other branches, and the port's float path for them is checked through those strings."
+"humanize:intcomma:value@entry->L193" = "Needs a float infinity or NaN as the argument, which a JSON tape cannot carry; the strings 'inf' and 'nan' are on the tapes but take other branches, and the port's float path for them is checked through those strings."
+"humanize:clamp:math@L509->L514->L515" = "Needs a float infinity or NaN as the argument, which a JSON tape cannot carry; the strings 'inf' and 'nan' are on the tapes but take other branches, and the port's float path for them is checked through those strings."
+"humanize:clamp:value@entry->L514->L515" = "Needs a float infinity or NaN as the argument, which a JSON tape cannot carry; the strings 'inf' and 'nan' are on the tapes but take other branches, and the port's float path for them is checked through those strings."
+"humanize:clamp:value@entry->L515" = "Needs a float infinity or NaN as the argument, which a JSON tape cannot carry; the strings 'inf' and 'nan' are on the tapes but take other branches, and the port's float path for them is checked through those strings."
+"humanize:metric:math@L583->L585->L586" = "Needs a float infinity or NaN as the argument, which a JSON tape cannot carry; the strings 'inf' and 'nan' are on the tapes but take other branches, and the port's float path for them is checked through those strings."
+"humanize:metric:value@entry->L585->L586" = "Needs a float infinity or NaN as the argument, which a JSON tape cannot carry; the strings 'inf' and 'nan' are on the tapes but take other branches, and the port's float path for them is checked through those strings."
+"humanize:metric:value@entry->L586" = "Needs a float infinity or NaN as the argument, which a JSON tape cannot carry; the strings 'inf' and 'nan' are on the tapes but take other branches, and the port's float path for them is checked through those strings."
+"humanize:clamp:format@entry->L529->L530" = "Needs a Python function as clamp's format, which a JSON tape cannot carry; the port takes format strings only."
+"humanize:clamp:format@entry->L530" = "Needs a Python function as clamp's format, which a JSON tape cannot carry; the port takes format strings only."
+"humanize:clamp:token@L519->L530" = "Needs a Python function as clamp's format, which a JSON tape cannot carry; the port takes format strings only."
+"humanize:clamp:token@L522->L530" = "Needs a Python function as clamp's format, which a JSON tape cannot carry; the port takes format strings only."
+"humanize:clamp:token@L524->L530" = "Needs a Python function as clamp's format, which a JSON tape cannot carry; the port takes format strings only."
+"humanize:clamp:value@entry->L530" = "Needs a Python function as clamp's format, which a JSON tape cannot carry; the port takes format strings only."
+"humanize:clamp:value@L518->L530" = "Needs a Python function as clamp's format, which a JSON tape cannot carry; the port takes format strings only."
+"humanize:clamp:value@L521->L530" = "Needs a Python function as clamp's format, which a JSON tape cannot carry; the port takes format strings only."
+"humanize:scientific:value@entry->L452" = "Exercised: scientific('foo') and scientific(None) reach `return str(value)` with value still the argument, because float(value) raised (ep, 'not numeric text'). The line tracer counts line 448 as having assigned value although the assignment raised, so it credits this use to the definition at line 448 instead."
+
+[not_applicable]
+state = "The ported functions keep no state between calls: each answer depends only on its arguments. The one piece of state in the original, the active locale set by humanize.i18n.activate(), was not ported, so there are no states or transitions to walk."
+
+[depth]
+low = 5
+medium = 20
+high = 50
+
+# --- ordinal(value, gender="male") ---------------------------------------------------------
+[[function]]
+target = "humanize:ordinal"
+source = "humanize/number.py"
+risk = { likelihood = 2, impact = 2 }
+  [[function.param]]
+  name = "value"
+  type = "int"
+  nominal = 1
+  boundaries = [0, 1, 2, 3, 4, 9, 10, 11, 12, 13, 14, 20, 21, 99, 100, 101, 110, 111, 112, 113, 114, -1, -11, -111]
+    [[function.param.class]]
+    name = "small ints"
+    values = [1, 2, 3, 4, 11, 12, 13, 21, 22, 23, 101, 111, 112, 1002]
+    [[function.param.class]]
+    name = "negative ints"
+    values = [-1, -2, -11, -21, -112]
+    [[function.param.class]]
+    name = "numeric strings"
+    values = ["1", "22", "  103 ", "1_000", "-3", "+4", "٣", "１２"]
+    [[function.param.class]]
+    name = "floats"
+    values = [1.0, 2.5, -3.7, 1e20, 1e300]
+    [[function.param.class]]
+    name = "big ints"
+    values = [1000000000000000000000000000001, 18446744073709551619]
+    [[function.param.class]]
+    name = "booleans"
+    values = [true, false]
+    [[function.param.class]]
+    name = "non-finite strings"
+    values = ["nan", "inf", "-inf", "-NaN", "Infinity"]
+    [[function.param.class]]
+    name = "not numeric text"
+    valid = false
+    values = ["something else", "", "1.5", "0x10", "1e5"]
+    [[function.param.class]]
+    name = "containers"
+    valid = false
+    values = [[1, 2, 3], {a = 1}]
+  [[function.param]]
+  name = "gender"
+  type = "str"
+  optional = true
+  nominal = "male"
+    [[function.param.class]]
+    name = "male"
+    values = ["male"]
+    [[function.param.class]]
+    name = "female"
+    values = ["female"]
+    [[function.param.class]]
+    name = "other text"
+    values = ["neuter", "", "Male"]
+    [[function.param.class]]
+    name = "not text"
+    valid = false
+    values = [1, [1]]
+  [[function.rule]]
+  name = "text that is not a number comes back as it is"
+  when = { value = "not numeric text" }
+  expect = "result"
+  [[function.rule]]
+  name = "a non-finite string gives NaN or an infinity"
+  when = { value = "non-finite strings" }
+  expect = "result"
+  [[function.rule]]
+  name = "a container comes back as its str()"
+  when = { value = "containers" }
+  expect = "result"
+  [[function.rule]]
+  name = "an int with the female gender"
+  when = { value = "small ints", gender = "female" }
+  expect = "result"
+  [[function.errorguess]]
+  args = [1e308]
+  why = "a float near the largest double must convert to a huge exact int"
+  [[function.errorguess]]
+  args = ["1e5"]
+  why = "float() accepts an exponent that int() refuses, so the value comes back as text"
+
+# --- intcomma(value, ndigits=None) ---------------------------------------------------------
+[[function]]
+target = "humanize:intcomma"
+source = "humanize/number.py"
+risk = { likelihood = 3, impact = 3 }
+  [[function.param]]
+  name = "value"
+  type = "int"
+  nominal = 1234567
+  boundaries = [0, 999, 1000, 1001, 999999, 1000000, -999, -1000, -1000000, 999.999, 1000.0, "999", "1000", "-1000"]
+    [[function.param.class]]
+    name = "ints"
+    values = [100, 1000, 1000000, -1234567, 1234567890123456789012345]
+    [[function.param.class]]
+    name = "floats"
+    values = [1234567.25, 1234.5454545, 14308.4, -0.5, 1e16, 1.5e-7]
+    [[function.param.class]]
+    name = "numeric strings"
+    values = ["1000", "14308.40", "1,234,567.5", " 12 ", "-1_000", "١٢٣٤"]
+    [[function.param.class]]
+    name = "non-finite strings"
+    values = ["nan", "-inf", "+Inf", "-NaN"]
+    [[function.param.class]]
+    name = "booleans"
+    values = [true, false]
+    [[function.param.class]]
+    name = "not numeric text"
+    valid = false
+    values = ["abc", "", "1.2.3", "12 MB"]
+    [[function.param.class]]
+    name = "containers"
+    valid = false
+    values = [[1], {k = 1}]
+  [[function.param]]
+  name = "ndigits"
+  type = "int"
+  optional = true
+  nominal = 2
+  min = 0
+  max = 20
+    [[function.param.class]]
+    name = "small"
+    values = [0, 1, 2, 3]
+    [[function.param.class]]
+    name = "large"
+    values = [10, 17, 30]
+    [[function.param.class]]
+    name = "numeric string"
+    values = ["2"]
+    [[function.param.class]]
+    name = "negative"
+    valid = false
+    values = [-1, -5]
+    [[function.param.class]]
+    name = "float"
+    valid = false
+    values = [1.5]
+  [[function.rule]]
+  name = "a negative precision raises ValueError"
+  when = { ndigits = "negative" }
+  expect = "error:ValueError"
+  [[function.rule]]
+  name = "text that is not a number comes back as it is"
+  when = { value = "not numeric text" }
+  expect = "result"
+  [[function.rule]]
+  name = "a float rounded to a precision"
+  when = { value = "floats", ndigits = "small" }
+  expect = "result"
+  [[function.rule]]
+  name = "an int with a precision prints decimals"
+  when = { value = "ints", ndigits = "large" }
+  expect = "result"
+  [[function.errorguess]]
+  args = ["00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001"]
+  why = "leading zeros in a numeric string"
+  [[function.errorguess]]
+  args = [1000, "x"]
+  why = "a precision that is not a number goes into the format spec"
+
+# --- intword(value, format="%.1f") ---------------------------------------------------------
+[[function]]
+target = "humanize:intword"
+source = "humanize/number.py"
+risk = { likelihood = 3, impact = 3 }
+  [[function.param]]
+  name = "value"
+  type = "int"
+  nominal = 1200000000
+  boundaries = [999, 1000, 1001, 999949, 999950, 999999, 1000000, 999950000, 999999999999999999999999, 1000000000000000000000000, 999999999999999999999999999999999, 1000000000000000000000000000000000, 9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999, 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001, -999, -1000]
+    [[function.param.class]]
+    name = "below a thousand"
+    values = [0, 100, 999, -5]
+    [[function.param.class]]
+    name = "named powers"
+    values = [12400, 1000000, 1200000000, 8100000000000000000000000000000000, -2500000]
+    [[function.param.class]]
+    name = "googol and above"
+    values = [100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]
+    [[function.param.class]]
+    name = "numeric strings"
+    values = ["100", "12400", "1000000", "1_200_000_000", "-1000000", "1e9"]
+    [[function.param.class]]
+    name = "floats"
+    values = [1234567.8, 1e15, -1e21, 999999.5]
+    [[function.param.class]]
+    name = "non-finite strings"
+    values = ["nan", "inf", "-Infinity", "1e400"]
+    [[function.param.class]]
+    name = "not numeric text"
+    valid = false
+    values = ["ten", "", "1.5.5"]
+  [[function.param]]
+  name = "format"
+  type = "str"
+  optional = true
+  nominal = "%.1f"
+    [[function.param.class]]
+    name = "valid printf"
+    values = ["%.1f", "%0.3f", "%.0f", "%5.2f", "%e", "%g", "%s", "%d", "%.12f", "%r"]
+    [[function.param.class]]
+    name = "literal text around"
+    values = ["~%.1f~", "%%%.2f"]
+    [[function.param.class]]
+    name = "two placeholders"
+    valid = false
+    values = ["%d %d"]
+    [[function.param.class]]
+    name = "lone percent"
+    valid = false
+    values = ["%"]
+    [[function.param.class]]
+    name = "no placeholder"
+    valid = false
+    values = ["plain"]
+    [[function.param.class]]
+    name = "not text"
+    valid = false
+    values = [5, 1.5]
+  [[function.rule]]
+  name = "two placeholders raise TypeError"
+  when = { format = "two placeholders", value = "named powers" }
+  expect = "error:TypeError"
+  [[function.rule]]
+  name = "a lone percent raises ValueError"
+  when = { format = "lone percent", value = "named powers" }
+  expect = "error:ValueError"
+  [[function.rule]]
+  name = "a format with no placeholder raises TypeError"
+  when = { format = "no placeholder", value = "named powers" }
+  expect = "error:TypeError"
+  [[function.rule]]
+  name = "a value below a thousand ignores the format"
+  when = { value = "below a thousand", format = "two placeholders" }
+  expect = "result"
+  [[function.rule]]
+  name = "a named power with a valid format"
+  when = { value = "named powers", format = "valid printf" }
+  expect = "result"
+  [[function.rule]]
+  name = "text that is not a number comes back as it is"
+  when = { value = "not numeric text" }
+  expect = "result"
+  [[function.errorguess]]
+  args = [1000000, "%x"]
+  why = "an int-only printf conversion applied to a float"
+  [[function.errorguess]]
+  args = [999999999999999999999999]
+  why = "rounding carries to the next power above 10**22, where floats are inexact"
+
+# --- apnumber(value) -----------------------------------------------------------------------
+[[function]]
+target = "humanize:apnumber"
+source = "humanize/number.py"
+risk = { likelihood = 1, impact = 2 }
+  [[function.param]]
+  name = "value"
+  type = "int"
+  nominal = 5
+  min = 0
+  max = 9
+  boundaries = [9.99, -0.5, "9", "10"]
+    [[function.param.class]]
+    name = "zero to nine"
+    values = [0, 5, 9, "7", 3.7]
+    [[function.param.class]]
+    name = "out of range"
+    values = [10, -1, 100]
+    [[function.param.class]]
+    name = "non-finite strings"
+    values = ["nan", "-inf"]
+    [[function.param.class]]
+    name = "not numeric text"
+    valid = false
+    values = ["foo", ""]
+  [[function.rule]]
+  name = "zero to nine is spelled out"
+  when = { value = "zero to nine" }
+  expect = "result"
+  [[function.rule]]
+  name = "text that is not a number comes back as it is"
+  when = { value = "not numeric text" }
+  expect = "result"
+
+# --- fractional(value) ---------------------------------------------------------------------
+[[function]]
+target = "humanize:fractional"
+source = "humanize/number.py"
+risk = { likelihood = 3, impact = 2 }
+  [[function.param]]
+  name = "value"
+  type = "float"
+  nominal = 0.3
+  boundaries = [0, 1, -1, 0.0005, 0.0004999, 0.9995, 0.9994, 2.9999999, 1.0000001, 0.001, 0.999]
+    [[function.param.class]]
+    name = "proper fractions"
+    values = [0.3, 0.3333333333333333, 0.125, 0.5]
+    [[function.param.class]]
+    name = "mixed numbers"
+    values = [1.3, -1.3, 12.75, -0.25]
+    [[function.param.class]]
+    name = "whole numbers"
+    values = [1, 1.0, -7, 0]
+    [[function.param.class]]
+    name = "numeric strings"
+    values = ["0.3", "1.3", " 2 ", "1_000.5"]
+    [[function.param.class]]
+    name = "huge"
+    values = [1e300, 123456789012345678901234567890]
+    [[function.param.class]]
+    name = "non-finite strings"
+    values = ["nan", "inf", "-NaN"]
+    [[function.param.class]]
+    name = "not numeric text"
+    valid = false
+    values = ["ten", "1/3", ""]
+  [[function.rule]]
+  name = "a whole number prints no fraction"
+  when = { value = "whole numbers" }
+  expect = "result"
+  [[function.rule]]
+  name = "text that is not a number comes back as it is"
+  when = { value = "not numeric text" }
+  expect = "result"
+  [[function.errorguess]]
+  args = [1e-10]
+  why = "a fraction far below 1/1000 rounds to zero"
+
+# --- scientific(value, precision=2) --------------------------------------------------------
+[[function]]
+target = "humanize:scientific"
+source = "humanize/number.py"
+risk = { likelihood = 2, impact = 2 }
+  [[function.param]]
+  name = "value"
+  type = "float"
+  nominal = 0.3
+  boundaries = [0, 1, 9.995, 9.994, 0.0001, 1e-5, 1e16, 1e308, 5e-324, -0.0]
+    [[function.param.class]]
+    name = "floats"
+    values = [0.3, 500.0, -1000.0, 6.02214076e23, 1.6e-19]
+    [[function.param.class]]
+    name = "ints"
+    values = [500, -1000, 99, 123456789012345678901234567890]
+    [[function.param.class]]
+    name = "numeric strings"
+    values = ["99", "-1e-5", " 3 "]
+    [[function.param.class]]
+    name = "non-finite strings"
+    values = ["nan", "-inf"]
+    [[function.param.class]]
+    name = "not numeric text"
+    valid = false
+    values = ["foo", ""]
+  [[function.param]]
+  name = "precision"
+  type = "int"
+  optional = true
+  nominal = 2
+  min = 0
+  max = 100
+    [[function.param.class]]
+    name = "small"
+    values = [0, 1, 2, 3]
+    [[function.param.class]]
+    name = "large"
+    values = [17, 50]
+    [[function.param.class]]
+    name = "float or string"
+    values = [2.9, "3"]
+    [[function.param.class]]
+    name = "negative"
+    valid = false
+    values = [-1]
+    [[function.param.class]]
+    name = "not a number"
+    valid = false
+    values = ["x"]
+  [[function.rule]]
+  name = "a negative precision raises ValueError"
+  when = { precision = "negative", value = "floats" }
+  expect = "error:ValueError"
+  [[function.rule]]
+  name = "a precision that int() refuses raises ValueError"
+  when = { precision = "not a number", value = "floats" }
+  expect = "error:ValueError"
+  [[function.rule]]
+  name = "text that is not a number comes back as it is, before the precision is read"
+  when = { value = "not numeric text", precision = "negative" }
+  expect = "result"
+  [[function.rule]]
+  name = "a float with a large precision"
+  when = { value = "floats", precision = "large" }
+  expect = "result"
+
+# --- clamp(value, format="{:}", floor=None, ceil=None, floor_token="<", ceil_token=">") ----
+[[function]]
+target = "humanize:clamp"
+source = "humanize/number.py"
+risk = { likelihood = 3, impact = 2 }
+  [[function.param]]
+  name = "value"
+  type = "float"
+  nominal = 123.456
+  boundaries = [0.01, 0.0099999, 0.99, 0.9900001, 1e16, 1e-5, 0.0001]
+    [[function.param.class]]
+    name = "in range"
+    values = [123.456, 0.5, 1, -3]
+    [[function.param.class]]
+    name = "small"
+    values = [0.0001, -1000000.0]
+    [[function.param.class]]
+    name = "large"
+    values = [0.999, 1e20]
+    [[function.param.class]]
+    name = "text"
+    valid = false
+    values = ["x", "1"]
+    [[function.param.class]]
+    name = "container"
+    valid = false
+    values = [[1]]
+  [[function.param]]
+  name = "format"
+  type = "str"
+  optional = true
+  nominal = "{:}"
+    [[function.param.class]]
+    name = "plain fields"
+    values = ["{:}", "{}", "{0}", "{:.2f}", "{:.0%}", "{:>10,.3f}", "{:e}", "{:g}"]
+    [[function.param.class]]
+    name = "attributes, indexes and conversions"
+    values = ["{0.real}", "{0.imag:.2f}", "{!r}", "{0!s:>5}", "{0[a]}", "{0.numerator}"]
+    [[function.param.class]]
+    name = "literal text"
+    values = ["{{}}", "~{:}~", "no field"]
+    [[function.param.class]]
+    name = "int-only codes"
+    values = ["{:d}", "{:x}", "{:b}"]
+    [[function.param.class]]
+    name = "broken"
+    valid = false
+    values = ["{", "}", "{}{}", "{x}", "{:q}"]
+    [[function.param.class]]
+    name = "not a format"
+    valid = false
+    values = [5, [1]]
+  [[function.param]]
+  name = "floor"
+  type = "float"
+  optional = true
+  nominal = 0.01
+    [[function.param.class]]
+    name = "below value"
+    values = [0.01, -10]
+    [[function.param.class]]
+    name = "above value"
+    values = [1000, 1e6]
+    [[function.param.class]]
+    name = "text"
+    valid = false
+    values = ["a"]
+  [[function.param]]
+  name = "ceil"
+  type = "float"
+  optional = true
+  nominal = 0.99
+    [[function.param.class]]
+    name = "above value"
+    values = [1000, 0.99]
+    [[function.param.class]]
+    name = "below value"
+    values = [-5, 0]
+  [[function.param]]
+  name = "floor_token"
+  type = "str"
+  optional = true
+  nominal = "<"
+    [[function.param.class]]
+    name = "tokens"
+    values = ["<", "under ", ""]
+  [[function.param]]
+  name = "ceil_token"
+  type = "str"
+  optional = true
+  nominal = ">"
+    [[function.param.class]]
+    name = "tokens"
+    values = [">", "over ", "≥"]
+  [[function.rule]]
+  name = "a format that is neither a string nor callable raises ValueError"
+  when = { format = "not a format" }
+  expect = "error:ValueError"
+  [[function.rule]]
+  name = "a string value raises TypeError"
+  when = { value = "text" }
+  expect = "error:TypeError"
+  [[function.rule]]
+  name = "below the floor gives the floor token"
+  when = { value = "small", floor = "below value" }
+  expect = "result"
+  [[function.rule]]
+  name = "above the ceiling gives the ceiling token"
+  when = { value = "large", ceil = "above value" }
+  expect = "result"
+  [[function.rule]]
+  name = "a broken format raises"
+  when = { format = "broken" }
+  expect = "error"
+  [[function.rule]]
+  name = "a floor that is text raises TypeError when compared"
+  when = { floor = "text" }
+  expect = "error:TypeError"
+  [[function.errorguess]]
+  args = [5, "{:}", 10, 1]
+  why = "a floor above the ceiling: the floor wins"
+  [[function.errorguess]]
+  args = [1.5, "{:d}"]
+  why = "an int-only code on a float raises ValueError"
+  [[function.errorguess]]
+  args = [true]
+  why = "a boolean is a number to math.isfinite and prints as True"
+
+# --- metric(value, unit="", precision=3) ---------------------------------------------------
+[[function]]
+target = "humanize:metric"
+source = "humanize/number.py"
+risk = { likelihood = 3, impact = 3 }
+  [[function.param]]
+  name = "value"
+  type = "float"
+  nominal = 1500
+  boundaries = [0, 999.5, 999.4999, 999.95, 9.995e32, 1e33, 9.99e32, 1e-30, 1e-31, 9.9995e-7, 1000, 999, 1e30, 9.9999e29]
+    [[function.param.class]]
+    name = "ordinary"
+    values = [1500, 2e8, 220e-6, 123000, 1230000, -4.7e3]
+    [[function.param.class]]
+    name = "rounding carry"
+    values = [999.9999, 9.9996e5, 99999.9]
+    [[function.param.class]]
+    name = "zero"
+    values = [0, 0.0, -0.0]
+    [[function.param.class]]
+    name = "out of prefixes"
+    values = [1e40, 1e-40, 1000000000000000000000000000000000000000000]
+    [[function.param.class]]
+    name = "booleans"
+    values = [true]
+    [[function.param.class]]
+    name = "text"
+    valid = false
+    values = ["5", ""]
+    [[function.param.class]]
+    name = "container"
+    valid = false
+    values = [[1]]
+  [[function.param]]
+  name = "unit"
+  type = "str"
+  optional = true
+  nominal = "V"
+    [[function.param.class]]
+    name = "units"
+    values = ["V", "W", "F", "B"]
+    [[function.param.class]]
+    name = "empty"
+    values = [""]
+    [[function.param.class]]
+    name = "no space units"
+    values = ["°", "′", "″"]
+    [[function.param.class]]
+    name = "not text"
+    values = [5]
+  [[function.param]]
+  name = "precision"
+  type = "int"
+  optional = true
+  nominal = 3
+  min = 0
+  max = 20
+    [[function.param.class]]
+    name = "usual"
+    values = [3, 4, 1, 2]
+    [[function.param.class]]
+    name = "zero"
+    values = [0]
+    [[function.param.class]]
+    name = "fractional"
+    values = [2.5]
+    [[function.param.class]]
+    name = "negative"
+    values = [-1]
+    [[function.param.class]]
+    name = "text"
+    valid = false
+    values = ["3"]
+  [[function.rule]]
+  name = "a string value raises TypeError"
+  when = { value = "text" }
+  expect = "error:TypeError"
+  [[function.rule]]
+  name = "out of prefixes falls back to scientific"
+  when = { value = "out of prefixes" }
+  expect = "result"
+  [[function.rule]]
+  name = "out of prefixes with a negative precision raises ValueError"
+  when = { value = "out of prefixes", precision = "negative" }
+  expect = "error:ValueError"
+  [[function.rule]]
+  name = "a degree sign takes no space"
+  when = { value = "ordinary", unit = "no space units" }
+  expect = "result"
+  [[function.rule]]
+  name = "a precision given as text raises TypeError"
+  when = { precision = "text" }
+  expect = "error:TypeError"
+
+# --- naturalsize(value, binary=False, gnu=False, format="%.1f") ----------------------------
+[[function]]
+target = "humanize:naturalsize"
+source = "humanize/filesize.py"
+risk = { likelihood = 3, impact = 3 }
+  [[function.param]]
+  name = "value"
+  type = "int"
+  nominal = 3000000
+  boundaries = [0, 1, -1, 2, 999, 1000, 1001, 1023, 1024, 1025, 999949, 999950, 999999, 1048575, 1048576, 1000000000000000000000000000000, 1267650600228229401496703205376, 1298074214633706907132624082305024, 1000000000000000000000000000000000]
+    [[function.param.class]]
+    name = "bytes"
+    values = [300, 0, -5]
+    [[function.param.class]]
+    name = "one byte"
+    values = [1, -1, 1.0]
+    [[function.param.class]]
+    name = "scaled"
+    values = [3000, 3000000, -4096, 10000000000000000000000000000]
+    [[function.param.class]]
+    name = "past the last suffix"
+    values = [30000000000000000000000000000000000, 1e40]
+    [[function.param.class]]
+    name = "numeric strings"
+    values = ["3000", "1e6", " -12 "]
+    [[function.param.class]]
+    name = "non-finite strings"
+    values = ["nan", "inf"]
+    [[function.param.class]]
+    name = "text"
+    valid = false
+    values = ["x", "12 MB", ""]
+  [[function.param]]
+  name = "binary"
+  type = "bool"
+  optional = true
+  nominal = false
+    [[function.param.class]]
+    name = "true"
+    values = [true]
+    [[function.param.class]]
+    name = "false"
+    values = [false]
+    [[function.param.class]]
+    name = "truthy"
+    values = [1, "yes"]
+  [[function.param]]
+  name = "gnu"
+  type = "bool"
+  optional = true
+  nominal = false
+    [[function.param.class]]
+    name = "true"
+    values = [true]
+    [[function.param.class]]
+    name = "false"
+    values = [false]
+    [[function.param.class]]
+    name = "falsy"
+    values = [0, ""]
+  [[function.param]]
+  name = "format"
+  type = "str"
+  optional = true
+  nominal = "%.1f"
+    [[function.param.class]]
+    name = "valid printf"
+    values = ["%.1f", "%.3f", "%d", "%.0f", "%e", "%.13f", "%s"]
+    [[function.param.class]]
+    name = "two placeholders"
+    valid = false
+    values = ["%d %d"]
+    [[function.param.class]]
+    name = "no placeholder"
+    valid = false
+    values = ["plain"]
+  [[function.rule]]
+  name = "text that is not a number raises ValueError"
+  when = { value = "text" }
+  expect = "error:ValueError"
+  [[function.rule]]
+  name = "one byte is singular unless gnu"
+  when = { value = "one byte", gnu = "false" }
+  expect = "result"
+  [[function.rule]]
+  name = "one byte in gnu style"
+  when = { value = "one byte", gnu = "true" }
+  expect = "result"
+  [[function.rule]]
+  name = "gnu wins over binary"
+  when = { value = "scaled", gnu = "true", binary = "true" }
+  expect = "result"
+  [[function.rule]]
+  name = "binary suffixes"
+  when = { value = "scaled", binary = "true", gnu = "false" }
+  expect = "result"
+  [[function.rule]]
+  name = "a scaled value with two placeholders raises TypeError"
+  when = { value = "scaled", format = "two placeholders" }
+  expect = "error:TypeError"
+  [[function.rule]]
+  name = "a byte count ignores the format"
+  when = { value = "bytes", format = "two placeholders" }
+  expect = "result"
+
+# --- natural_list(items) -------------------------------------------------------------------
+[[function]]
+target = "humanize:natural_list"
+source = "humanize/lists.py"
+risk = { likelihood = 1, impact = 2 }
+  [[function.param]]
+  name = "items"
+  type = "list"
+  nominal = ["one", "two", "three"]
+  min_len = 0
+  max_len = 4
+    [[function.param.class]]
+    name = "empty"
+    values = [[]]
+    [[function.param.class]]
+    name = "one"
+    values = [["one"]]
+    [[function.param.class]]
+    name = "two"
+    values = [["one", "two"]]
+    [[function.param.class]]
+    name = "many"
+    values = [["one", "two", "three"], ["a", "b", "c", "d", "e"]]
+    [[function.param.class]]
+    name = "mixed types"
+    values = [[1, "a", 2.5, true, 1e16, 0.0001], [[1, 2], {k = "v"}]]
+    [[function.param.class]]
+    name = "text"
+    values = ["abc"]
+    [[function.param.class]]
+    name = "mapping"
+    values = [{a = 1, b = 2}]
+    [[function.param.class]]
+    name = "not iterable"
+    valid = false
+    values = [5, 1.5, true]
+  [[function.rule]]
+  name = "something that is not iterable raises TypeError"
+  when = { items = "not iterable" }
+  expect = "error:TypeError"
+  [[function.rule]]
+  name = "an empty list gives empty text"
+  when = { items = "empty" }
+  expect = "result"
+  [[function.rule]]
+  name = "two items join with and"
+  when = { items = "two" }
+  expect = "result"
+  [[function.rule]]
+  name = "many items join with commas and and"
+  when = { items = "many" }
+  expect = "result"
+  [[function.errorguess]]
+  args = [[["a\u007f", "b c", "é", "\t"]]]
+  why = "str() of a nested list is repr() of its strings, which escapes control characters"
+
+# --- use cases -----------------------------------------------------------------------------
+[[usecase]]
+name = "show a download in progress"
+steps = [{ fn = "humanize:naturalsize", args = [52428800] },
+         { fn = "humanize:naturalsize", args = [52428800], kwargs = { binary = true } },
+         { fn = "humanize:naturalsize", args = [52428800], kwargs = { gnu = true } },
+         { fn = "humanize:intcomma", args = [52428800] },
+         { fn = "humanize:clamp", args = [0.4237], kwargs = { format = "{:.0%}" } }]
+
+[[usecase]]
+name = "report a population"
+steps = [{ fn = "humanize:intword", args = [7900000000] },
+         { fn = "humanize:intcomma", args = [7900000000] },
+         { fn = "humanize:apnumber", args = [7] },
+         { fn = "humanize:ordinal", args = [3] },
+         { fn = "humanize:scientific", args = [7900000000], kwargs = { precision = 1 } }]
+
+[[usecase]]
+name = "label readings on a dashboard"
+steps = [{ fn = "humanize:metric", args = [1500, "V"] },
+         { fn = "humanize:metric", args = [0.000220, "F"] },
+         { fn = "humanize:clamp", args = [0.999], kwargs = { format = "{:.0%}", ceil = 0.99 } },
+         { fn = "humanize:clamp", args = [0.0001], kwargs = { floor = 0.01 } },
+         { fn = "humanize:fractional", args = [1.3] }]
+
+[[usecase]]
+name = "name the winners"
+steps = [{ fn = "humanize:natural_list", args = [["Ann", "Bo", "Cy"]] },
+         { fn = "humanize:ordinal", args = [1] },
+         { fn = "humanize:ordinal", args = [2], kwargs = { gender = "female" } },
+         { fn = "humanize:ordinal", args = [113] }]
+
+[[usecase]]
+name = "format what a form sent"
+steps = [{ fn = "humanize:intcomma", args = ["abc"], expect = "result" },
+         { fn = "humanize:ordinal", args = [""], expect = "result" },
+         { fn = "humanize:naturalsize", args = ["12 MB"], expect = "error:ValueError" },
+         { fn = "humanize:metric", args = ["5"], expect = "error:TypeError" },
+         { fn = "humanize:intword", args = ["1234000", "%0.3f"], expect = "result" }]
+
+# --- defect patterns from LOG.md -----------------------------------------------------------
+[[pattern]]
+name = "str.format field with attribute access (iteration 1)"
+class = "regex"
+why = "The first port did not implement {0.real}; clamp's format strings go through Python's format mini-language."
+cases = [{ fn = "humanize:clamp", args = [3.5, "{0.real}"] },
+         { fn = "humanize:clamp", args = [2, "{0.imag:.2f}"] },
+         { fn = "humanize:clamp", args = [1.5, "{0.numerator}"] },
+         { fn = "humanize:clamp", args = [4, "{0.denominator}"] },
+         { fn = "humanize:clamp", args = [1, "{0[a]:>5}"] },
+         { fn = "humanize:clamp", args = [1.5, "{!r}"] }]
+
+[[pattern]]
+name = "signed NaN as a string (iteration 1)"
+class = "float"
+why = "Go's ParseFloat refuses a signed NaN, so the port first printed -NaN where Python prints NaN."
+cases = [{ fn = "humanize:ordinal", args = ["-NaN"] },
+         { fn = "humanize:intcomma", args = ["-nan"] },
+         { fn = "humanize:intword", args = ["+NaN"] },
+         { fn = "humanize:apnumber", args = ["-nan"] },
+         { fn = "humanize:fractional", args = ["-NaN"] },
+         { fn = "humanize:scientific", args = ["-nan"] },
+         { fn = "humanize:naturalsize", args = ["-nan"] }]
+
+[[pattern]]
+name = "repr() switches to an exponent at 1e16 and 1e-4 (iteration 3)"
+class = "float"
+why = "Only a handful of calls caught a mutant that moved the switch."
+cases = [{ fn = "humanize:natural_list", args = [[1e16, 9999999999999998.0, 1e-4, 9.999999999999999e-05]] },
+         { fn = "humanize:clamp", args = [1e16] },
+         { fn = "humanize:clamp", args = [9999999999999998.0] },
+         { fn = "humanize:clamp", args = [0.0001] },
+         { fn = "humanize:clamp", args = [9.999999999999999e-05] }]
+
+[[pattern]]
+name = "characters Unicode added after 15.0 (iteration 4)"
+class = "unicode"
+why = "Python 3.12 knows Unicode 15.0 and Go's unicode package a later version; Garay and outlined digits read as numbers in Go."
+cases = [{ fn = "humanize:ordinal", args = ["\U00010d41\U00010d42"] },
+         { fn = "humanize:intcomma", args = ["\U00010d40"] },
+         { fn = "humanize:apnumber", args = ["\U0001ccf5"] },
+         { fn = "humanize:fractional", args = ["\U0001ccf1.\U0001ccf5"] },
+         { fn = "humanize:natural_list", args = [[["\U0001fae9", "\U00010d4e"]]] },
+         { fn = "humanize:clamp", args = [1, "\U0001fae9{:}"] }]
+
+[[pattern]]
+name = "int() refuses more than 4,300 digits (proof kit)"
+class = "bigint"
+why = "Reachable only through leading zeros, since float() turns a longer string into infinity first."
+cases = [{ fn = "humanize:intcomma", args = ["0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001"] },
+         { fn = "humanize:apnumber", args = [18446744073709551616] },
+         { fn = "humanize:intword", args = [18446744073709551616] },
+         { fn = "humanize:ordinal", args = [9223372036854775808] },
+         { fn = "humanize:naturalsize", args = [9223372036854775807] }]
+
+[[pattern]]
+name = "two-digit printf precision (proof kit)"
+class = "float"
+why = "A mutant survived until a precision such as %.12f was on a tape."
+cases = [{ fn = "humanize:intword", args = [1234567, "%.12f"] },
+         { fn = "humanize:naturalsize", args = [1234567], kwargs = { format = "%.13f" } },
+         { fn = "humanize:intcomma", args = [1234.5678, 11] }]
+
+[[pattern]]
+name = "rounding that carries to the next unit"
+class = "float"
+why = "intword, naturalsize and metric each step up a unit when rounding reaches it; the original fixed this in 4.x."
+cases = [{ fn = "humanize:intword", args = [999950000] },
+         { fn = "humanize:intword", args = [999999999999999999999999] },
+         { fn = "humanize:naturalsize", args = [999999] },
+         { fn = "humanize:naturalsize", args = [1048575], kwargs = { binary = true } },
+         { fn = "humanize:metric", args = [999.95] },
+         { fn = "humanize:metric", args = [9.9995e-7, "F"] }]
+
+[[pattern]]
+name = "line separators inside a recorded string (recorder)"
+class = "unicode"
+why = "The tape loader once split lines on U+0085, U+2028 and U+2029, so such calls were dropped from the tapes."
+cases = [{ fn = "humanize:natural_list", args = [["a\u0085b", "c d", "e f"]] },
+         { fn = "humanize:ordinal", args = [" "] },
+         { fn = "humanize:natural_list", args = [[["\u0085"]]] }]
+
+[[pattern]]
+name = "grouping digits in threes"
+class = "locale"
+why = "A mutant grouping in fours was caught by hundreds of calls; the port has the English locale only."
+cases = [{ fn = "humanize:intcomma", args = [1234567890123456789] },
+         { fn = "humanize:intcomma", args = [-1234567.891, 2] },
+         { fn = "humanize:intcomma", args = ["1.000,5"] },
+         { fn = "humanize:intcomma", args = ["1,5"] }]
+
+# --- defects found by this release testing (see qa/REPORT.md and humanize/qa_test.go) -----
+[[pattern]]
+name = "str.format field numbers in any script, and their overflow"
+class = "unicode"
+why = "Fuzzing found clamp(0.0, '{٠}') answered KeyError where Python reads the Arabic-Indic zero as field 0."
+cases = [{ fn = "humanize:clamp", args = [1.5, "{٠}"] },
+         { fn = "humanize:clamp", args = [1.5, "{\U0001d7ce:.2f}"] },
+         { fn = "humanize:clamp", args = [1.5, "{0٠}"] },
+         { fn = "humanize:clamp", args = [1.5, "{99999999999999999999}"] },
+         { fn = "humanize:clamp", args = [1.5, "{9223372036854775807}"] },
+         { fn = "humanize:clamp", args = [1.5, "{9223372036854775808}"] },
+         { fn = "humanize:clamp", args = [1.5, "{²}"] }]
+
+[[pattern]]
+name = "str.format field scanning"
+class = "regex"
+why = "Fuzzing found '{a{}}' answered KeyError where Python's MarkupIterator refuses a brace in a field name."
+cases = [{ fn = "humanize:clamp", args = [0.0, "{a{}}"] },
+         { fn = "humanize:clamp", args = [0.0, "{0.{}}"] },
+         { fn = "humanize:clamp", args = [0.0, "{0[{}]}"] },
+         { fn = "humanize:clamp", args = [0.0, "{0[}]}"] },
+         { fn = "humanize:clamp", args = [0.0, "{[}"] },
+         { fn = "humanize:clamp", args = [0.0, "{0!{}}"] },
+         { fn = "humanize:clamp", args = [0.0, "{0!r{}}"] },
+         { fn = "humanize:clamp", args = [0.0, "{!}"] },
+         { fn = "humanize:clamp", args = [0.0, "{0!"] },
+         { fn = "humanize:clamp", args = [0.0, "{:"] },
+         { fn = "humanize:clamp", args = [1.5, "{:{}}"] },
+         { fn = "humanize:clamp", args = [1.5, "{0{:}{}1}x"] }]
+
+[[pattern]]
+name = "precision above INT_MAX"
+class = "bigint"
+why = "intcomma(1234567, 2**63 - 1) hung the port, which tried to build that many digits; CPython refuses it at once."
+cases = [{ fn = "humanize:intcomma", args = [1234567, 2147483648] },
+         { fn = "humanize:intcomma", args = [1234567, 9223372036854775807] },
+         { fn = "humanize:intcomma", args = [1234567, 9223372036854775808] },
+         { fn = "humanize:metric", args = [1500, "", 2147483649] },
+         { fn = "humanize:metric", args = [1500, "", 1e300] },
+         { fn = "humanize:metric", args = [1e40, "", 9223372036854775807] },
+         { fn = "humanize:scientific", args = [1.5, 2147483648] }]
+
+[[pattern]]
+name = "a number as a printf format"
+class = "float"
+why = "A number as intword's or naturalsize's format is Python's float modulo; the port answered unsupported."
+cases = [{ fn = "humanize:intword", args = [1200000000, 5] },
+         { fn = "humanize:intword", args = [1953, 0.0] },
+         { fn = "humanize:intword", args = [2000, 2] },
+         { fn = "humanize:intword", args = [2000, true] },
+         { fn = "humanize:intword", args = [2000, false] },
+         { fn = "humanize:intword", args = [2000, -3.5] },
+         { fn = "humanize:intword", args = [999999, 1000] },
+         { fn = "humanize:naturalsize", args = [867361737988, true, false, -1] },
+         { fn = "humanize:naturalsize", args = ["inf", false, false, 5] },
+         { fn = "humanize:naturalsize", args = [3000, false, false, true] }]
+
+[[pattern]]
+name = "widths no machine can allocate, and printf parse limits"
+class = "bigint"
+why = "The security probe's neighbour: clamp(1.5, '{:9223372036854775807}') made the port panic in strings.Repeat and the adapter exit, where Python raises MemoryError; printf widths above 2**63-1 and precisions above INT_MAX overflowed silently."
+cases = [{ fn = "humanize:clamp", args = [1.5, "{:9223372036854775807}"] },
+         { fn = "humanize:clamp", args = [1.5, "{:281474976710656}"] },
+         { fn = "humanize:clamp", args = [7, "{:0=281474976710656}"] },
+         { fn = "humanize:clamp", args = [1, "{!s:281474976710656}"] },
+         { fn = "humanize:intword", args = [1234567, "%9223372036854775807f"] },
+         { fn = "humanize:intword", args = [1234567, "%9223372036854775808f"] },
+         { fn = "humanize:intword", args = [1234567, "%.2147483648f"] },
+         { fn = "humanize:intword", args = [1234567, "%.99999999999999999999s"] },
+         { fn = "humanize:naturalsize", args = [3000, false, false, "%-281474976710656f"] }]
+
+# Surviving mutants, each read and classified (qa run, 2026-12-04). The calls that
+# killed the rest are in shadow/qa/survivors.jsonl (qa/survivor_tape.py).
+
+[[survivor]]
+where = "cmd/adapter/main.go:17"
+change = "'1' -> '2'"
+class = "equivalent"
+why = "The size of stdin's read buffer: ReadBytes returns a whole line whatever the buffer size (bufio grows past it, and a size below 16 is raised to 16), so the answers are the same."
+
+[[survivor]]
+where = "cmd/adapter/main.go:17"
+change = "'1' -> '0'"
+class = "equivalent"
+why = "The size of stdin's read buffer: ReadBytes returns a whole line whatever the buffer size (bufio grows past it, and a size below 16 is raised to 16), so the answers are the same."
+
+[[survivor]]
+where = "cmd/adapter/main.go:17"
+change = "'20' -> '21'"
+class = "equivalent"
+why = "The size of stdin's read buffer: ReadBytes returns a whole line whatever the buffer size (bufio grows past it, and a size below 16 is raised to 16), so the answers are the same."
+
+[[survivor]]
+where = "cmd/adapter/main.go:17"
+change = "'20' -> '19'"
+class = "equivalent"
+why = "The size of stdin's read buffer: ReadBytes returns a whole line whatever the buffer size (bufio grows past it, and a size below 16 is raised to 16), so the answers are the same."
+
+[[survivor]]
+where = "cmd/adapter/main.go:20"
+change = "'false' -> 'true'"
+class = "equivalent"
+why = "HTML escaping writes <, > and & as \\u003c, \\u003e and \\u0026 inside JSON strings, which decode to the same characters; the replay compares decoded values."
+
+[[survivor]]
+where = "cmd/adapter/main.go:23"
+change = "'>' -> '>='"
+class = "equivalent"
+why = "The replay sends one JSON object per line and never a blank or one-byte line, so answering a blank line, or skipping lines of one byte, changes nothing it reads."
+
+[[survivor]]
+where = "cmd/adapter/main.go:23"
+change = "'0' -> '1'"
+class = "equivalent"
+why = "The replay sends one JSON object per line and never a blank or one-byte line, so answering a blank line, or skipping lines of one byte, changes nothing it reads."
+
+[[survivor]]
+where = "cmd/adapter/main.go:36"
+change = "'||' -> '&&'"
+class = "unreachable"
+why = "Every line the replay sends is a valid JSON object, so the request is never refused here; the line only guards malformed input."
+
+[[survivor]]
+where = "cmd/adapter/main.go:37"
+change = "'true' -> 'false'"
+class = "unreachable"
+why = "Every line the replay sends is a valid JSON object, so this answer for a malformed request is never given."
+
+[[survivor]]
+where = "cmd/adapter/main.go:58"
+change = "'true' -> 'false'"
+class = "unreachable"
+why = "Only an unsupported answer changes; a tape call the port answers unsupported never matches on the unchanged port, so no tape call can tell this mutant apart."
+
+[[survivor]]
+where = "humanize/call.go:24"
+change = "'1' -> '0'"
+class = "equivalent"
+why = "ordinal's gender argument is ignored by the English suffixes, so passing the value in its place changes nothing."
+
+[[survivor]]
+where = "humanize/call.go:89"
+change = "'>=' -> '>'"
+class = "equivalent"
+why = "The recorder always writes the function as 'module:name', so the ':' is never at index 0 and both conditions agree."
+
+[[survivor]]
+where = "humanize/call.go:89"
+change = "'0' -> '1'"
+class = "equivalent"
+why = "The recorder always writes the function as 'module:name', so the ':' is never at index 0 and both conditions agree."
+
+[[survivor]]
+where = "humanize/call.go:112"
+change = "'!=' -> '=='"
+class = "equivalent"
+why = "The recorder always writes a kwargs object, so kwargs is never nil from the adapter, and normalize is the identity on values decoded from JSON: skipping it changes nothing."
+
+[[survivor]]
+where = "humanize/call.go:157"
+change = "'!=' -> '=='"
+class = "unreachable"
+why = "str1 serves only the typed Go entry points (Ordinal, Intcomma, ...); the adapter calls Call directly, so no tape reaches it. TestTypedAPI covers it in go test."
+
+[[survivor]]
+where = "humanize/filesize.go:19"
+change = "'||' -> '&&'"
+class = "equivalent"
+why = "mLog receives abs(bytes) or the base, never -inf; C log(nan) is nan and log(+inf) is +inf, so returning x early or calling log gives the same value."
+
+[[survivor]]
+where = "humanize/filesize.go:19"
+change = "'1' -> '2'"
+class = "equivalent"
+why = "mLog receives abs(bytes) or the base, never -inf; C log(nan) is nan and log(+inf) is +inf, so returning x early or calling log gives the same value."
+
+[[survivor]]
+where = "humanize/filesize.go:19"
+change = "'1' -> '0'"
+class = "equivalent"
+why = "mLog receives abs(bytes) or the base, never -inf; C log(nan) is nan and log(+inf) is +inf, so returning x early or calling log gives the same value."
+
+[[survivor]]
+where = "humanize/filesize.go:22"
+change = "'<=' -> '<'"
+class = "unreachable"
+why = "mLog is called only with abs(bytes) >= base (1000 or 1024), NaN or +inf, and the base itself, so x is never at or below 1."
+
+[[survivor]]
+where = "humanize/filesize.go:22"
+change = "'0' -> '1'"
+class = "unreachable"
+why = "mLog is called only with abs(bytes) >= base (1000 or 1024), NaN or +inf, and the base itself, so x is never at or below 1."
+
+[[survivor]]
+where = "humanize/filesize.go:55"
+change = "'<' -> '<='"
+class = "equivalent"
+why = "When lg equals len(suffix) exactly, assigning it to itself changes nothing."
+
+[[survivor]]
+where = "humanize/filesize.go:86"
+change = "'||' -> '&&'"
+class = "unreachable"
+why = "exp is at least 1 (abs >= base) and at most len(suffix) (min() then one carry, only when exp < len(suffix)), so exp-1 is always a valid index and this IndexError branch is never taken."
+
+[[survivor]]
+where = "humanize/filesize.go:86"
+change = "'>=' -> '>'"
+class = "unreachable"
+why = "exp is at least 1 (abs >= base) and at most len(suffix) (min() then one carry, only when exp < len(suffix)), so exp-1 is always a valid index and this IndexError branch is never taken."
+
+[[survivor]]
+where = "humanize/format.go:38"
+change = "'1' -> '2'"
+class = "equivalent"
+why = "Any negative precision makes strconv.FormatFloat give the shortest representation, so -2 behaves as -1."
+
+[[survivor]]
+where = "humanize/format.go:45"
+change = "'1' -> '2'"
+class = "equivalent"
+why = "The mantissa of an 'e' format holds at most one '.', so replacing up to two is the same as one."
+
+[[survivor]]
+where = "humanize/format.go:73"
+change = "'<' -> '<='"
+class = "equivalent"
+why = "x is an infinity here, never 0 or between 0 and 1, so the sign test is the same."
+
+[[survivor]]
+where = "humanize/format.go:73"
+change = "'0' -> '1'"
+class = "equivalent"
+why = "x is an infinity here, never 0 or between 0 and 1, so the sign test is the same."
+
+[[survivor]]
+where = "humanize/format.go:78"
+change = "'0' -> '1'"
+class = "equivalent"
+why = "Every code that reaches formatFloatShort (e, f, g, r after lower-casing) assigns mode in the switch below, so the initial value is never used."
+
+[[survivor]]
+where = "humanize/format.go:91"
+change = "'0' -> '1'"
+class = "equivalent"
+why = "dtoa treats any mode other than 2 and 3 as the shortest representation, so mode 1 is mode 0."
+
+[[survivor]]
+where = "humanize/format.go:92"
+change = "'0' -> '1'"
+class = "equivalent"
+why = "For 'r' the precision is not read again: dtoa ignores it in shortest mode and the 'r' branches use the digits only."
+
+[[survivor]]
+where = "humanize/format.go:124"
+change = "'0' -> '1'"
+class = "equivalent"
+why = "exp is read only when useExp is set, and then it is assigned first."
+
+[[survivor]]
+where = "humanize/format.go:130"
+change = "'0' -> '1'"
+class = "equivalent"
+why = "With decpt == 1 the mutant sets vStart = decpt - 1 = 0, the value it already has."
+
+[[survivor]]
+where = "humanize/format.go:137"
+change = "'<' -> '<='"
+class = "equivalent"
+why = "When vEnd equals decpt, assigning decpt to it changes nothing."
+
+[[survivor]]
+where = "humanize/format.go:227"
+change = "'1' -> '2'"
+class = "equivalent"
+why = "The width default (column 55): every use compares the width with a non-negative length or subtracts it into padding that is only applied when positive, and minWidth for '=' only when the width was given, so -2, 0 and -1 all mean no width."
+
+[[survivor]]
+where = "humanize/format.go:227"
+change = "'1' -> '0'"
+class = "equivalent"
+why = "The width default (column 55): every use compares the width with a non-negative length or subtracts it into padding that is only applied when positive, and minWidth for '=' only when the width was given, so -2, 0 and -1 all mean no width."
+
+[[survivor]]
+where = "humanize/format.go:230"
+change = "'-' -> '+'"
+class = "equivalent"
+why = "pos is 0 here, so len(rs)+pos equals len(rs)-pos."
+
+[[survivor]]
+where = "humanize/format.go:232"
+change = "'true' -> 'false'"
+class = "equivalent"
+why = "alignSet (column 29) is read only inside the '0' branch, which requires fillSet false; when this line runs fillSet is true, so alignSet is never read."
+
+[[survivor]]
+where = "humanize/format.go:234"
+change = "'-' -> '+'"
+class = "equivalent"
+why = "pos is 0 here, and parseSpec never receives an empty spec (pyFormat returns early for ''), so len(rs) >= 1 always holds and both changes keep the same test."
+
+[[survivor]]
+where = "humanize/format.go:234"
+change = "'1' -> '0'"
+class = "equivalent"
+why = "pos is 0 here, and parseSpec never receives an empty spec (pyFormat returns early for ''), so len(rs) >= 1 always holds and both changes keep the same test."
+
+[[survivor]]
+where = "humanize/format.go:259"
+change = "'>' -> '>='"
+class = "equivalent"
+why = "With no digits consumed the width becomes 0 instead of -1, and as for the default width both mean no padding."
+
+[[survivor]]
+where = "humanize/format.go:273"
+change = "'==' -> '!='"
+class = "equivalent"
+why = "Every spec where the mutant raises or stops raising here is refused later with ValueError anyway (a ',' left over becomes an invalid type or 'Cannot specify' error); only the message differs, and the tapes compare the exception type."
+
+[[survivor]]
+where = "humanize/format.go:300"
+change = "'>' -> '>='"
+class = "equivalent"
+why = "Both branches raise ValueError; the condition only chooses how the type character is written in the message, which the tapes do not compare."
+
+[[survivor]]
+where = "humanize/format.go:300"
+change = "'32' -> '33'"
+class = "equivalent"
+why = "Both branches raise ValueError; the condition only chooses how the type character is written in the message, which the tapes do not compare."
+
+[[survivor]]
+where = "humanize/format.go:300"
+change = "'32' -> '31'"
+class = "equivalent"
+why = "Both branches raise ValueError; the condition only chooses how the type character is written in the message, which the tapes do not compare."
+
+[[survivor]]
+where = "humanize/format.go:300"
+change = "'&&' -> '||'"
+class = "equivalent"
+why = "Both branches raise ValueError; the condition only chooses how the type character is written in the message, which the tapes do not compare."
+
+[[survivor]]
+where = "humanize/format.go:300"
+change = "'<' -> '<='"
+class = "equivalent"
+why = "Both branches raise ValueError; the condition only chooses how the type character is written in the message, which the tapes do not compare."
+
+[[survivor]]
+where = "humanize/format.go:300"
+change = "'128' -> '129'"
+class = "equivalent"
+why = "Both branches raise ValueError; the condition only chooses how the type character is written in the message, which the tapes do not compare."
+
+[[survivor]]
+where = "humanize/format.go:300"
+change = "'128' -> '127'"
+class = "equivalent"
+why = "Both branches raise ValueError; the condition only chooses how the type character is written in the message, which the tapes do not compare."
+
+[[survivor]]
+where = "humanize/format.go:330"
+change = "'0' -> '1'"
+class = "equivalent"
+why = "group is 0, 3 or 4, so group > 1 is group > 0."
+
+[[survivor]]
+where = "humanize/format.go:344"
+change = "'1' -> '0'"
+class = "equivalent"
+why = "This path runs only with group 0, where remaining is len(digits) >= 1 (groupDigits is called only for non-empty digits), so the max is never decided by the third argument."
+
+[[survivor]]
+where = "humanize/format.go:357"
+change = "'0' -> '1'"
+class = "equivalent"
+why = "With no thousands separator the mutant groups digits one at a time with an empty separator; the zero padding to minWidth and the digits come out the same."
+
+[[survivor]]
+where = "humanize/format.go:392"
+change = "'>' -> '>='"
+class = "equivalent"
+why = "The condition only decides whether checkLength(f.width) runs, and checkLength acts only above 2**30; a number whose digits fill 2**30 characters cannot be on a tape, so the result is the same."
+
+[[survivor]]
+where = "humanize/format.go:392"
+change = "'+' -> '-'"
+class = "equivalent"
+why = "The condition only decides whether checkLength(f.width) runs, and checkLength acts only above 2**30; a number whose digits fill 2**30 characters cannot be on a tape, so the result is the same."
+
+[[survivor]]
+where = "humanize/format.go:395"
+change = "'0' -> '1'"
+class = "equivalent"
+why = "minWidth 1 instead of 0 when not zero-padding: digits are never empty here, so max(remaining, minWidth, 1) is unchanged."
+
+[[survivor]]
+where = "humanize/format.go:405"
+change = "'>' -> '>='"
+class = "equivalent"
+why = "With padding 0 every pad is 0, the same as skipping the switch."
+
+[[survivor]]
+where = "humanize/format.go:454"
+change = "'0' -> '1'"
+class = "equivalent"
+why = "For 'c' a sign in the spec has already raised, so the sign character (1 or 0) is never printed; and a thousands separator with 'c' has already raised, so the locale flag (column 59) has no grouping to turn off."
+
+[[survivor]]
+where = "humanize/format.go:454"
+change = "'false' -> 'true'"
+class = "equivalent"
+why = "For 'c' a sign in the spec has already raised, so the sign character (1 or 0) is never printed; and a thousands separator with 'c' has already raised, so the locale flag (column 59) has no grouping to turn off."
+
+[[survivor]]
+where = "humanize/format.go:472"
+change = "'10' -> '11'"
+class = "equivalent"
+why = "abs.Text(10) and intStr give the same digits; they differ only above 4,300 digits, and no int that large can be written to a tape (the recorder's JSON encoder refuses it) or produced inside the port."
+
+[[survivor]]
+where = "humanize/format.go:472"
+change = "'10' -> '9'"
+class = "equivalent"
+why = "abs.Text(10) and intStr give the same digits; they differ only above 4,300 digits, and no int that large can be written to a tape (the recorder's JSON encoder refuses it) or produced inside the port."
+
+[[survivor]]
+where = "humanize/format.go:495"
+change = "'0' -> '1'"
+class = "equivalent"
+why = "With no type the code becomes 'r', and the 'r' path ignores the precision."
+
+[[survivor]]
+where = "humanize/format.go:506"
+change = "'>' -> '>='"
+class = "unreachable"
+why = "Differs only for a precision of exactly 2**31-1, where the port answers unsupported (above 2**30) and the original builds a 2 GiB string; neither answer can be on a tape that matches."
+
+[[survivor]]
+where = "humanize/format.go:511"
+change = "'>' -> '>='"
+class = "unreachable"
+why = "Moves the 2**30 limit where the port stops building digits; a call on either side of it needs a result of about 2**29 to 2**31 characters, which no tape can hold."
+
+[[survivor]]
+where = "humanize/format.go:511"
+change = "'1' -> '2'"
+class = "unreachable"
+why = "Moves the 2**30 limit where the port stops building digits; a call on either side of it needs a result of about 2**29 to 2**31 characters, which no tape can hold."
+
+[[survivor]]
+where = "humanize/format.go:511"
+change = "'30' -> '31'"
+class = "unreachable"
+why = "Moves the 2**30 limit where the port stops building digits; a call on either side of it needs a result of about 2**29 to 2**31 characters, which no tape can hold."
+
+[[survivor]]
+where = "humanize/format.go:511"
+change = "'30' -> '29'"
+class = "unreachable"
+why = "Moves the 2**30 limit where the port stops building digits; a call on either side of it needs a result of about 2**29 to 2**31 characters, which no tape can hold."
+
+[[survivor]]
+where = "humanize/format.go:557"
+change = "'>' -> '>='"
+class = "equivalent"
+why = "Truncating a string to its own length changes nothing."
+
+[[survivor]]
+where = "humanize/format.go:562"
+change = "'>' -> '>='"
+class = "equivalent"
+why = "Only decides whether checkLength(f.width) runs, and checkLength acts only above 2**30 characters, which no tape can hold."
+
+[[survivor]]
+where = "humanize/format.go:562"
+change = "'0' -> '1'"
+class = "equivalent"
+why = "Only decides whether checkLength(f.width) runs, and checkLength acts only above 2**30 characters, which no tape can hold."
+
+[[survivor]]
+where = "humanize/format.go:566"
+change = "'>' -> '>='"
+class = "equivalent"
+why = "With pad 0 both pads are 0, the same as skipping the switch."
+
+[[survivor]]
+where = "humanize/format.go:613"
+change = "'==' -> '!='"
+class = "unreachable"
+why = "pyFormat is called only with numbers and strings (clamp's value, a converted field, intcomma's value, metric's float), which return above; this fallback for other types is never reached."
+
+[[survivor]]
+where = "humanize/number.go:18"
+change = "'10' -> '11'"
+class = "equivalent"
+why = "An eleventh empty entry is never indexed: the index is n % 10."
+
+[[survivor]]
+where = "humanize/number.go:20"
+change = "'10' -> '11'"
+class = "equivalent"
+why = "An eleventh empty entry is never indexed: apnumber indexes only 0 to 9."
+
+[[survivor]]
+where = "humanize/number.go:26"
+change = "'1' -> '2'"
+class = "equivalent"
+why = "math.IsInf only looks at the sign of its second argument, so -2 is -1."
+
+[[survivor]]
+where = "humanize/number.go:28"
+change = "'1' -> '2'"
+class = "equivalent"
+why = "Only +Inf is left once NaN and -Inf are handled, so IsInf(f, 0) and IsInf(f, 2) are IsInf(f, 1)."
+
+[[survivor]]
+where = "humanize/number.go:28"
+change = "'1' -> '0'"
+class = "equivalent"
+why = "Only +Inf is left once NaN and -Inf are handled, so IsInf(f, 0) and IsInf(f, 2) are IsInf(f, 1)."
+
+[[survivor]]
+where = "humanize/number.go:100"
+change = "removed '!'"
+class = "unreachable"
+why = "This branch takes floats and other non-str, non-int values; a float from JSON is always finite, and the strings 'inf' and 'nan' take the str branch, so the not-finite answer is never produced here (other types raise in float())."
+
+[[survivor]]
+where = "humanize/number.go:153"
+change = "'0' -> '1'"
+class = "equivalent"
+why = "n >= 1000 here, so powers[0] <= n and the search passes index 0 either way."
+
+[[survivor]]
+where = "humanize/number.go:225"
+change = "'<=' -> '<'"
+class = "equivalent"
+why = "The rational is a float's exact value, so its denominator is a power of two and never exactly 1000."
+
+[[survivor]]
+where = "humanize/number.go:233"
+change = "'>' -> '>='"
+class = "equivalent"
+why = "When a convergent's denominator is exactly 1000 the mutant stops one step early, and the bound chosen is that same convergent. Checked against Fraction.limit_denominator on 390,946 floats (every k/2**n sampled up to n = 20 and 350,000 random values, both signs): no difference."
+
+[[survivor]]
+where = "humanize/number.go:245"
+change = "'<=' -> '<'"
+class = "equivalent"
+why = "A tie needs the float exactly halfway between two neighbouring fractions with denominators up to 1000; that midpoint's denominator is 2*q1*q2, so both would be powers of two and coprime, which the two bounds here never are. The same 390,946-float check found no difference."
+
+[[survivor]]
+where = "humanize/number.go:253"
+change = "'0' -> '1'"
+class = "equivalent"
+why = "floorDivBig is called with a positive divisor (a denominator or q1 >= 1) and adjusts only when the remainder is negative; with b > 0 and m != 0, m.Sign() != 1, m.Sign() < 1, b.Sign() <= 0 and b.Sign() < 1 give the same answers as the original tests."
+
+[[survivor]]
+where = "humanize/number.go:253"
+change = "'<' -> '<='"
+class = "equivalent"
+why = "floorDivBig is called with a positive divisor (a denominator or q1 >= 1) and adjusts only when the remainder is negative; with b > 0 and m != 0, m.Sign() != 1, m.Sign() < 1, b.Sign() <= 0 and b.Sign() < 1 give the same answers as the original tests."
+
+[[survivor]]
+where = "humanize/number.go:254"
+change = "'1' -> '2'"
+class = "equivalent"
+why = "Only the first partial quotient of a negative fraction is one lower; the next one is then 0, and [a-1; 0, b, ...] is the same continued fraction as [a; b, ...], so the same bounds are reached. The 390,946-float check found no difference."
+
+[[survivor]]
+where = "humanize/number.go:364"
+change = "'>=' -> '>'"
+class = "equivalent"
+why = "For n = 0 the mutant divides by the float 1.0 instead of the int 1; the dividend is then an int below 1000 in absolute value (or a float already), and int/int and float/1.0 give the same float."
+
+[[survivor]]
+where = "humanize/number.go:364"
+change = "'0' -> '1'"
+class = "equivalent"
+why = "For n = 0 the mutant divides by the float 1.0 instead of the int 1; the dividend is then an int below 1000 in absolute value (or a float already), and int/int and float/1.0 give the same float."
+
+[[survivor]]
+where = "humanize/number.go:435"
+change = "'<' -> '<='"
+class = "equivalent"
+why = "For d = 0 both branches return 0."
+
+[[survivor]]
+where = "humanize/number.go:435"
+change = "'0' -> '1'"
+class = "equivalent"
+why = "For d = 0 both branches return 0."
+
+[[survivor]]
+where = "humanize/number.go:439"
+change = "'1' -> '2'"
+class = "equivalent"
+why = "Callers only test for a negative value (metricPrecision raises ValueError, roundDigits uses 331), so -2 is -1."
+
+[[survivor]]
+where = "humanize/number.go:444"
+change = "'>' -> '>='"
+class = "equivalent"
+why = "For d = 0 both branches return 0."
+
+[[survivor]]
+where = "humanize/number.go:447"
+change = "'>=' -> '>'"
+class = "equivalent"
+why = "At exactly 2**63 the conversion saturates to 2**63-1, which metricPrecision refuses with ValueError as it refuses -1, and roundDigits maps both to 331."
+
+[[survivor]]
+where = "humanize/number.go:448"
+change = "'1' -> '2'"
+class = "equivalent"
+why = "Callers only test for a negative value, so -2 is -1."
+
+[[survivor]]
+where = "humanize/number.go:453"
+change = "'0' -> '1'"
+class = "equivalent"
+why = "Dead code after raise(), which panics."
+
+[[survivor]]
+where = "humanize/number.go:464"
+change = "'>' -> '>='"
+class = "unreachable"
+why = "Differs only for exactly 2**31-1 digits, where the port answers unsupported and the original builds a 2 GiB string; no tape can hold either."
+
+[[survivor]]
+where = "humanize/number.go:466"
+change = "'>' -> '>='"
+class = "unreachable"
+why = "Moves the 2**30-digit limit; a call near it needs a result of about 2**29 to 2**31 characters, which no tape can hold."
+
+[[survivor]]
+where = "humanize/number.go:466"
+change = "'1' -> '2'"
+class = "unreachable"
+why = "Moves the 2**30-digit limit; a call near it needs a result of about 2**29 to 2**31 characters, which no tape can hold."
+
+[[survivor]]
+where = "humanize/number.go:466"
+change = "'30' -> '31'"
+class = "unreachable"
+why = "Moves the 2**30-digit limit; a call near it needs a result of about 2**29 to 2**31 characters, which no tape can hold."
+
+[[survivor]]
+where = "humanize/number.go:466"
+change = "'30' -> '29'"
+class = "unreachable"
+why = "Moves the 2**30-digit limit; a call near it needs a result of about 2**29 to 2**31 characters, which no tape can hold."
+
+[[survivor]]
+where = "humanize/number.go:474"
+change = "'||' -> '&&'"
+class = "equivalent"
+why = "v is between about 0.1 and 1000 here, and every such double is exact with 60 decimals, so round(x, n) is x for any n from about 60 up, for -1 (shortest round trip) and for the 'leave it' value; the cut at 330 or 331 or 332 never changes the result."
+
+[[survivor]]
+where = "humanize/number.go:474"
+change = "'>' -> '>='"
+class = "equivalent"
+why = "v is between about 0.1 and 1000 here, and every such double is exact with 60 decimals, so round(x, n) is x for any n from about 60 up, for -1 (shortest round trip) and for the 'leave it' value; the cut at 330 or 331 or 332 never changes the result."
+
+[[survivor]]
+where = "humanize/number.go:474"
+change = "'331' -> '332'"
+class = "equivalent"
+why = "v is between about 0.1 and 1000 here, and every such double is exact with 60 decimals, so round(x, n) is x for any n from about 60 up, for -1 (shortest round trip) and for the 'leave it' value; the cut at 330 or 331 or 332 never changes the result."
+
+[[survivor]]
+where = "humanize/number.go:474"
+change = "'331' -> '330'"
+class = "equivalent"
+why = "v is between about 0.1 and 1000 here, and every such double is exact with 60 decimals, so round(x, n) is x for any n from about 60 up, for -1 (shortest round trip) and for the 'leave it' value; the cut at 330 or 331 or 332 never changes the result."
+
+[[survivor]]
+where = "humanize/number.go:475"
+change = "'331' -> '332'"
+class = "equivalent"
+why = "Any ndigits from about 60 up leaves v unchanged (v is between about 0.1 and 1000), so 330, 331 and 332 give the same value."
+
+[[survivor]]
+where = "humanize/number.go:475"
+change = "'331' -> '330'"
+class = "equivalent"
+why = "Any ndigits from about 60 up leaves v unchanged (v is between about 0.1 and 1000), so 330, 331 and 332 give the same value."
+
+[[survivor]]
+where = "humanize/number.go:482"
+change = "'>' -> '>='"
+class = "equivalent"
+why = "pyRound gets v between about 0.1 and 1000, exact with 60 decimals, so formatting with 329 to 331 decimals and parsing back returns v, as returning v does."
+
+[[survivor]]
+where = "humanize/number.go:482"
+change = "'330' -> '331'"
+class = "equivalent"
+why = "pyRound gets v between about 0.1 and 1000, exact with 60 decimals, so formatting with 329 to 331 decimals and parsing back returns v, as returning v does."
+
+[[survivor]]
+where = "humanize/number.go:482"
+change = "'330' -> '329'"
+class = "equivalent"
+why = "pyRound gets v between about 0.1 and 1000, exact with 60 decimals, so formatting with 329 to 331 decimals and parsing back returns v, as returning v does."
+
+[[survivor]]
+where = "humanize/number.go:485"
+change = "'64' -> '65'"
+class = "equivalent"
+why = "strconv.ParseFloat treats every bitSize other than 32 as 64 (column 65 is ParseFloat's)."
+
+[[survivor]]
+where = "humanize/number.go:485"
+change = "'64' -> '63'"
+class = "equivalent"
+why = "strconv.ParseFloat treats every bitSize other than 32 as 64 (column 65 is ParseFloat's)."
+
+[[survivor]]
+where = "humanize/printf.go:13"
+change = "'1' -> '2'"
+class = "equivalent"
+why = "The flags stay distinct bits (2, 4, 8, 16, 32) and are only tested by name."
+
+[[survivor]]
+where = "humanize/printf.go:70"
+change = "'1' -> '2'"
+class = "equivalent"
+why = "width (column 19) is only compared with the body length, which is at least 0, and prec (column 23) only tested as negative, so -2, 0 and -1 behave alike where the mutant survives."
+
+[[survivor]]
+where = "humanize/printf.go:70"
+change = "'1' -> '0'"
+class = "equivalent"
+why = "width (column 19) is only compared with the body length, which is at least 0, and prec (column 23) only tested as negative, so -2, 0 and -1 behave alike where the mutant survives."
+
+[[survivor]]
+where = "humanize/printf.go:79"
+change = "removed '!'"
+class = "equivalent"
+why = "Both branches raise TypeError ('* wants int' or 'not enough arguments'); the tapes compare the exception type only."
+
+[[survivor]]
+where = "humanize/printf.go:83"
+change = "'>=' -> '>'"
+class = "equivalent"
+why = "A '0' here has already been taken as a flag by the loop above, so ch is never '0'."
+
+[[survivor]]
+where = "humanize/printf.go:100"
+change = "removed '!'"
+class = "equivalent"
+why = "Both branches raise TypeError ('* wants int' or 'not enough arguments'); the tapes compare the exception type only."
+
+[[survivor]]
+where = "humanize/printf.go:136"
+change = "'>' -> '>='"
+class = "equivalent"
+why = "Truncating a string to its own length changes nothing."
+
+[[survivor]]
+where = "humanize/printf.go:149"
+change = "'>' -> '>='"
+class = "unreachable"
+why = "Moves the 2**30 precision limit; a call near it needs a result of about 2**29 to 2**31 characters, which no tape can hold."
+
+[[survivor]]
+where = "humanize/printf.go:149"
+change = "'1' -> '2'"
+class = "unreachable"
+why = "Moves the 2**30 precision limit; a call near it needs a result of about 2**29 to 2**31 characters, which no tape can hold."
+
+[[survivor]]
+where = "humanize/printf.go:149"
+change = "'30' -> '31'"
+class = "unreachable"
+why = "Moves the 2**30 precision limit; a call near it needs a result of about 2**29 to 2**31 characters, which no tape can hold."
+
+[[survivor]]
+where = "humanize/printf.go:149"
+change = "'30' -> '29'"
+class = "unreachable"
+why = "Moves the 2**30 precision limit; a call near it needs a result of about 2**29 to 2**31 characters, which no tape can hold."
+
+[[survivor]]
+where = "humanize/printf.go:156"
+change = "removed '!'"
+class = "unreachable"
+why = "percentFormat gets a user format only with a float argument (intword's chopped and rounded values, naturalsize's scaled bytes); the int argument comes only with the fixed '%d Byte(s)' formats. So %c never sees an int, and this branch is never taken."
+
+[[survivor]]
+where = "humanize/printf.go:156"
+change = "'||' -> '&&'"
+class = "unreachable"
+why = "percentFormat gets a user format only with a float argument (intword's chopped and rounded values, naturalsize's scaled bytes); the int argument comes only with the fixed '%d Byte(s)' formats. So %c never sees an int, and this branch is never taken."
+
+[[survivor]]
+where = "humanize/printf.go:156"
+change = "'<' -> '<='"
+class = "unreachable"
+why = "percentFormat gets a user format only with a float argument (intword's chopped and rounded values, naturalsize's scaled bytes); the int argument comes only with the fixed '%d Byte(s)' formats. So %c never sees an int, and this branch is never taken."
+
+[[survivor]]
+where = "humanize/printf.go:156"
+change = "'0' -> '1'"
+class = "unreachable"
+why = "percentFormat gets a user format only with a float argument (intword's chopped and rounded values, naturalsize's scaled bytes); the int argument comes only with the fixed '%d Byte(s)' formats. So %c never sees an int, and this branch is never taken."
+
+[[survivor]]
+where = "humanize/printf.go:156"
+change = "'>' -> '>='"
+class = "unreachable"
+why = "percentFormat gets a user format only with a float argument (intword's chopped and rounded values, naturalsize's scaled bytes); the int argument comes only with the fixed '%d Byte(s)' formats. So %c never sees an int, and this branch is never taken."
+
+[[survivor]]
+where = "humanize/printf.go:161"
+change = "'!=' -> '=='"
+class = "unreachable"
+why = "percentFormat gets a user format only with a float argument (intword's chopped and rounded values, naturalsize's scaled bytes); the int argument comes only with the fixed '%d Byte(s)' formats. So %c never sees a str, and this branch is never taken."
+
+[[survivor]]
+where = "humanize/printf.go:161"
+change = "'1' -> '2'"
+class = "unreachable"
+why = "percentFormat gets a user format only with a float argument (intword's chopped and rounded values, naturalsize's scaled bytes); the int argument comes only with the fixed '%d Byte(s)' formats. So %c never sees a str, and this branch is never taken."
+
+[[survivor]]
+where = "humanize/printf.go:161"
+change = "'1' -> '0'"
+class = "unreachable"
+why = "percentFormat gets a user format only with a float argument (intword's chopped and rounded values, naturalsize's scaled bytes); the int argument comes only with the fixed '%d Byte(s)' formats. So %c never sees a str, and this branch is never taken."
+
+[[survivor]]
+where = "humanize/printf.go:169"
+change = "'-' -> '+'"
+class = "equivalent"
+why = "Only the index in the ValueError message changes; the tapes compare the exception type."
+
+[[survivor]]
+where = "humanize/printf.go:169"
+change = "'1' -> '2'"
+class = "equivalent"
+why = "Only the index in the ValueError message changes; the tapes compare the exception type."
+
+[[survivor]]
+where = "humanize/printf.go:169"
+change = "'1' -> '0'"
+class = "equivalent"
+why = "Only the index in the ValueError message changes; the tapes compare the exception type."
+
+[[survivor]]
+where = "humanize/printf.go:190"
+change = "'==' -> '!='"
+class = "equivalent"
+why = "Both branches raise TypeError; only the message differs."
+
+[[survivor]]
+where = "humanize/printf.go:190"
+change = "'||' -> '&&'"
+class = "equivalent"
+why = "Both branches raise TypeError; only the message differs."
+
+[[survivor]]
+where = "humanize/printf.go:198"
+change = "'8' -> '9'"
+class = "unreachable"
+why = "percentFormat gets a user format only with a float argument (intword's chopped and rounded values, naturalsize's scaled bytes); the int argument comes only with the fixed '%d Byte(s)' formats. A float with %o raises TypeError before the base is used, so base 8 is never used."
+
+[[survivor]]
+where = "humanize/printf.go:198"
+change = "'8' -> '7'"
+class = "unreachable"
+why = "percentFormat gets a user format only with a float argument (intword's chopped and rounded values, naturalsize's scaled bytes); the int argument comes only with the fixed '%d Byte(s)' formats. A float with %o raises TypeError before the base is used, so base 8 is never used."
+
+[[survivor]]
+where = "humanize/printf.go:200"
+change = "'16' -> '17'"
+class = "unreachable"
+why = "percentFormat gets a user format only with a float argument (intword's chopped and rounded values, naturalsize's scaled bytes); the int argument comes only with the fixed '%d Byte(s)' formats. A float with %x or %X raises TypeError before the base is used, so base 16 is never used."
+
+[[survivor]]
+where = "humanize/printf.go:200"
+change = "'16' -> '15'"
+class = "unreachable"
+why = "percentFormat gets a user format only with a float argument (intword's chopped and rounded values, naturalsize's scaled bytes); the int argument comes only with the fixed '%d Byte(s)' formats. A float with %x or %X raises TypeError before the base is used, so base 16 is never used."
+
+[[survivor]]
+where = "humanize/printf.go:204"
+change = "'==' -> '!='"
+class = "equivalent"
+why = "Only base 10 is ever reached (see printf.go:198), and abs.Text(10) and intStr differ only above 4,300 digits, while a float converts to at most 309."
+
+[[survivor]]
+where = "humanize/printf.go:204"
+change = "'10' -> '11'"
+class = "equivalent"
+why = "Only base 10 is ever reached (see printf.go:198), and abs.Text(10) and intStr differ only above 4,300 digits, while a float converts to at most 309."
+
+[[survivor]]
+where = "humanize/printf.go:204"
+change = "'10' -> '9'"
+class = "equivalent"
+why = "Only base 10 is ever reached (see printf.go:198), and abs.Text(10) and intStr differ only above 4,300 digits, while a float converts to at most 309."
+
+[[survivor]]
+where = "humanize/printf.go:209"
+change = "'==' -> '!='"
+class = "equivalent"
+why = "Only decimal digits reach here (base 16 is unreachable), and upper-casing digits changes nothing."
+
+[[survivor]]
+where = "humanize/printf.go:212"
+change = "'>' -> '>='"
+class = "equivalent"
+why = "Padding with zero zeros changes nothing."
+
+[[survivor]]
+where = "humanize/printf.go:216"
+change = "'!=' -> '=='"
+class = "equivalent"
+why = "Only the o, x and X cases add a prefix, and they are never reached (see printf.go:198); for d, i and u the switch does nothing either way."
+
+[[survivor]]
+where = "humanize/printf.go:216"
+change = "'0' -> '1'"
+class = "equivalent"
+why = "Only the o, x and X cases add a prefix, and they are never reached (see printf.go:198); for d, i and u the switch does nothing either way."
+
+[[survivor]]
+where = "humanize/printf.go:241"
+change = "'>' -> '>='"
+class = "equivalent"
+why = "A numeric body is never empty and a one-character body is a digit, so neither change alters which bodies start with a sign."
+
+[[survivor]]
+where = "humanize/printf.go:241"
+change = "'0' -> '1'"
+class = "equivalent"
+why = "A numeric body is never empty and a one-character body is a digit, so neither change alters which bodies start with a sign."
+
+[[survivor]]
+where = "humanize/printf.go:253"
+change = "'<' -> '<='"
+class = "equivalent"
+why = "Assigning length to width when they are equal changes nothing."
+
+[[survivor]]
+where = "humanize/printf.go:255"
+change = "'>' -> '>='"
+class = "equivalent"
+why = "Only decides whether checkLength(width) runs, which acts only above 2**30 characters; no tape holds such a result."
+
+[[survivor]]
+where = "humanize/printf.go:263"
+change = "'>' -> '>='"
+class = "equivalent"
+why = "When width equals length, decrementing it leaves width < length, and every later use pads only when width > length, so nothing is added either way."
+
+[[survivor]]
+where = "humanize/printf.go:268"
+change = "'!=' -> '=='"
+class = "equivalent"
+why = "The '#' prefix block is for o, x and X, which never reach printfOutput (a float with them raises TypeError first; see printf.go:198). ch is never x, X or o here, so the mutated condition is false as the original is."
+
+[[survivor]]
+where = "humanize/printf.go:268"
+change = "'0' -> '1'"
+class = "equivalent"
+why = "The '#' prefix block is for o, x and X, which never reach printfOutput (a float with them raises TypeError first; see printf.go:198). ch is never x, X or o here, so the mutated condition is false as the original is."
+
+[[survivor]]
+where = "humanize/printf.go:268"
+change = "'||' -> '&&'"
+class = "equivalent"
+why = "The '#' prefix block is for o, x and X, which never reach printfOutput (a float with them raises TypeError first; see printf.go:198). ch is never x, X or o here, so the mutated condition is false as the original is."
+
+[[survivor]]
+where = "humanize/printf.go:269"
+change = "'2' -> '3'"
+class = "unreachable"
+why = "The '#' prefix block is for o, x and X, which never reach printfOutput (a float with them raises TypeError first; see printf.go:198). So this line never runs (or prefixLen is 0)."
+
+[[survivor]]
+where = "humanize/printf.go:269"
+change = "'2' -> '1'"
+class = "unreachable"
+why = "The '#' prefix block is for o, x and X, which never reach printfOutput (a float with them raises TypeError first; see printf.go:198). So this line never runs (or prefixLen is 0)."
+
+[[survivor]]
+where = "humanize/printf.go:270"
+change = "'!=' -> '=='"
+class = "unreachable"
+why = "The '#' prefix block is for o, x and X, which never reach printfOutput (a float with them raises TypeError first; see printf.go:198). So this line never runs (or prefixLen is 0)."
+
+[[survivor]]
+where = "humanize/printf.go:271"
+change = "'2' -> '3'"
+class = "unreachable"
+why = "The '#' prefix block is for o, x and X, which never reach printfOutput (a float with them raises TypeError first; see printf.go:198). So this line never runs (or prefixLen is 0)."
+
+[[survivor]]
+where = "humanize/printf.go:271"
+change = "'2' -> '1'"
+class = "unreachable"
+why = "The '#' prefix block is for o, x and X, which never reach printfOutput (a float with them raises TypeError first; see printf.go:198). So this line never runs (or prefixLen is 0)."
+
+[[survivor]]
+where = "humanize/printf.go:273"
+change = "'2' -> '3'"
+class = "unreachable"
+why = "The '#' prefix block is for o, x and X, which never reach printfOutput (a float with them raises TypeError first; see printf.go:198). So this line never runs (or prefixLen is 0)."
+
+[[survivor]]
+where = "humanize/printf.go:273"
+change = "'2' -> '1'"
+class = "unreachable"
+why = "The '#' prefix block is for o, x and X, which never reach printfOutput (a float with them raises TypeError first; see printf.go:198). So this line never runs (or prefixLen is 0)."
+
+[[survivor]]
+where = "humanize/printf.go:274"
+change = "'<' -> '<='"
+class = "unreachable"
+why = "The '#' prefix block is for o, x and X, which never reach printfOutput (a float with them raises TypeError first; see printf.go:198). So this line never runs (or prefixLen is 0)."
+
+[[survivor]]
+where = "humanize/printf.go:274"
+change = "'0' -> '1'"
+class = "unreachable"
+why = "The '#' prefix block is for o, x and X, which never reach printfOutput (a float with them raises TypeError first; see printf.go:198). So this line never runs (or prefixLen is 0)."
+
+[[survivor]]
+where = "humanize/printf.go:275"
+change = "'0' -> '1'"
+class = "unreachable"
+why = "The '#' prefix block is for o, x and X, which never reach printfOutput (a float with them raises TypeError first; see printf.go:198). So this line never runs (or prefixLen is 0)."
+
+[[survivor]]
+where = "humanize/printf.go:277"
+change = "'2' -> '3'"
+class = "unreachable"
+why = "The '#' prefix block is for o, x and X, which never reach printfOutput (a float with them raises TypeError first; see printf.go:198). So this line never runs (or prefixLen is 0)."
+
+[[survivor]]
+where = "humanize/printf.go:277"
+change = "'2' -> '1'"
+class = "unreachable"
+why = "The '#' prefix block is for o, x and X, which never reach printfOutput (a float with them raises TypeError first; see printf.go:198). So this line never runs (or prefixLen is 0)."
+
+[[survivor]]
+where = "humanize/printf.go:279"
+change = "'>' -> '>='"
+class = "equivalent"
+why = "When width equals length the padding is empty."
+
+[[survivor]]
+where = "humanize/printf.go:287"
+change = "'0' -> '1'"
+class = "unreachable"
+why = "The '#' prefix block is for o, x and X, which never reach printfOutput (a float with them raises TypeError first; see printf.go:198). So this line never runs (or prefixLen is 0)."
+
+[[survivor]]
+where = "humanize/printf.go:288"
+change = "'2' -> '3'"
+class = "unreachable"
+why = "The '#' prefix block is for o, x and X, which never reach printfOutput (a float with them raises TypeError first; see printf.go:198). So this line never runs (or prefixLen is 0)."
+
+[[survivor]]
+where = "humanize/printf.go:288"
+change = "'2' -> '1'"
+class = "unreachable"
+why = "The '#' prefix block is for o, x and X, which never reach printfOutput (a float with them raises TypeError first; see printf.go:198). So this line never runs (or prefixLen is 0)."
+
+[[survivor]]
+where = "humanize/printf.go:292"
+change = "'>' -> '>='"
+class = "equivalent"
+why = "When width equals length the padding is empty."
+
+[[survivor]]
+where = "humanize/py.go:53"
+change = "'0' -> '1'"
+class = "equivalent"
+why = "Callers ignore the index when the second result is false."
+
+[[survivor]]
+where = "humanize/py.go:58"
+change = "'<' -> '<='"
+class = "equivalent"
+why = "pyIsSpace is called only from toASCIIDigits for r >= 127; at 0x80 the table and the ASCII test both say not a space."
+
+[[survivor]]
+where = "humanize/py.go:59"
+change = "'>=' -> '>'"
+class = "equivalent"
+why = "pyIsSpace is called only from toASCIIDigits, for characters from 127 up, so of this ASCII test only r = 127 is ever evaluated, which no change makes a space."
+
+[[survivor]]
+where = "humanize/py.go:59"
+change = "'<=' -> '<'"
+class = "equivalent"
+why = "pyIsSpace is called only from toASCIIDigits, for characters from 127 up, so of this ASCII test only r = 127 is ever evaluated, which no change makes a space."
+
+[[survivor]]
+where = "humanize/py.go:59"
+change = "'||' -> '&&'"
+class = "equivalent"
+why = "pyIsSpace is called only from toASCIIDigits, for characters from 127 up, so of this ASCII test only r = 127 is ever evaluated, which no change makes a space."
+
+[[survivor]]
+where = "humanize/py.go:77"
+change = "'<' -> '<='"
+class = "equivalent"
+why = "U+0080 is not a decimal digit, so the table gives -1 as the early return does."
+
+[[survivor]]
+where = "humanize/py.go:78"
+change = "'1' -> '2'"
+class = "equivalent"
+why = "Callers only test d < 0."
+
+[[survivor]]
+where = "humanize/py.go:83"
+change = "'1' -> '2'"
+class = "equivalent"
+why = "Callers only test d < 0."
+
+[[survivor]]
+where = "humanize/py.go:89"
+change = "'true' -> 'false'"
+class = "equivalent"
+why = "The slow path keeps characters below 127 as they are and turns DEL into '?'; both DEL and '?' are invalid in int() and float(), so the parse gives the same answer."
+
+[[survivor]]
+where = "humanize/py.go:90"
+change = "'0' -> '1'"
+class = "equivalent"
+why = "Strings from JSON are valid UTF-8: a non-ASCII character at byte 0 has a continuation byte (>= 0x80) at byte 1, so the scan still finds it."
+
+[[survivor]]
+where = "humanize/py.go:91"
+change = "'>=' -> '>'"
+class = "equivalent"
+why = "A 0x80 byte is a continuation byte, always after a lead byte of 0xc2 or more, which the scan finds first."
+
+[[survivor]]
+where = "humanize/py.go:102"
+change = "'<' -> '<='"
+class = "equivalent"
+why = "Only DEL (127) or '~' (126) move between the branches, becoming '?' or staying as they are; all of them are invalid in int() and float(), so the parse answers the same."
+
+[[survivor]]
+where = "humanize/py.go:102"
+change = "'127' -> '128'"
+class = "equivalent"
+why = "Only DEL (127) or '~' (126) move between the branches, becoming '?' or staying as they are; all of them are invalid in int() and float(), so the parse answers the same."
+
+[[survivor]]
+where = "humanize/py.go:102"
+change = "'127' -> '126'"
+class = "equivalent"
+why = "Only DEL (127) or '~' (126) move between the branches, becoming '?' or staying as they are; all of them are invalid in int() and float(), so the parse answers the same."
+
+[[survivor]]
+where = "humanize/py.go:122"
+change = "'>' -> '>='"
+class = "equivalent"
+why = "The fast path float64(int64) and big.Float's Float64 both round to nearest, ties to even, so moving the 2**53 bounds (or taking every int64) gives the same float."
+
+[[survivor]]
+where = "humanize/py.go:122"
+change = "'1' -> '2'"
+class = "equivalent"
+why = "The fast path float64(int64) and big.Float's Float64 both round to nearest, ties to even, so moving the 2**53 bounds (or taking every int64) gives the same float."
+
+[[survivor]]
+where = "humanize/py.go:122"
+change = "'1' -> '0'"
+class = "equivalent"
+why = "The fast path float64(int64) and big.Float's Float64 both round to nearest, ties to even, so moving the 2**53 bounds (or taking every int64) gives the same float."
+
+[[survivor]]
+where = "humanize/py.go:122"
+change = "'53' -> '54'"
+class = "equivalent"
+why = "The fast path float64(int64) and big.Float's Float64 both round to nearest, ties to even, so moving the 2**53 bounds (or taking every int64) gives the same float."
+
+[[survivor]]
+where = "humanize/py.go:122"
+change = "'53' -> '52'"
+class = "equivalent"
+why = "The fast path float64(int64) and big.Float's Float64 both round to nearest, ties to even, so moving the 2**53 bounds (or taking every int64) gives the same float."
+
+[[survivor]]
+where = "humanize/py.go:122"
+change = "'&&' -> '||'"
+class = "equivalent"
+why = "The fast path float64(int64) and big.Float's Float64 both round to nearest, ties to even, so moving the 2**53 bounds (or taking every int64) gives the same float."
+
+[[survivor]]
+where = "humanize/py.go:122"
+change = "'<' -> '<='"
+class = "equivalent"
+why = "The fast path float64(int64) and big.Float's Float64 both round to nearest, ties to even, so moving the 2**53 bounds (or taking every int64) gives the same float."
+
+[[survivor]]
+where = "humanize/py.go:153"
+change = "'0' -> '1'"
+class = "equivalent"
+why = "Dead code after raise(), which panics."
+
+[[survivor]]
+where = "humanize/py.go:164"
+change = "'0' -> '1'"
+class = "equivalent"
+why = "Dead code after raise(), which panics."
+
+[[survivor]]
+where = "humanize/py.go:179"
+change = "'false' -> 'true'"
+class = "equivalent"
+why = "On a misplaced underscore the mutant returns an empty string as valid; validFloatSyntax refuses the empty string, so float() still fails."
+
+[[survivor]]
+where = "humanize/py.go:184"
+change = "'false' -> 'true'"
+class = "equivalent"
+why = "On a misplaced underscore the mutant returns an empty string as valid; validFloatSyntax refuses the empty string, so float() still fails."
+
+[[survivor]]
+where = "humanize/py.go:190"
+change = "'false' -> 'true'"
+class = "equivalent"
+why = "On a trailing underscore the mutant returns an empty string as valid; validFloatSyntax refuses the empty string, so float() still fails."
+
+[[survivor]]
+where = "humanize/py.go:198"
+change = "'0' -> '1'"
+class = "equivalent"
+why = "The value is ignored when the second result is false."
+
+[[survivor]]
+where = "humanize/py.go:209"
+change = "'0' -> '1'"
+class = "equivalent"
+why = "The value is ignored when the second result is false."
+
+[[survivor]]
+where = "humanize/py.go:214"
+change = "'64' -> '65'"
+class = "equivalent"
+why = "strconv.ParseFloat treats every bitSize other than 32 as 64."
+
+[[survivor]]
+where = "humanize/py.go:214"
+change = "'64' -> '63'"
+class = "equivalent"
+why = "strconv.ParseFloat treats every bitSize other than 32 as 64."
+
+[[survivor]]
+where = "humanize/py.go:216"
+change = "'&&' -> '||'"
+class = "equivalent"
+why = "err is always a *strconv.NumError, so ok is true and the condition is the same; and after validFloatSyntax ParseFloat fails only with ErrRange."
+
+[[survivor]]
+where = "humanize/py.go:219"
+change = "'0' -> '1'"
+class = "unreachable"
+why = "validFloatSyntax admits only strings strconv.ParseFloat accepts, so ParseFloat never fails here except for range, handled above."
+
+[[survivor]]
+where = "humanize/py.go:219"
+change = "'false' -> 'true'"
+class = "unreachable"
+why = "validFloatSyntax admits only strings strconv.ParseFloat accepts, so ParseFloat never fails here except for range, handled above."
+
+[[survivor]]
+where = "humanize/py.go:235"
+change = "'0' -> '1'"
+class = "equivalent"
+why = "The mutant lets strings with no digits (such as '', '.', '+', 'e5') past the syntax check, but strconv.ParseFloat refuses every one of them, so float() still fails."
+
+[[survivor]]
+where = "humanize/py.go:255"
+change = "'0' -> '1'"
+class = "equivalent"
+why = "The mutant lets an exponent with no digits ('1e', '1e+') past the syntax check, but strconv.ParseFloat refuses it, so float() still fails."
+
+[[survivor]]
+where = "humanize/py.go:261"
+change = "'false' -> 'true'"
+class = "equivalent"
+why = "The mutant lets an exponent with no digits past the syntax check, but strconv.ParseFloat refuses it, so float() still fails."
+
+[[survivor]]
+where = "humanize/py.go:280"
+change = "'false' -> 'true'"
+class = "equivalent"
+why = "parseIntString runs only on strings float() has accepted (toIntOrStr and intcomma call float() first), and float() accepts an underscore only between two digits; so every '_' seen here has a digit before and after it and is not last, and none of these checks can come out differently. "
+
+[[survivor]]
+where = "humanize/py.go:289"
+change = "'||' -> '&&'"
+class = "equivalent"
+why = "parseIntString runs only on strings float() has accepted (toIntOrStr and intcomma call float() first), and float() accepts an underscore only between two digits; so every '_' seen here has a digit before and after it and is not last, and none of these checks can come out differently. (The '1' -> '0' at column 58 is killed by the tapes; columns 23 and 42 only test i < len or the '_' itself against '0'.)"
+
+[[survivor]]
+where = "humanize/py.go:289"
+change = "'+' -> '-'"
+class = "equivalent"
+why = "parseIntString runs only on strings float() has accepted (toIntOrStr and intcomma call float() first), and float() accepts an underscore only between two digits; so every '_' seen here has a digit before and after it and is not last, and none of these checks can come out differently. (The '1' -> '0' at column 58 is killed by the tapes; columns 23 and 42 only test i < len or the '_' itself against '0'.)"
+
+[[survivor]]
+where = "humanize/py.go:289"
+change = "'1' -> '0'"
+class = "equivalent"
+why = "parseIntString runs only on strings float() has accepted (toIntOrStr and intcomma call float() first), and float() accepts an underscore only between two digits; so every '_' seen here has a digit before and after it and is not last, and none of these checks can come out differently. (The '1' -> '0' at column 58 is killed by the tapes; columns 23 and 42 only test i < len or the '_' itself against '0'.)"
+
+[[survivor]]
+where = "humanize/py.go:289"
+change = "'>=' -> '>'"
+class = "equivalent"
+why = "parseIntString runs only on strings float() has accepted (toIntOrStr and intcomma call float() first), and float() accepts an underscore only between two digits; so every '_' seen here has a digit before and after it and is not last, and none of these checks can come out differently. (The '1' -> '0' at column 58 is killed by the tapes; columns 23 and 42 only test i < len or the '_' itself against '0'.)"
+
+[[survivor]]
+where = "humanize/py.go:290"
+change = "'false' -> 'true'"
+class = "equivalent"
+why = "parseIntString runs only on strings float() has accepted (toIntOrStr and intcomma call float() first), and float() accepts an underscore only between two digits; so every '_' seen here has a digit before and after it and is not last, and none of these checks can come out differently. "
+
+[[survivor]]
+where = "humanize/py.go:292"
+change = "'false' -> 'true'"
+class = "equivalent"
+why = "parseIntString runs only on strings float() has accepted (toIntOrStr and intcomma call float() first), and float() accepts an underscore only between two digits; so every '_' seen here has a digit before and after it and is not last, and none of these checks can come out differently. "
+
+[[survivor]]
+where = "humanize/py.go:324"
+change = "'>' -> '>='"
+class = "equivalent"
+why = "int64(f) is exact for every float below 2**63 in absolute value, and the slow path (Trunc, then big.Float.Int) is exact for all, so moving the fast-path bounds anywhere up to 2**63 gives the same int."
+
+[[survivor]]
+where = "humanize/py.go:324"
+change = "'1' -> '2'"
+class = "equivalent"
+why = "int64(f) is exact for every float below 2**63 in absolute value, and the slow path (Trunc, then big.Float.Int) is exact for all, so moving the fast-path bounds anywhere up to 2**63 gives the same int."
+
+[[survivor]]
+where = "humanize/py.go:324"
+change = "'1' -> '0'"
+class = "equivalent"
+why = "int64(f) is exact for every float below 2**63 in absolute value, and the slow path (Trunc, then big.Float.Int) is exact for all, so moving the fast-path bounds anywhere up to 2**63 gives the same int."
+
+[[survivor]]
+where = "humanize/py.go:324"
+change = "'62' -> '63'"
+class = "equivalent"
+why = "int64(f) is exact for every float below 2**63 in absolute value, and the slow path (Trunc, then big.Float.Int) is exact for all, so moving the fast-path bounds anywhere up to 2**63 gives the same int."
+
+[[survivor]]
+where = "humanize/py.go:324"
+change = "'62' -> '61'"
+class = "equivalent"
+why = "int64(f) is exact for every float below 2**63 in absolute value, and the slow path (Trunc, then big.Float.Int) is exact for all, so moving the fast-path bounds anywhere up to 2**63 gives the same int."
+
+[[survivor]]
+where = "humanize/py.go:324"
+change = "'<' -> '<='"
+class = "equivalent"
+why = "int64(f) is exact for every float below 2**63 in absolute value, and the slow path (Trunc, then big.Float.Int) is exact for all, so moving the fast-path bounds anywhere up to 2**63 gives the same int."
+
+[[survivor]]
+where = "humanize/py.go:380"
+change = "'true' -> 'false'"
+class = "unreachable"
+why = "Every Value is one of the types listed above, so the default return is never reached."
+
+[[survivor]]
+where = "humanize/py.go:391"
+change = "'<' -> '<='"
+class = "unreachable"
+why = "Differs only for an int of exactly 4,301 digits (or zero, which is int64 and returns above); no such int can be on a tape (the recorder's JSON encoder refuses ints over 4,300 digits) or arise in the port."
+
+[[survivor]]
+where = "humanize/py.go:391"
+change = "'0' -> '1'"
+class = "unreachable"
+why = "Differs only for an int of exactly 4,301 digits (or zero, which is int64 and returns above); no such int can be on a tape (the recorder's JSON encoder refuses ints over 4,300 digits) or arise in the port."
+
+[[survivor]]
+where = "humanize/py.go:402"
+change = "'0' -> '1'"
+class = "equivalent"
+why = "For 'r' formatFloatShort sets the precision to 0 itself."
+
+[[survivor]]
+where = "humanize/py.go:450"
+change = "'<' -> '<='"
+class = "equivalent"
+why = "pyASCII receives only repr() of numbers (clamp's value, a printf float), which is ASCII, so 0x80 never occurs."
+
+[[survivor]]
+where = "humanize/py.go:469"
+change = "'<=' -> '<'"
+class = "equivalent"
+why = "Only U+00FF moves to the \\u branch; repr() of a str prints U+00FF as it is (printable), and pyASCII sees only ASCII reprs of numbers, so it is never escaped."
+
+[[survivor]]
+where = "humanize/py.go:507"
+change = "'<' -> '<='"
+class = "equivalent"
+why = "0x7f is caught by the case above, so it never reaches this one."
+
+[[survivor]]
+where = "humanize/py.go:554"
+change = "'==' -> '!='"
+class = "equivalent"
+why = "With two equal floats the mutant returns 2 instead of 0; the only callers with two floats are less and greater (clamp), which test for -1 and 1, so neither result counts."
+
+[[survivor]]
+where = "humanize/py.go:557"
+change = "'2' -> '3'"
+class = "unreachable"
+why = "Needs two floats with one NaN; only clamp compares two floats, and both come from JSON, which carries no NaN."
+
+[[survivor]]
+where = "humanize/py.go:557"
+change = "'2' -> '1'"
+class = "unreachable"
+why = "Needs two floats with one NaN; only clamp compares two floats, and both come from JSON, which carries no NaN."
+
+[[survivor]]
+where = "humanize/py.go:561"
+change = "'2' -> '3'"
+class = "equivalent"
+why = "Callers pass a float from JSON (always finite) or an int as b, and a only a float from JSON or intword's rounded value; a NaN a here comes only from intword (a format such as 'nan%.0s'), whose caller tests == 0, which 1, 2 and 3 all fail."
+
+[[survivor]]
+where = "humanize/py.go:561"
+change = "'2' -> '1'"
+class = "equivalent"
+why = "Callers pass a float from JSON (always finite) or an int as b, and a only a float from JSON or intword's rounded value; a NaN a here comes only from intword (a format such as 'nan%.0s'), whose caller tests == 0, which 1, 2 and 3 all fail."
+
+[[survivor]]
+where = "humanize/py.go:563"
+change = "'>' -> '>='"
+class = "equivalent"
+why = "Callers pass a float from JSON (always finite) or an int as b, and a only a float from JSON or intword's rounded value; an infinite a comes only from intword, whose caller tests == 0; +1 and -1 both fail it."
+
+[[survivor]]
+where = "humanize/py.go:563"
+change = "'0' -> '1'"
+class = "equivalent"
+why = "Callers pass a float from JSON (always finite) or an int as b, and a only a float from JSON or intword's rounded value; an infinite a comes only from intword, whose caller tests == 0; +1 and -1 both fail it."
+
+[[survivor]]
+where = "humanize/py.go:564"
+change = "'1' -> '2'"
+class = "equivalent"
+why = "Callers pass a float from JSON (always finite) or an int as b, and a only a float from JSON or intword's rounded value; an infinite a comes only from intword, whose caller tests == 0; 1 and 2 both fail it."
+
+[[survivor]]
+where = "humanize/py.go:566"
+change = "'-' -> '+'"
+class = "equivalent"
+why = "Callers pass a float from JSON (always finite) or an int as b, and a only a float from JSON or intword's rounded value; an infinite a comes only from intword, whose caller tests == 0; -1, 1 and -2 all fail it."
+
+[[survivor]]
+where = "humanize/py.go:566"
+change = "'1' -> '2'"
+class = "equivalent"
+why = "Callers pass a float from JSON (always finite) or an int as b, and a only a float from JSON or intword's rounded value; an infinite a comes only from intword, whose caller tests == 0; -1, 1 and -2 all fail it."
+
+[[survivor]]
+where = "humanize/py.go:568"
+change = "'||' -> '&&'"
+class = "equivalent"
+why = "Callers pass a float from JSON (always finite) or an int as b, and a only a float from JSON or intword's rounded value; b is never NaN or infinite, so this test is false either way."
+
+[[survivor]]
+where = "humanize/py.go:568"
+change = "'0' -> '1'"
+class = "equivalent"
+why = "Callers pass a float from JSON (always finite) or an int as b, and a only a float from JSON or intword's rounded value; b is never NaN or infinite, so this test is false either way."
+
+[[survivor]]
+where = "humanize/py.go:570"
+change = "'2' -> '3'"
+class = "unreachable"
+why = "Callers pass a float from JSON (always finite) or an int as b, and a only a float from JSON or intword's rounded value; b is never NaN or infinite, so this branch never runs."
+
+[[survivor]]
+where = "humanize/py.go:570"
+change = "'2' -> '1'"
+class = "unreachable"
+why = "Callers pass a float from JSON (always finite) or an int as b, and a only a float from JSON or intword's rounded value; b is never NaN or infinite, so this branch never runs."
+
+[[survivor]]
+where = "humanize/py.go:572"
+change = "'>' -> '>='"
+class = "unreachable"
+why = "Callers pass a float from JSON (always finite) or an int as b, and a only a float from JSON or intword's rounded value; b is never NaN or infinite, so this branch never runs."
+
+[[survivor]]
+where = "humanize/py.go:572"
+change = "'0' -> '1'"
+class = "unreachable"
+why = "Callers pass a float from JSON (always finite) or an int as b, and a only a float from JSON or intword's rounded value; b is never NaN or infinite, so this branch never runs."
+
+[[survivor]]
+where = "humanize/py.go:573"
+change = "'-' -> '+'"
+class = "unreachable"
+why = "Callers pass a float from JSON (always finite) or an int as b, and a only a float from JSON or intword's rounded value; b is never NaN or infinite, so this branch never runs."
+
+[[survivor]]
+where = "humanize/py.go:573"
+change = "'1' -> '2'"
+class = "unreachable"
+why = "Callers pass a float from JSON (always finite) or an int as b, and a only a float from JSON or intword's rounded value; b is never NaN or infinite, so this branch never runs."
+
+[[survivor]]
+where = "humanize/py.go:573"
+change = "'1' -> '0'"
+class = "unreachable"
+why = "Callers pass a float from JSON (always finite) or an int as b, and a only a float from JSON or intword's rounded value; b is never NaN or infinite, so this branch never runs."
+
+[[survivor]]
+where = "humanize/py.go:575"
+change = "'1' -> '2'"
+class = "unreachable"
+why = "Callers pass a float from JSON (always finite) or an int as b, and a only a float from JSON or intword's rounded value; b is never NaN or infinite, so this branch never runs."
+
+[[survivor]]
+where = "humanize/py.go:575"
+change = "'1' -> '0'"
+class = "unreachable"
+why = "Callers pass a float from JSON (always finite) or an int as b, and a only a float from JSON or intword's rounded value; b is never NaN or infinite, so this branch never runs."
+
+[[survivor]]
+where = "humanize/py.go:589"
+change = "'0' -> '1'"
+class = "equivalent"
+why = "intTrueDiv never overflows to -inf: intword divides a positive n below 2**1024 by at least 1000, and metric divides an int below 10**33 by a power of ten, so testing only +inf is the same."
+
+[[survivor]]
+where = "humanize/py.go:613"
+change = "'true' -> 'false'"
+class = "equivalent"
+why = "Only trueDiv reads the flag; for True it then divides float(True) = 1.0 by 1.0 (metric's bucket for a bool is 0), the same as the int division."
+
+[[survivor]]
+where = "humanize/py.go:615"
+change = "'true' -> 'false'"
+class = "equivalent"
+why = "Only trueDiv reads the flag; metric(False) has exponent 0 and divides 0.0 by 1.0, the same as the int division."
+
+[[survivor]]
+where = "humanize/py.go:631"
+change = "'<' -> '<='"
+class = "equivalent"
+why = "floorDiv is called only with b = 3 and when a % b != 0, so a != 0; for such a, a < 1 and a <= 0 equal a < 0, and for b = 3 all three tests are false."
+
+[[survivor]]
+where = "humanize/py.go:631"
+change = "'0' -> '1'"
+class = "equivalent"
+why = "floorDiv is called only with b = 3 and when a % b != 0, so a != 0; for such a, a < 1 and a <= 0 equal a < 0, and for b = 3 all three tests are false."
+
+[[survivor]]
+where = "humanize/py.go:639"
+change = "'0' -> '1'"
+class = "equivalent"
+why = "floorMod is called only with b = 3: m != 1 differs from m != 0 only for m in {0, 1}, where the sign test is false anyway; m < 1 and m <= 0 equal m < 0 for m != 0; and b < 1, b <= 0 are false like b < 0."
+
+[[survivor]]
+where = "humanize/py.go:639"
+change = "'<' -> '<='"
+class = "equivalent"
+why = "floorMod is called only with b = 3: m != 1 differs from m != 0 only for m in {0, 1}, where the sign test is false anyway; m < 1 and m <= 0 equal m < 0 for m != 0; and b < 1, b <= 0 are false like b < 0."
+
+[[survivor]]
+where = "humanize/strformat.go:23"
+change = "'48' -> '47'"
+class = "unreachable"
+why = "Differs only for lengths from 2**47 to 2**48, where the port answers unsupported; a tape call the port answers unsupported never matches on the unchanged port, so no tape can tell."
+
+[[survivor]]
+where = "humanize/strformat.go:26"
+change = "'>' -> '>='"
+class = "unreachable"
+why = "Moves the 2**30-character limit; a call near it needs a result of about 2**29 to 2**31 characters, which no tape can hold."
+
+[[survivor]]
+where = "humanize/strformat.go:26"
+change = "'1' -> '2'"
+class = "unreachable"
+why = "Moves the 2**30-character limit; a call near it needs a result of about 2**29 to 2**31 characters, which no tape can hold."
+
+[[survivor]]
+where = "humanize/strformat.go:26"
+change = "'30' -> '31'"
+class = "unreachable"
+why = "Moves the 2**30-character limit; a call near it needs a result of about 2**29 to 2**31 characters, which no tape can hold."
+
+[[survivor]]
+where = "humanize/strformat.go:26"
+change = "'30' -> '29'"
+class = "unreachable"
+why = "Moves the 2**30-character limit; a call near it needs a result of about 2**29 to 2**31 characters, which no tape can hold."
+
+[[survivor]]
+where = "humanize/strformat.go:86"
+change = "'>=' -> '>'"
+class = "equivalent"
+why = "With '{' at the end the mutant falls into the loop, which raises ValueError ('expected }') at once, as the original raises ValueError here."
+
+[[survivor]]
+where = "humanize/strformat.go:117"
+change = "'>=' -> '>'"
+class = "equivalent"
+why = "With '!' at the end the next check (i >= n after i++) raises ValueError, as the original does here."
+
+[[survivor]]
+where = "humanize/strformat.go:157"
+change = "'false' -> 'true'"
+class = "equivalent"
+why = "A field name holding '[' always raises at the '[' in fieldAccess (TypeError: numbers are not subscriptable, or ValueError for an empty key) before the rest is read, so where the name ends after ']' changes nothing."
+
+[[survivor]]
+where = "humanize/strformat.go:168"
+change = "'+' -> '-'"
+class = "unreachable"
+why = "fieldEnd has already refused a '!' with no conversion character after it, so k+1 < len(field) always holds here."
+
+[[survivor]]
+where = "humanize/strformat.go:168"
+change = "'1' -> '0'"
+class = "unreachable"
+why = "fieldEnd has already refused a '!' with no conversion character after it, so k+1 < len(field) always holds here."
+
+[[survivor]]
+where = "humanize/strformat.go:168"
+change = "'>=' -> '>'"
+class = "unreachable"
+why = "fieldEnd has already refused a '!' with no conversion character after it, so k+1 < len(field) always holds here."
+
+[[survivor]]
+where = "humanize/strformat.go:172"
+change = "'2' -> '3'"
+class = "equivalent"
+why = "When k+2 is the last index the character there is ':' (fieldEnd checked it) and field[k+3:] is empty, the spec both versions end with."
+
+[[survivor]]
+where = "humanize/strformat.go:238"
+change = "'0' -> '1'"
+class = "equivalent"
+why = "The number is ignored when the second result is false."
+
+[[survivor]]
+where = "humanize/strformat.go:266"
+change = "'<' -> '<='"
+class = "equivalent"
+why = "rest starts with '[', so a ']' is found at index 1 or later, never 0."
+
+[[survivor]]
+where = "humanize/strformat.go:266"
+change = "'0' -> '1'"
+class = "equivalent"
+why = "rest starts with '[', so a ']' is found at index 1 or later, never 0."

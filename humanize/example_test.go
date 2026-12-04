@@ -3,7 +3,7 @@ package humanize_test
 import (
 	"fmt"
 
-	"github.com/Pushkal-Gupta/shapeshift-humanize-go/humanize"
+	"github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize"
 )
 
 // The examples in the README's "Use it" section, checked by `go test`.

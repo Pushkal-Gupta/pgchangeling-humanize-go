@@ -158,6 +158,9 @@ func intword(value, format Value) string {
 	ord--
 	power := powers[ord]
 	chopped := intTrueDiv(n, power)
+	if isNumber(format) {
+		return intwordNumberFormat(pyFloat(format), chopped)
+	}
 	fmtStr := formatOperand(format)
 	rounded := pyFloat(percentFormat(fmtStr, chopped))
 	if !largest {
@@ -172,15 +175,34 @@ func intword(value, format Value) string {
 	return neg + number + " " + humanPowers[ord]
 }
 
+// intwordNumberFormat follows intword with a number as its format. `format % chopped` is
+// Python's float modulo, so rounded_value is a float, and the second `format %
+// rounded_value` either divides by zero or gives a float, which has no .replace. The carry
+// to the next power and math.ceil between them only turn one nonzero float into another,
+// so whether the remainder is zero is all that decides the exception.
+func intwordNumberFormat(f, chopped float64) string {
+	rounded := floatMod(f, chopped)
+	floatMod(f, rounded)
+	raise("AttributeError", "'float' object has no attribute 'replace'")
+	return ""
+}
+
+// floatMod is Python's float x % y as far as these callers need it: ZeroDivisionError
+// for y == 0, and zero exactly when fmod is zero (Python moves a nonzero remainder to the
+// sign of y, which never makes it zero).
+func floatMod(x, y float64) float64 {
+	if y == 0 {
+		raise("ZeroDivisionError", "float modulo")
+	}
+	return math.Mod(x, y)
+}
+
 // formatOperand is the left side of `format % x` in intword. A number there is Python's
 // float modulo, whose float result later has no .replace (AttributeError); anything
 // else that is not a str cannot take % at all (TypeError).
 func formatOperand(format Value) string {
 	s, ok := format.(string)
 	if !ok {
-		if isNumber(format) {
-			unsupported("a number as intword's format")
-		}
 		raise("TypeError", "unsupported operand type(s) for %%: '%s' and 'float'", typeName(format))
 	}
 	return s
@@ -359,7 +381,7 @@ func metric(value, unit, precision Value) string {
 	oldBucket := floorDiv(exponent, 3) * 3
 	v := trueDiv(value, pyPow10(oldBucket))
 	digits := metricDigits(precision, exponent)
-	if exponent < 30 && pyRound(math.Abs(v), digits) >= math.Pow(10, float64(floorMod(exponent, 3)+1)) {
+	if exponent < 30 && pyRound(math.Abs(v), roundDigits(digits)) >= math.Pow(10, float64(floorMod(exponent, 3)+1)) {
 		exponent++
 		newBucket := floorDiv(exponent, 3) * 3
 		v = trueDiv(v, pyPow10(newBucket-oldBucket))
@@ -371,7 +393,7 @@ func metric(value, unit, precision Value) string {
 	} else if exponent < 0 {
 		ord = metricSmall[(-exponent-1)/3]
 	}
-	val := pyFormat(v, "."+strconv.Itoa(digits)+"f")
+	val := pyFormat(v, "."+strconv.Itoa(metricPrecision(digits))+"f")
 	space := " "
 	us, isStr := unit.(string)
 	if !(truthy(unit) || ord != "") || (isStr && (us == "°" || us == "′" || us == "″")) {
@@ -402,8 +424,9 @@ func sub1(p Value) Value {
 	return nil
 }
 
-// metricDigits is int(max(0, precision - exponent % 3 - 1)).
-func metricDigits(precision Value, exponent int) int {
+// metricDigits is int(max(0, precision - exponent % 3 - 1)), or -1 when that is above
+// 2**63-1 (Python keeps it as an int; only the format at the end refuses it).
+func metricDigits(precision Value, exponent int) int64 {
 	k := big.NewInt(int64(floorMod(exponent, 3) + 1))
 	switch x := precision.(type) {
 	case bool, *big.Int:
@@ -412,22 +435,46 @@ func metricDigits(precision Value, exponent int) int {
 		if d.Sign() < 0 {
 			return 0
 		}
-		if !d.IsInt64() || d.Int64() > 1<<30 {
-			unsupported("a precision too large to format")
+		if !d.IsInt64() {
+			return -1
 		}
-		return int(d.Int64())
+		return d.Int64()
 	case float64:
 		d := (x - float64(floorMod(exponent, 3))) - 1
 		if !(d > 0) { // max(0, d) keeps 0 unless d is greater, so NaN gives 0 too
 			return 0
 		}
-		if d > 1<<30 {
-			unsupported("a precision too large to format")
+		if d >= 9223372036854775808.0 {
+			return -1
 		}
-		return int(d)
+		return int64(d)
 	}
 	raise("TypeError", "unsupported operand type(s) for -: '%s' and 'int'", typeName(precision))
 	return 0
+}
+
+// metricPrecision is the digits as format(value, f".{digits}f") reads them: CPython
+// refuses more than 2**63-1 digits while parsing the spec and more than INT_MAX when it
+// formats a float. Between 2**30 and INT_MAX the answer is a string of gigabytes, which
+// the port does not build.
+func metricPrecision(digits int64) int {
+	switch {
+	case digits < 0:
+		raise("ValueError", "Too many decimal digits in format string")
+	case digits > math.MaxInt32:
+		raise("ValueError", "precision too big")
+	case digits > 1<<30:
+		unsupported("a precision too large to format")
+	}
+	return int(digits)
+}
+
+// roundDigits is the ndigits round() sees: any count above 330 leaves a float as it is.
+func roundDigits(d int64) int {
+	if d < 0 || d > 331 {
+		return 331
+	}
+	return int(d)
 }
 
 // pyRound is round(x, n) for a float x: correctly rounded through its decimal string.

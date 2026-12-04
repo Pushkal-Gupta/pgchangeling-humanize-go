@@ -1,0 +1,58 @@
+{"fn":"humanize:clamp","args":[0.00001],"kwargs":{"format":"~{:.2g}"},"result":"~1e-05","error":null,"state":null}
+{"fn":"humanize:clamp","args":[0.00001],"kwargs":{"format":"{:.3}"},"result":"1e-05","error":null,"state":null}
+{"fn":"humanize:clamp","args":[0.00001],"kwargs":{"format":"{:.3}","floor_token":"≤"},"result":"1e-05","error":null,"state":null}
+{"fn":"humanize:intcomma","args":[-633841978198909549406705026811313589],"kwargs":{},"result":"-633,841,978,198,909,549,406,705,026,811,313,589","error":null,"state":null}
+{"fn":"humanize:intcomma","args":["128,003,832"],"kwargs":{},"result":"128,003,832","error":null,"state":null}
+{"fn":"humanize:intcomma","args":[14],"kwargs":{},"result":"14","error":null,"state":null}
+{"fn":"humanize:intcomma","args":[226.33153848174788],"kwargs":{},"result":"226.33153848174788","error":null,"state":null}
+{"fn":"humanize:intcomma","args":[8.370048792573266e+32,null],"kwargs":{},"result":"8.370048792573266e+32","error":null,"state":null}
+{"fn":"humanize:clamp","args":[18.576],"kwargs":{"format":"{:*=#015.2%}}}","floor":59,"ceil":1},"result":"<*******5900.00%}","error":null,"state":null}
+{"fn":"humanize:clamp","args":[1.7976931348623157e+308],"kwargs":{"format":"{0:é^017,e}}}","floor":0.01,"ceil":1,"ceil_token":"over "},"result":"over éé1.000000e+00ééé}","error":null,"state":null}
+{"fn":"humanize:clamp","args":[2.603422362140884e+22],"kwargs":{"format":"{:é=05.8}","ceil":0.99,"floor_token":"≤","ceil_token":""},"result":"é0.99","error":null,"state":null}
+{"fn":"humanize:clamp","args":[true],"kwargs":{"format":"{{{:<}","floor":0.01,"ceil":0.99},"result":">{0.99","error":null,"state":null}
+{"fn":"humanize:clamp","args":[890.7664062469487],"kwargs":{"format":"<{:=}}}","floor":0,"ceil":1},"result":"><1}","error":null,"state":null}
+{"fn":"humanize:clamp","args":[-32],"kwargs":{"format":"x{:<}}}","floor":100,"ceil":88,"floor_token":"under "},"result":"under x100}","error":null,"state":null}
+{"fn":"humanize:clamp","args":[8.389458349566029e+17],"kwargs":{"format":"{:é=0_.8%}}}","floor":0,"floor_token":"under "},"result":"83_894_583_495_660_290_048.00000000%}","error":null,"state":null}
+{"fn":"humanize:clamp","args":[462.8598322289406],"kwargs":{"format":"{:^10_.2E}","floor_token":"≤"},"result":" 4.63E+02 ","error":null,"state":null}
+{"fn":"humanize:clamp","args":[0],"kwargs":{"format":"{:>#8_%}"},"result":"0.000000%","error":null,"state":null}
+{"fn":"humanize:clamp","args":[-25],"kwargs":{"format":"{:c}","floor":0,"ceil":1},"result":"<\u0000","error":null,"state":null}
+{"fn":"humanize:clamp","args":[-1e+25],"kwargs":{"format":"{:0=c}","floor":0,"ceil":0.99},"result":"<\u0000","error":null,"state":null}
+{"fn":"humanize:clamp","args":[-37],"kwargs":{"format":"<{:13c}","floor":0,"ceil":1,"floor_token":""},"result":"<            \u0000","error":null,"state":null}
+{"fn":"humanize:clamp","args":[55960333415823477],"kwargs":{"format":"<{:9c}}}","floor_token":""},"result":null,"error":"OverflowError","state":null}
+{"fn":"humanize:clamp","args":[9],"kwargs":{"format":"<{:3c} u","ceil":-80},"result":null,"error":"OverflowError","state":null}
+{"fn":"humanize:clamp","args":[63797431461782848973305236843861594011321319269816928848400],"kwargs":{"format":"{:18c}}}","ceil":-79,"floor_token":"under "},"result":null,"error":"OverflowError","state":null}
+{"fn":"humanize:clamp","args":[true],"kwargs":{"format":"{:c}","ceil_token":"≥"},"result":"\u0001","error":null,"state":null}
+{"fn":"humanize:clamp","args":[92],"kwargs":{"format":"x{:019c} u","floor":0},"result":"x000000000000000000\\ u","error":null,"state":null}
+{"fn":"humanize:metric","args":[1],"kwargs":{},"result":"1.00","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":["202.64795898532714"],"kwargs":{"gnu":false,"format":"%0.3f"},"result":"202 Bytes","error":null,"state":null}
+{"fn":"humanize:natural_list","args":[[24417112866556714027452457418,2.6447096010953164e-33,"4_٦9٦_٤٢","1٠00٠٠.٠10٠00٠٠0٠١","say \"hi\"","ten"]],"kwargs":{},"result":"24417112866556714027452457418, 2.6447096010953164e-33, 4_٦9٦_٤٢, 1٠00٠٠.٠10٠00٠٠0٠١, say \"hi\" and ten","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[9.9999999e+30,true],"kwargs":{"format":"% G!"},"result":" 7.88861! QiB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[5125],"kwargs":{"format":"% +a"},"result":"5.125 kB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[8.39980957167221e+153,false],"kwargs":{"gnu":false,"format":"%6g%%"},"result":"8.39981e+123% QB","error":null,"state":null}
+{"fn":"humanize:intword","args":[4072,"%.0f"],"kwargs":{},"result":"4 thousand","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[5059577366721834399,true],"kwargs":{"format":"%.0f"},"result":"4 EiB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[34637181515799463818131410506],"kwargs":{"format":"%.0f"},"result":"35 RB","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":[8.223213869223631e-38,true],"kwargs":{"gnu":false,"format":"%d"},"result":"0 Bytes","error":null,"state":null}
+{"fn":"humanize:natural_list","args":[["it's",[],"say \"hi\"","it's","--5"]],"kwargs":{},"result":"it's, [], say \"hi\", it's and --5","error":null,"state":null}
+{"fn":"humanize:ordinal","args":[15],"kwargs":{},"result":"15th","error":null,"state":null}
+{"fn":"humanize:fractional","args":["\n16045756340916377209047223588775600　"],"kwargs":{},"result":"16045756340916377678573675820875776","error":null,"state":null}
+{"fn":"humanize:intcomma","args":[" -999999999999999999999999998　",2],"kwargs":{},"result":"-1,000,000,000,000,000,013,287,555,072.00","error":null,"state":null}
+{"fn":"humanize:apnumber","args":[" -1627　"],"kwargs":{},"result":"-1627","error":null,"state":null}
+{"fn":"humanize:scientific","args":["\t75285089490058013490726123775829897982395197654679568498863655538155119136"],"kwargs":{},"result":"7.53 x 10⁷³","error":null,"state":null}
+{"fn":"humanize:fractional","args":["\t4469　"],"kwargs":{},"result":"4469","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":["\n-0.5"],"kwargs":{"gnu":true,"format":"%1.7x x"},"result":"0B","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":["\n-560.0767752339373 "],"kwargs":{},"result":"-560 Bytes","error":null,"state":null}
+{"fn":"humanize:apnumber","args":["3_528_67"],"kwargs":{},"result":"352867","error":null,"state":null}
+{"fn":"humanize:scientific","args":["3_1_23",-1],"kwargs":{},"result":null,"error":"ValueError","state":null}
+{"fn":"humanize:naturalsize","args":["5_802_20"],"kwargs":{"gnu":true},"result":"566.6K","error":null,"state":null}
+{"fn":"humanize:scientific","args":["-133_.09472847768916"],"kwargs":{},"result":"-133_.09472847768916","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":["76873_."],"kwargs":{},"result":null,"error":"ValueError","state":null}
+{"fn":"humanize:fractional","args":["87313_.0e-2"],"kwargs":{},"result":"87313_.0e-2","error":null,"state":null}
+{"fn":"humanize:intcomma","args":["236_5_40"],"kwargs":{},"result":"236,540","error":null,"state":null}
+{"fn":"humanize:ordinal","args":["70_8_8"],"kwargs":{},"result":"7088th","error":null,"state":null}
+{"fn":"humanize:naturalsize","args":["-inf"],"kwargs":{"format":"%d"},"result":null,"error":"OverflowError","state":null}
+{"fn":"humanize:natural_list","args":[["it's","it's",3800587,"it's","ten",[]]],"kwargs":{},"result":"it's, it's, 3800587, it's, ten and []","error":null,"state":null}
+{"fn":"humanize:ordinal","args":[578.8901537223121],"kwargs":{},"result":"578th","error":null,"state":null}
+{"fn":"humanize:metric","args":[1.0000001e-30],"kwargs":{},"result":"1.00 q","error":null,"state":null}
+{"fn":"humanize:metric","args":[-0.009631573645333166],"kwargs":{},"result":"-9.63 m","error":null,"state":null}
+{"fn":"humanize:metric","args":[9.02017379260782e-12],"kwargs":{"precision":3},"result":"9.02 p","error":null,"state":null}

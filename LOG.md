@@ -53,3 +53,62 @@ clean replay is evidence, not a guarantee.
   tape, none from the random tape.
 - The replay's headline rounds the match rate to one decimal place: with 2 of 4,000 calls
   differing it prints `100.0% of 4000 calls match`.
+
+## Proof kit and the move to a new module path (v0.2.0, 2026-12-03)
+
+The module path became `github.com/Pushkal-Gupta/pgchangeling-humanize-go`; the port's
+code did not change. Then:
+
+1. **Coverage while recording.** Each tape was recorded again with `--coverage` into a
+   scratch directory: the suite with `python -m pgchangeling ... --coverage` from a
+   checkout of tag 4.17.0, the others with the generators' new `--coverage` option. All
+   four re-recorded tapes were byte for byte the committed ones. Within `number.py`,
+   `filesize.py` and `lists.py`, the four tapes together run 208 of 210 lines and 80 of
+   82 branches.
+2. **Mutants.** `pgchangeling mutate` over `humanize/*.go` (not the tests or the
+   generated tables): 1,460 mutants, 1,033 killed, 356 survived, 9 timed out, 62
+   unviable, a score of 74.4%, in 26 min 47 s with `-j 12` on a busy machine. These are
+   the same counts as a run made earlier on the same tree.
+3. **Survivors.** A sample of 40 was read: 30 equivalent, 9 calls missing from the tapes,
+   1 needing an int too large for the recorder. One of the 9 was first read as
+   equivalent; the new calls killed it, which showed the reading wrong.
+4. **New edge calls.** 353 calls recorded from the original were added at the end of the
+   edge tape (`mutant_cases()` in `fuzz/edge_tape.py`): two-digit printf precisions,
+   strings at and around the 4,300-digit limit with leading zeros, strings `int()` refuses,
+   `repr()` of lists holding control characters and spaces, infinities and NaN as
+   strings, None as flags and units, `str.format` fields with indexes and conversions, and
+   formats that are not strings. The port matched all of them without a change. Mutants
+   again: 1,057 killed, 332 survived, a score of 76.1% (20 min 57 s).
+5. **Hashes.** `shadow/verification.json` records each tape's SHA-256 and counts;
+   `humanize/verification_test.go` fails `go test` when a tape no longer matches it, and
+   `./verify.sh` runs every check.
+
+## Release testing (v0.2.0, 2026-12-04)
+
+`qa/run.sh` runs the 24 techniques of `pgchangeling qa` against humanize 4.17.0 on Python
+3.12.3. The first full run failed only on mutation: 330 survivors had no classification.
+A machine restart then stopped the work partway through.
+
+1. **Survivors again, on the current tree.** The source had changed since the run that
+   listed the 330, so the line numbers no longer matched. An early-stopping mutation run
+   (every mutant, tapes smallest first, including `shadow/qa/hunt.jsonl` and
+   `shadow/qa/killers.jsonl`) gave 1,545 mutants: 1,172 killed, 306 survived, 61
+   unviable, 6 timed out. The port matched every call of both tapes (89,033 and 58).
+2. **A binary per survivor.** Each of the 306 was built once, so a candidate call could be
+   recorded on the original and replayed on all of them in seconds. Nine were killed this
+   way: `\v` and `\f` around a number string, `repr()` of U+FFFF, `metric()` of large ints
+   with 17 to 25 digits, a float precision that comes to one digit, and a format spec
+   nested three deep (`{0:{0:{0}}}`). Their calls are in `shadow/qa/survivors.jsonl`
+   (110 calls, `qa/survivor_tape.py`). The port matched all of them without a change.
+3. **The other 297 were read one by one** and classified in `qa/spec.toml` (267 entries,
+   by line and change): most are equivalent (bounds of exact fast paths, dead code after
+   a raise, two branches raising the same exception type), the rest unreachable from a
+   tape (printf's int and str branches, which only ever get a float; limits at 2\*\*30
+   characters, whose results no tape can hold; inputs JSON cannot carry). Three in
+   `limitDenominator` were also checked against `Fraction.limit_denominator` on 390,946
+   floats, with no difference.
+4. **Result.** `qa run --only regression,artifact,mutation -j 10`, then `qa check`: 1,545
+   mutants, 1,177 killed, 297 survived (all classified), 61 unviable, 10 timed out, a
+   score of 79.8%; regression and artifact 144,143 of 144,143 tape calls. The gate
+   passes all 24 techniques. The white-box coverage techniques were not run again and
+   still measure the tapes before `hunt.jsonl` (54,866 calls).
