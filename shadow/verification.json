@@ -40,6 +40,22 @@
       "seed": 7
     },
     {
+      "file": "shadow/kill.jsonl",
+      "role": "edge",
+      "sha256": "b649fbaf45b18d3d23c2cf627b26ff0e28e3780c62cac4e2c33fa5439319da54",
+      "calls": 183,
+      "matched": 183,
+      "origin": "python fuzz/kill_tape.py shadow/kill.jsonl: calls that kill mutants the four other tapes miss, each found by building the surviving mutant and replaying candidate calls recorded from the original: 64 calls from the release-testing tapes (shadow/qa/) recorded again, 100 str precisions for scientific() (int() on a str with no float() first), and 19 widths where CPython raises MemoryError by bytes per character, each checked to fail at once before recording"
+    },
+    {
+      "file": "shadow/oracle.jsonl",
+      "role": "edge",
+      "sha256": "1b0bdc42899fa56e4169abda691d9e3c99ab5cc1bd30b0f253303c3461f3044f",
+      "calls": 219,
+      "matched": 219,
+      "origin": "PYTHONPATH=qa/oracle:qa/work/orig python fuzz/oracle_tape.py shadow/oracle.jsonl: calls through the release-testing oracles in qa/oracle/ (special_float.py, big_int.py), recorded from the original: NaN and infinite floats as the value of every number function and as clamp()'s value, floor and ceil, and ints of 4,300, 4,301 and 5,000 digits formatted by clamp(), intcomma(), intword(), apnumber() and ordinal(). Package oracle answers the oracles' names. A second tape, shadow/slow/digest.jsonl (22 calls, fuzz/oracle_tape.py --digest, through qa/oracle/digest.py), holds answers of 2**29 characters to 2**30 as their length and SHA-256; it takes the port about three minutes, so the mutation run leaves it out and it was replayed on the mutants it is for one at a time (see mutation)."
+    },
+    {
       "file": "shadow/random.jsonl",
       "role": "random",
       "sha256": "2348032563c24c7f6a4ec9e565fa972f3ceb43ed9b577dfd80be3dbf39b1deb1",
@@ -123,19 +139,34 @@
     ]
   },
   "mutation": {
-    "tool": "pgchangeling mutate",
+    "mutated": "humanize/*.go except *_test.go and the generated humanize/unicode_tables.go; -j 4, timeout 30 s per answer, --artifact adapter (go build -trimpath -buildvcs=false); tapes shadow/*.jsonl",
+    "wall": "52 min on an Apple M5 Max shared with other jobs",
+    "history": [
+      "1,460 mutants before (edge tape of 18,505 calls): 1,033 killed, 356 survived, 62 unviable, 9 timed out, 74.4%",
+      "1,460 mutants with the 353 edge calls added: 1,057 killed, 332 survived, 62 unviable, 9 timed out, 76.1%",
+      "1,548 mutants with shadow/kill.jsonl and the MemoryError fix (2026-12-09): 1,189 killed, 275 survived, 69 unviable, 8 timed out, 7 equivalent by build output, 81.2%; reviewed 96.4%, with 45 survivors no tape could carry"
+    ],
+    "timeouts_judged": "All 7 timeouts count as detected: 6 hang on a tape call the original answers in a few microseconds (suite lines 16 and 133, random lines 42 and 199: format.go groupDigits loop and py.go inRanges search), and number.go floorDivBig '!=' -> '==' first gives a wrong answer on a tape call (suite line 147) and hangs later. The eighth of the previous run, printf.go '10' -> '9', is now killed outright.",
+    "survivors_judged": "Every one of the 290 survivors was reviewed and carries its reason: 239 equivalent (no call of the original can tell them apart); 33 detected by shadow/slow/digest.jsonl, each mutant built and replayed on it on its own (9 at the port's 2**30 limits on a result, a precision and a width; 24 in float()'s limit of 10**9 digits); 18 open, where an input exists but no tape the unchanged port passes can hold it: 10 move a limit above which the unchanged port answers unsupported (2**30 characters, or a precision of 2**31-1 where the original builds 2 GiB), 6 differ only where the original would fill terabytes before MemoryError, and 2 need an int argument of over 300 million digits. The 7 the tool found by identical build output were reviewed too and agree.",
+    "reviewed_score": 0.9858,
+    "reviewed_score_rule": "(killed + timeouts judged detected + survivors killed by shadow/slow/digest.jsonl on their own) / (mutants - unviable - equivalent by build output - survivors judged equivalent); open survivors stay in the denominator. Without the slow tape: 0.9598",
+    "tool": "changeling mutate",
     "driven_by": "tape replay only",
-    "mutants": 1460,
-    "killed": 1057,
-    "survived": 332,
-    "unviable": 62,
-    "timeout": 9,
-    "score": 0.761,
+    "mutants": 1585,
+    "killed": 1212,
+    "survived": 290,
+    "unviable": 69,
+    "timeout": 7,
+    "equivalent": 7,
+    "score": 0.8069,
+    "equivalence": "by identical build output",
     "by_tape": {
-      "shadow/edge.jsonl": 918,
-      "shadow/holdout.jsonl": 1008,
-      "shadow/random.jsonl": 948,
-      "shadow/suite.jsonl": 644
+      "shadow/edge.jsonl": 952,
+      "shadow/holdout.jsonl": 1040,
+      "shadow/kill.jsonl": 799,
+      "shadow/oracle.jsonl": 268,
+      "shadow/random.jsonl": 980,
+      "shadow/suite.jsonl": 662
     },
     "operators": [
       "arithmetic",
@@ -147,1378 +178,1456 @@
     ],
     "survivors": [
       {
-        "where": "humanize/call.go:19",
-        "change": "'true' -> 'false'"
-      },
-      {
         "where": "humanize/call.go:24",
         "change": "'1' -> '0'",
-        "why": "equivalent: passes the value as ordinal()'s gender, which has no effect in the English locale"
-      },
-      {
-        "where": "humanize/call.go:59",
-        "change": "'false' -> 'true'"
+        "why": "equivalent (same): ordinal() is handed the value as its gender; the English suffixes ignore gender, as humanize does in the default locale."
       },
       {
         "where": "humanize/call.go:89",
-        "change": "'>=' -> '>'"
+        "change": "'>=' -> '>'",
+        "why": "equivalent for every recorded call (harness): Differs only for a function name whose ':' is its first character; the recorder writes every call as 'humanize:<name>'."
       },
       {
         "where": "humanize/call.go:89",
         "change": "'0' -> '1'",
-        "why": "equivalent: only differs for a name with ':' as its first character; every recorded name has a module before the colon"
+        "why": "equivalent for every recorded call (harness): Differs only for a function name whose ':' is its first character; the recorder writes every call as 'humanize:<name>'."
       },
       {
         "where": "humanize/call.go:112",
-        "change": "'!=' -> '=='"
+        "change": "'!=' -> '=='",
+        "why": "equivalent for every recorded call (harness): The adapter always passes a kwargs object (the recorder writes one on every line), and normalize() leaves values decoded from JSON as they are, so skipping it changes nothing for a recorded call."
       },
       {
         "where": "humanize/call.go:157",
-        "change": "'!=' -> '=='"
+        "change": "'!=' -> '=='",
+        "why": "equivalent for every recorded call (harness): str1 serves only the typed Go functions (Ordinal, Intcomma, ...); the adapter calls Call directly. TestTypedAPI covers it in go test."
       },
       {
-        "where": "humanize/filesize.go:18",
-        "change": "'||' -> '&&'"
-      },
-      {
-        "where": "humanize/filesize.go:18",
-        "change": "'1' -> '2'"
-      },
-      {
-        "where": "humanize/filesize.go:18",
-        "change": "'1' -> '0'"
-      },
-      {
-        "where": "humanize/filesize.go:21",
-        "change": "'<=' -> '<'"
-      },
-      {
-        "where": "humanize/filesize.go:21",
-        "change": "'0' -> '1'",
-        "why": "equivalent: mLog is only called with a byte count of at least the base (1000 or 1024) and with the base, both above 1"
-      },
-      {
-        "where": "humanize/filesize.go:54",
-        "change": "'<' -> '<='"
-      },
-      {
-        "where": "humanize/filesize.go:78",
+        "where": "humanize/filesize.go:19",
         "change": "'||' -> '&&'",
-        "why": "equivalent: naturalsize's exponent is between 1 and the number of suffixes, so the index is always in range"
+        "why": "equivalent (domain): mLog gets abs(bytes) (at least the base, or NaN or +inf from the strings 'nan' and 'inf') or the base itself, never -inf; C log(NaN) is NaN and log(+inf) is +inf, so returning x early or calling log gives the same value."
       },
       {
-        "where": "humanize/filesize.go:78",
+        "where": "humanize/filesize.go:19",
+        "change": "'1' -> '0'",
+        "why": "equivalent (domain): mLog gets abs(bytes) (at least the base, or NaN or +inf from the strings 'nan' and 'inf') or the base itself, never -inf; C log(NaN) is NaN and log(+inf) is +inf, so returning x early or calling log gives the same value."
+      },
+      {
+        "where": "humanize/filesize.go:22",
+        "change": "'<=' -> '<'",
+        "why": "equivalent (domain): mLog gets abs(bytes) >= base (1000 or 1024), NaN or +inf, or the base itself, so x is never at or below 1."
+      },
+      {
+        "where": "humanize/filesize.go:22",
+        "change": "'0' -> '1'",
+        "why": "equivalent (domain): mLog gets abs(bytes) >= base (1000 or 1024), NaN or +inf, or the base itself, so x is never at or below 1."
+      },
+      {
+        "where": "humanize/filesize.go:55",
+        "change": "'<' -> '<='",
+        "why": "equivalent (same): When lg equals len(suffix), assigning it to lg changes nothing."
+      },
+      {
+        "where": "humanize/filesize.go:86",
+        "change": "'||' -> '&&'",
+        "why": "equivalent (domain): exp is between 1 and len(suffix): abs >= base gives log(abs)/log(base) >= 1 (log is monotonic and the division is correctly rounded), min() caps it, and the carry adds one only below len(suffix). So exp-1 is always a valid index and the IndexError branch never runs."
+      },
+      {
+        "where": "humanize/filesize.go:86",
         "change": "'>=' -> '>'",
-        "why": "equivalent: as above"
+        "why": "equivalent (domain): exp is between 1 and len(suffix): abs >= base gives log(abs)/log(base) >= 1 (log is monotonic and the division is correctly rounded), min() caps it, and the carry adds one only below len(suffix). So exp-1 is always a valid index and the IndexError branch never runs."
       },
       {
         "where": "humanize/format.go:38",
         "change": "'1' -> '2'",
-        "why": "equivalent: any negative precision asks strconv for the shortest digits"
+        "why": "equivalent (same): strconv.FormatFloat gives the shortest digits for any negative precision, so -2 is -1."
       },
       {
         "where": "humanize/format.go:45",
-        "change": "'1' -> '2'"
+        "change": "'1' -> '2'",
+        "why": "equivalent (same): The mantissa of an 'e' format holds one '.', so replacing up to two is replacing one."
       },
       {
         "where": "humanize/format.go:73",
-        "change": "'<' -> '<='"
+        "change": "'<' -> '<='",
+        "why": "equivalent (domain): x is +inf or -inf here (NaN returned above), never between -1 and 1, so x < 0, x <= 0 and x < 1 agree."
       },
       {
         "where": "humanize/format.go:73",
-        "change": "'0' -> '1'"
+        "change": "'0' -> '1'",
+        "why": "equivalent (domain): x is +inf or -inf here (NaN returned above), never between -1 and 1, so x < 0, x <= 0 and x < 1 agree."
       },
       {
         "where": "humanize/format.go:78",
-        "change": "'0' -> '1'"
+        "change": "'0' -> '1'",
+        "why": "equivalent (dead): Every code that reaches formatFloatShort (e, f, g, r, upper case lowered) sets mode in the switch below."
       },
       {
         "where": "humanize/format.go:91",
-        "change": "'0' -> '1'"
+        "change": "'0' -> '1'",
+        "why": "equivalent (same): dtoa treats every mode other than 2 and 3 as the shortest representation, so mode 1 is mode 0."
       },
       {
         "where": "humanize/format.go:92",
-        "change": "'0' -> '1'"
-      },
-      {
-        "where": "humanize/format.go:113",
-        "change": "'<=' -> '<'"
-      },
-      {
-        "where": "humanize/format.go:113",
-        "change": "'4' -> '5'"
+        "change": "'0' -> '1'",
+        "why": "equivalent (dead): For 'r' the precision is not read again: dtoa ignores it in shortest mode, and the 'g' limit and vEnd for 'r' use the digits only."
       },
       {
         "where": "humanize/format.go:124",
-        "change": "'0' -> '1'"
+        "change": "'0' -> '1'",
+        "why": "equivalent (dead): exp is read only when useExp is set, and then it is assigned first."
       },
       {
         "where": "humanize/format.go:130",
-        "change": "'0' -> '1'"
+        "change": "'0' -> '1'",
+        "why": "equivalent (same): With decpt == 1 the mutant sets vStart = decpt - 1 = 0, the value it already has."
       },
       {
         "where": "humanize/format.go:137",
-        "change": "'<' -> '<='"
+        "change": "'<' -> '<='",
+        "why": "equivalent (same): When vEnd equals decpt, assigning decpt to it changes nothing."
       },
       {
-        "where": "humanize/format.go:209",
-        "change": "'0' -> '1'"
+        "where": "humanize/format.go:228",
+        "change": "'1' -> '2'",
+        "why": "equivalent (same): The default width (-1) becomes -2 or 0: every use compares it with a length of at least 1 or subtracts it into padding applied only when positive, and the zero-fill minimum width it sets is <= 0 either way, so all three mean no width."
       },
       {
-        "where": "humanize/format.go:215",
-        "change": "'>' -> '>='"
-      },
-      {
-        "where": "humanize/format.go:215",
-        "change": "'10' -> '11'"
-      },
-      {
-        "where": "humanize/format.go:215",
-        "change": "'10' -> '9'"
-      },
-      {
-        "where": "humanize/format.go:227",
-        "change": "'1' -> '2'"
-      },
-      {
-        "where": "humanize/format.go:227",
+        "where": "humanize/format.go:228",
         "change": "'1' -> '0'",
-        "why": "equivalent: a missing width of 0 instead of -1: both are below every text length, so no padding either way"
+        "why": "equivalent (same): The default width (-1) becomes -2 or 0: every use compares it with a length of at least 1 or subtracts it into padding applied only when positive, and the zero-fill minimum width it sets is <= 0 either way, so all three mean no width."
       },
       {
-        "where": "humanize/format.go:230",
-        "change": "'-' -> '+'"
+        "where": "humanize/format.go:233",
+        "change": "'true' -> 'false'",
+        "why": "equivalent (dead): alignSet is read only in the '0' branch, which needs fillSet false; on this path fillSet is true."
       },
       {
-        "where": "humanize/format.go:232",
-        "change": "'true' -> 'false'"
+        "where": "humanize/format.go:235",
+        "change": "'1' -> '0'",
+        "why": "equivalent (domain): pos is 0 here and parseSpec never gets an empty spec (pyFormat returns first for ''), so len(rs) >= 1 holds and both changes keep the test."
       },
       {
-        "where": "humanize/format.go:234",
-        "change": "'-' -> '+'"
+        "where": "humanize/format.go:260",
+        "change": "'>' -> '>='",
+        "why": "equivalent (same): With no width digits the width becomes 0 instead of -1, which, like the default, means no width (see the default width)."
       },
       {
-        "where": "humanize/format.go:234",
-        "change": "'>=' -> '>'"
+        "where": "humanize/format.go:274",
+        "change": "'==' -> '!='",
+        "why": "equivalent (message): Every spec where the mutant raises or stops raising here is refused later with ValueError anyway (a ',' left over is an invalid type or a 'Cannot specify' error); only the message differs."
       },
       {
-        "where": "humanize/format.go:234",
-        "change": "'1' -> '2'"
+        "where": "humanize/format.go:301",
+        "change": "'>' -> '>='",
+        "why": "equivalent (message): Both branches raise ValueError; the condition only chooses how the type character is written in the message."
       },
       {
-        "where": "humanize/format.go:234",
-        "change": "'1' -> '0'"
+        "where": "humanize/format.go:301",
+        "change": "'32' -> '33'",
+        "why": "equivalent (message): Both branches raise ValueError; the condition only chooses how the type character is written in the message."
       },
       {
-        "where": "humanize/format.go:259",
-        "change": "'>' -> '>='"
+        "where": "humanize/format.go:301",
+        "change": "'32' -> '31'",
+        "why": "equivalent (message): Both branches raise ValueError; the condition only chooses how the type character is written in the message."
       },
       {
-        "where": "humanize/format.go:273",
-        "change": "'==' -> '!='"
+        "where": "humanize/format.go:301",
+        "change": "'&&' -> '||'",
+        "why": "equivalent (message): Both branches raise ValueError; the condition only chooses how the type character is written in the message."
       },
       {
-        "where": "humanize/format.go:284",
-        "change": "'1' -> '2'"
+        "where": "humanize/format.go:301",
+        "change": "'<' -> '<='",
+        "why": "equivalent (message): Both branches raise ValueError; the condition only chooses how the type character is written in the message."
       },
       {
-        "where": "humanize/format.go:300",
-        "change": "'>' -> '>='"
+        "where": "humanize/format.go:301",
+        "change": "'128' -> '129'",
+        "why": "equivalent (message): Both branches raise ValueError; the condition only chooses how the type character is written in the message."
       },
       {
-        "where": "humanize/format.go:300",
-        "change": "'32' -> '33'"
-      },
-      {
-        "where": "humanize/format.go:300",
-        "change": "'32' -> '31'"
-      },
-      {
-        "where": "humanize/format.go:300",
-        "change": "'&&' -> '||'"
-      },
-      {
-        "where": "humanize/format.go:300",
-        "change": "'<' -> '<='"
-      },
-      {
-        "where": "humanize/format.go:300",
-        "change": "'128' -> '129'"
-      },
-      {
-        "where": "humanize/format.go:300",
+        "where": "humanize/format.go:301",
         "change": "'128' -> '127'",
-        "why": "equivalent: changes only the message of the ValueError for type DEL; the replay compares exception types"
+        "why": "equivalent (message): Both branches raise ValueError; the condition only chooses how the type character is written in the message."
       },
       {
-        "where": "humanize/format.go:330",
-        "change": "'0' -> '1'"
-      },
-      {
-        "where": "humanize/format.go:344",
-        "change": "'1' -> '0'"
-      },
-      {
-        "where": "humanize/format.go:357",
-        "change": "'0' -> '1'"
-      },
-      {
-        "where": "humanize/format.go:392",
+        "where": "humanize/format.go:331",
         "change": "'0' -> '1'",
-        "why": "equivalent: zero padding to width 1 adds nothing: the digit string is never empty there"
+        "why": "equivalent (same): group is 0, 3 or 4, so group > 1 is group > 0."
       },
       {
-        "where": "humanize/format.go:402",
-        "change": "'>' -> '>='"
+        "where": "humanize/format.go:345",
+        "change": "'1' -> '0'",
+        "why": "equivalent (domain): This path runs only with group 0 and non-empty digits (groupDigits is called only then), so remaining >= 1 decides the max either way."
       },
       {
-        "where": "humanize/format.go:448",
-        "change": "'<' -> '<='"
+        "where": "humanize/format.go:358",
+        "change": "'0' -> '1'",
+        "why": "equivalent (same): With no grouping the mutant groups one digit at a time with an empty separator; the zero padding to minWidth and the digits come out the same (each chunk is one character, the break needs the same remaining and minWidth)."
       },
       {
-        "where": "humanize/format.go:448",
-        "change": "'0' -> '1'"
+        "where": "humanize/format.go:393",
+        "change": "'>' -> '>='",
+        "why": "open (huge-arg): Decides whether checkLength(width) runs when the width is at most the number's own text, which differs only for a number of more than 2**30 digits. The port refuses a precision that large, so it needs an int of more than 2**30 binary, octal or hex digits: a decimal argument of over 300 million digits on one tape line."
       },
       {
-        "where": "humanize/format.go:448",
-        "change": "'||' -> '&&'"
+        "where": "humanize/format.go:393",
+        "change": "'+' -> '-'",
+        "why": "open (huge-arg): Decides whether checkLength(width) runs when the width is at most the number's own text, which differs only for a number of more than 2**30 digits. The port refuses a precision that large, so it needs an int of more than 2**30 binary, octal or hex digits: a decimal argument of over 300 million digits on one tape line."
       },
       {
-        "where": "humanize/format.go:448",
-        "change": "'>' -> '>='"
+        "where": "humanize/format.go:396",
+        "change": "'0' -> '1'",
+        "why": "equivalent (domain): minWidth 1 instead of 0 when not zero-padding: digits are never empty here and the first chunk takes at least one character, so the loop ends at the same place."
       },
       {
-        "where": "humanize/format.go:451",
-        "change": "'0' -> '1'"
+        "where": "humanize/format.go:406",
+        "change": "'>' -> '>='",
+        "why": "equivalent (same): With padding 0 every pad is 0, as when the switch is skipped."
       },
       {
-        "where": "humanize/format.go:451",
-        "change": "'false' -> 'true'"
+        "where": "humanize/format.go:455",
+        "change": "'0' -> '1'",
+        "why": "equivalent (domain): For 'c' a sign in the spec has already raised, so the sign character (0 or 1) is never written; a thousands separator with 'c' has already raised, so the locale flag has no grouping to turn off."
       },
       {
-        "where": "humanize/format.go:469",
-        "change": "'10' -> '11'",
-        "why": "unrecordable: base 10 then skips intStr's 4,300-digit check; only an int argument of more than 4,300 digits reaches it, and the recorder cannot write one"
+        "where": "humanize/format.go:455",
+        "change": "'false' -> 'true'",
+        "why": "equivalent (domain): For 'c' a sign in the spec has already raised, so the sign character (0 or 1) is never written; a thousands separator with 'c' has already raised, so the locale flag has no grouping to turn off."
       },
       {
-        "where": "humanize/format.go:469",
-        "change": "'10' -> '9'"
+        "where": "humanize/format.go:496",
+        "change": "'0' -> '1'",
+        "why": "equivalent (dead): With no type the code becomes 'r', and the 'r' path sets its own precision."
       },
       {
-        "where": "humanize/format.go:492",
-        "change": "'0' -> '1'"
+        "where": "humanize/format.go:507",
+        "change": "'>' -> '>='",
+        "why": "open (port-limit): Differs only for a precision of exactly 2**31-1: the mutant raises ValueError, the original builds a 2 GiB string, and the unchanged port answers unsupported (above 2**30)."
       },
       {
-        "where": "humanize/format.go:546",
-        "change": "'>' -> '>='"
+        "where": "humanize/format.go:512",
+        "change": "'>' -> '>='",
+        "why": "detected (slow): call 1 of shadow/slow/digest.jsonl gives a different answer, as replayed on this mutant on its own."
       },
       {
-        "where": "humanize/format.go:552",
-        "change": "'>' -> '>='"
+        "where": "humanize/format.go:512",
+        "change": "'1' -> '2'",
+        "why": "open (port-limit): Moves the port's 2**30 precision limit up, so the mutant formats precisions the port refuses. Above 2**30 the unchanged port answers unsupported, which never matches, so no tape it passes can tell them apart; shadow/slow/digest.jsonl kills the mutants of this limit that move it down or to >=."
       },
       {
-        "where": "humanize/format.go:599",
-        "change": "'==' -> '!='"
+        "where": "humanize/format.go:512",
+        "change": "'30' -> '31'",
+        "why": "open (port-limit): Moves the port's 2**30 precision limit up, so the mutant formats precisions the port refuses. Above 2**30 the unchanged port answers unsupported, which never matches, so no tape it passes can tell them apart; shadow/slow/digest.jsonl kills the mutants of this limit that move it down or to >=."
+      },
+      {
+        "where": "humanize/format.go:512",
+        "change": "'30' -> '29'",
+        "why": "detected (slow): call 1 of shadow/slow/digest.jsonl gives a different answer, as replayed on this mutant on its own."
+      },
+      {
+        "where": "humanize/format.go:558",
+        "change": "'>' -> '>='",
+        "why": "equivalent (same): Truncating a string to its own length changes nothing."
+      },
+      {
+        "where": "humanize/format.go:563",
+        "change": "'>' -> '>='",
+        "why": "equivalent (domain): Only decides whether checkLength(width) runs when pad is 0 or 1: the width is then at most one more than the string, and the strings formatted here (str(), repr() or ascii() of a number) are at most 4,302 characters, far below where checkLength acts."
+      },
+      {
+        "where": "humanize/format.go:563",
+        "change": "'0' -> '1'",
+        "why": "equivalent (domain): Only decides whether checkLength(width) runs when pad is 0 or 1: the width is then at most one more than the string, and the strings formatted here (str(), repr() or ascii() of a number) are at most 4,302 characters, far below where checkLength acts."
+      },
+      {
+        "where": "humanize/format.go:567",
+        "change": "'>' -> '>='",
+        "why": "equivalent (same): With pad 0 both pads are 0, as when the switch is skipped."
+      },
+      {
+        "where": "humanize/format.go:617",
+        "change": "'==' -> '!='",
+        "why": "equivalent (domain): pyFormat gets only numbers and strings (clamp's value, floor or ceil, which must be numbers; a converted field, a str; scientific's float; intcomma's and metric's numbers), which return above; this branch for other types never runs."
       },
       {
         "where": "humanize/number.go:18",
-        "change": "'10' -> '11'"
+        "change": "'10' -> '11'",
+        "why": "equivalent (dead): An eleventh entry is never indexed: the index is a remainder mod 10."
       },
       {
         "where": "humanize/number.go:20",
-        "change": "'10' -> '11'"
+        "change": "'10' -> '11'",
+        "why": "equivalent (dead): An eleventh entry is never indexed: apnumber indexes 0 to 9 only."
       },
       {
         "where": "humanize/number.go:26",
         "change": "'1' -> '2'",
-        "why": "equivalent: math.IsInf only looks at the sign of its second argument"
+        "why": "equivalent (same): math.IsInf only looks at the sign of its second argument, so -2 is -1."
       },
       {
         "where": "humanize/number.go:28",
-        "change": "'1' -> '2'"
-      },
-      {
-        "where": "humanize/number.go:28",
-        "change": "'1' -> '0'"
-      },
-      {
-        "where": "humanize/number.go:41",
-        "change": "'&&' -> '||'"
-      },
-      {
-        "where": "humanize/number.go:100",
-        "change": "removed '!'"
-      },
-      {
-        "where": "humanize/number.go:134",
-        "change": "'0' -> '1'"
+        "change": "'1' -> '0'",
+        "why": "equivalent (same): Only +Inf is left once NaN and -Inf are handled, so IsInf(f, 0) and IsInf(f, 2) are IsInf(f, 1)."
       },
       {
         "where": "humanize/number.go:153",
-        "change": "'0' -> '1'"
+        "change": "'0' -> '1'",
+        "why": "equivalent (domain): n >= 1000 here, so powers[0] <= n and the search passes index 0 either way."
       },
       {
-        "where": "humanize/number.go:203",
-        "change": "'<=' -> '<'"
+        "where": "humanize/number.go:225",
+        "change": "'<=' -> '<'",
+        "why": "equivalent (domain): The rational is a float's exact value, so its denominator is a power of two, never 1000."
       },
       {
-        "where": "humanize/number.go:211",
-        "change": "'>' -> '>='"
+        "where": "humanize/number.go:233",
+        "change": "'>' -> '>='",
+        "why": "equivalent (fraction): When a convergent's denominator q2 is exactly 1000, the original takes it and stops next step with k = 0, returning it (a convergent is closer than the one before); the mutant stops a step earlier with k = (1000-q0)//q1 = a, so bound1 is that same convergent and is again the closer bound."
       },
       {
-        "where": "humanize/number.go:223",
-        "change": "'<=' -> '<'"
+        "where": "humanize/number.go:245",
+        "change": "'<=' -> '<'",
+        "why": "equivalent (fraction): A tie needs x halfway between two fractions a/b and c/d with ad - bc = 1 (bound1 and bound2 always are); their midpoint (ad+bc)/(2bd) is in lowest terms up to a factor 2, so x's power-of-two denominator needs b, d powers of two, one of them 1, giving a denominator of at most 1,024, and x/1024 for odd m. Replaying every x = k +- m/1024 and +- m/2048 (5,120 calls) on the mutant found no difference."
       },
       {
-        "where": "humanize/number.go:231",
-        "change": "'0' -> '1'"
+        "where": "humanize/number.go:253",
+        "change": "'0' -> '1'",
+        "why": "equivalent (domain): floorDivBig is called with a positive divisor (a denominator, a remainder that stays positive until the loop ends, or q1 >= 1); with b > 0 and m != 0 these changes give the same tests."
       },
       {
-        "where": "humanize/number.go:231",
-        "change": "'<' -> '<='"
+        "where": "humanize/number.go:253",
+        "change": "'<' -> '<='",
+        "why": "equivalent (domain): floorDivBig is called with a positive divisor (a denominator, a remainder that stays positive until the loop ends, or q1 >= 1); with b > 0 and m != 0 these changes give the same tests."
       },
       {
-        "where": "humanize/number.go:231",
-        "change": "'0' -> '1'"
+        "where": "humanize/number.go:253",
+        "change": "'0' -> '1'",
+        "why": "equivalent (domain): floorDivBig is called with a positive divisor (a denominator, a remainder that stays positive until the loop ends, or q1 >= 1); with b > 0 and m != 0 these changes give the same tests."
       },
       {
-        "where": "humanize/number.go:231",
-        "change": "'<' -> '<='"
+        "where": "humanize/number.go:253",
+        "change": "'<' -> '<='",
+        "why": "equivalent (domain): floorDivBig is called with a positive divisor (a denominator, a remainder that stays positive until the loop ends, or q1 >= 1); with b > 0 and m != 0 these changes give the same tests."
       },
       {
-        "where": "humanize/number.go:231",
-        "change": "'0' -> '1'"
+        "where": "humanize/number.go:253",
+        "change": "'0' -> '1'",
+        "why": "equivalent (domain): floorDivBig is called with a positive divisor (a denominator, a remainder that stays positive until the loop ends, or q1 >= 1); with b > 0 and m != 0 these changes give the same tests."
       },
       {
-        "where": "humanize/number.go:232",
-        "change": "'1' -> '2'"
-      },
-      {
-        "where": "humanize/number.go:342",
-        "change": "'>=' -> '>'"
-      },
-      {
-        "where": "humanize/number.go:342",
-        "change": "'0' -> '1'"
-      },
-      {
-        "where": "humanize/number.go:412",
-        "change": "'<' -> '<='"
-      },
-      {
-        "where": "humanize/number.go:412",
-        "change": "'0' -> '1'"
-      },
-      {
-        "where": "humanize/number.go:415",
-        "change": "'||' -> '&&'"
-      },
-      {
-        "where": "humanize/number.go:415",
-        "change": "'>' -> '>='"
-      },
-      {
-        "where": "humanize/number.go:415",
-        "change": "'1' -> '2'"
-      },
-      {
-        "where": "humanize/number.go:415",
-        "change": "'30' -> '31'"
-      },
-      {
-        "where": "humanize/number.go:415",
-        "change": "'30' -> '29'"
-      },
-      {
-        "where": "humanize/number.go:421",
-        "change": "'>' -> '>='"
-      },
-      {
-        "where": "humanize/number.go:421",
-        "change": "'0' -> '1'"
-      },
-      {
-        "where": "humanize/number.go:424",
-        "change": "'>' -> '>='"
-      },
-      {
-        "where": "humanize/number.go:424",
-        "change": "'1' -> '2'"
-      },
-      {
-        "where": "humanize/number.go:424",
-        "change": "'30' -> '31'"
-      },
-      {
-        "where": "humanize/number.go:424",
-        "change": "'30' -> '29'"
-      },
-      {
-        "where": "humanize/number.go:430",
-        "change": "'0' -> '1'"
-      },
-      {
-        "where": "humanize/number.go:435",
-        "change": "'>' -> '>='"
-      },
-      {
-        "where": "humanize/number.go:435",
-        "change": "'330' -> '331'"
-      },
-      {
-        "where": "humanize/number.go:435",
-        "change": "'330' -> '329'"
-      },
-      {
-        "where": "humanize/number.go:438",
-        "change": "'64' -> '65'"
-      },
-      {
-        "where": "humanize/number.go:438",
-        "change": "'64' -> '63'"
-      },
-      {
-        "where": "humanize/printf.go:12",
-        "change": "'1' -> '2'"
-      },
-      {
-        "where": "humanize/printf.go:69",
-        "change": "'1' -> '2'"
-      },
-      {
-        "where": "humanize/printf.go:69",
-        "change": "'1' -> '0'",
-        "why": "equivalent: a missing printf width of 0 instead of -1: printfOutput raises it to the text length either way"
-      },
-      {
-        "where": "humanize/printf.go:69",
-        "change": "'1' -> '2'"
-      },
-      {
-        "where": "humanize/printf.go:78",
-        "change": "removed '!'"
-      },
-      {
-        "where": "humanize/printf.go:82",
-        "change": "'>=' -> '>'",
-        "why": "equivalent: a '0' is always taken as a flag before the width is read, so a width never starts with it"
-      },
-      {
-        "where": "humanize/printf.go:86",
-        "change": "'>' -> '>='"
-      },
-      {
-        "where": "humanize/printf.go:93",
-        "change": "'0' -> '1'"
-      },
-      {
-        "where": "humanize/printf.go:96",
-        "change": "removed '!'",
-        "why": "equivalent: both branches raise TypeError; only the message differs"
-      },
-      {
-        "where": "humanize/printf.go:100",
-        "change": "'&&' -> '||'"
-      },
-      {
-        "where": "humanize/printf.go:100",
-        "change": "'<=' -> '<'"
-      },
-      {
-        "where": "humanize/printf.go:104",
-        "change": "'>' -> '>='"
-      },
-      {
-        "where": "humanize/printf.go:129",
-        "change": "'>' -> '>='"
-      },
-      {
-        "where": "humanize/printf.go:142",
-        "change": "'false' -> 'true'",
-        "why": "equivalent: noNeg0 only changes a result of negative zero, and intword and naturalsize only format numbers of magnitude 1 or more"
-      },
-      {
-        "where": "humanize/printf.go:146",
-        "change": "removed '!'"
-      },
-      {
-        "where": "humanize/printf.go:146",
-        "change": "'||' -> '&&'"
-      },
-      {
-        "where": "humanize/printf.go:146",
-        "change": "'<' -> '<='"
-      },
-      {
-        "where": "humanize/printf.go:146",
-        "change": "'0' -> '1'"
-      },
-      {
-        "where": "humanize/printf.go:146",
-        "change": "'||' -> '&&'"
-      },
-      {
-        "where": "humanize/printf.go:146",
-        "change": "'>' -> '>='"
-      },
-      {
-        "where": "humanize/printf.go:151",
-        "change": "'!=' -> '=='"
-      },
-      {
-        "where": "humanize/printf.go:151",
-        "change": "'1' -> '2'"
-      },
-      {
-        "where": "humanize/printf.go:151",
-        "change": "'1' -> '0'"
-      },
-      {
-        "where": "humanize/printf.go:159",
-        "change": "'-' -> '+'"
-      },
-      {
-        "where": "humanize/printf.go:159",
+        "where": "humanize/number.go:254",
         "change": "'1' -> '2'",
-        "why": "equivalent: changes only the index in the ValueError message"
+        "why": "equivalent (fraction): Only the first partial quotient of a negative fraction is one lower (-2 instead of -1); the next two steps then take a = 0 and a = 1 and reach exactly the state the original has after its first step (p0/q0 = 1/0, p1/q1 = -1/1, the same n and d), with q2 never above 1000 in between."
       },
       {
-        "where": "humanize/printf.go:159",
-        "change": "'1' -> '0'"
+        "where": "humanize/number.go:364",
+        "change": "'>=' -> '>'",
+        "why": "equivalent (domain): For n = 0 the mutant divides by the float 1.0 instead of the int 1; the dividend is then a float, or an int or bool of magnitude below 10 (exponent 0), and int/1 and float(int)/1.0 give the same float."
       },
       {
-        "where": "humanize/printf.go:180",
-        "change": "'==' -> '!='"
+        "where": "humanize/number.go:364",
+        "change": "'0' -> '1'",
+        "why": "equivalent (domain): For n = 0 the mutant divides by the float 1.0 instead of the int 1; the dividend is then a float, or an int or bool of magnitude below 10 (exponent 0), and int/1 and float(int)/1.0 give the same float."
       },
       {
-        "where": "humanize/printf.go:180",
-        "change": "'||' -> '&&'"
+        "where": "humanize/number.go:435",
+        "change": "'<' -> '<='",
+        "why": "equivalent (same): For d = 0 both branches return 0."
       },
       {
-        "where": "humanize/printf.go:180",
-        "change": "'==' -> '!='"
+        "where": "humanize/number.go:435",
+        "change": "'0' -> '1'",
+        "why": "equivalent (same): For d = 0 both branches return 0."
       },
       {
-        "where": "humanize/printf.go:180",
-        "change": "'||' -> '&&'"
+        "where": "humanize/number.go:439",
+        "change": "'1' -> '2'",
+        "why": "equivalent (domain): Callers only test for a negative value (metricPrecision raises ValueError, roundDigits uses 331), so -2 is -1."
       },
       {
-        "where": "humanize/printf.go:180",
+        "where": "humanize/number.go:444",
+        "change": "'>' -> '>='",
+        "why": "equivalent (same): For d = 0 both branches return 0."
+      },
+      {
+        "where": "humanize/number.go:447",
+        "change": "'>=' -> '>'",
+        "why": "equivalent (message): At exactly 2**63 the conversion saturates to 2**63-1 on arm64, which metricPrecision refuses with ValueError (precision too big) as it refuses -1 (too many digits), and roundDigits maps both to 331; only the message differs."
+      },
+      {
+        "where": "humanize/number.go:448",
+        "change": "'1' -> '2'",
+        "why": "equivalent (domain): Callers only test for a negative value, so -2 is -1."
+      },
+      {
+        "where": "humanize/number.go:464",
+        "change": "'>' -> '>='",
+        "why": "open (port-limit): Differs only for exactly 2**31-1 digits: the mutant raises ValueError, the original builds a 2 GiB string, and the unchanged port answers unsupported (above 2**30)."
+      },
+      {
+        "where": "humanize/number.go:466",
+        "change": "'>' -> '>='",
+        "why": "detected (slow): call 1 of shadow/slow/digest.jsonl gives a different answer, as replayed on this mutant on its own."
+      },
+      {
+        "where": "humanize/number.go:466",
+        "change": "'1' -> '2'",
+        "why": "open (port-limit): Moves the port's 2**30-digit limit up, so the mutant formats what the port refuses. Above 2**30 the unchanged port answers unsupported, which never matches, so no tape it passes can tell them apart; shadow/slow/digest.jsonl kills the mutants of this limit that move it down or to >=."
+      },
+      {
+        "where": "humanize/number.go:466",
+        "change": "'30' -> '31'",
+        "why": "open (port-limit): Moves the port's 2**30-digit limit up, so the mutant formats what the port refuses. Above 2**30 the unchanged port answers unsupported, which never matches, so no tape it passes can tell them apart; shadow/slow/digest.jsonl kills the mutants of this limit that move it down or to >=."
+      },
+      {
+        "where": "humanize/number.go:466",
+        "change": "'30' -> '29'",
+        "why": "detected (slow): call 1 of shadow/slow/digest.jsonl gives a different answer, as replayed on this mutant on its own."
+      },
+      {
+        "where": "humanize/number.go:474",
+        "change": "'||' -> '&&'",
+        "why": "equivalent (round): v is between about 0.99 and 1000 here (a value divided by its power-of-1000 bucket), so its exact decimal expansion has at most 53 digits after the point; round(v, n) is v for every n from 53 up, for 'shortest' (-1) and for 'leave as is' (331), so the cut at 329 to 332 never changes the value."
+      },
+      {
+        "where": "humanize/number.go:474",
+        "change": "'>' -> '>='",
+        "why": "equivalent (round): v is between about 0.99 and 1000 here (a value divided by its power-of-1000 bucket), so its exact decimal expansion has at most 53 digits after the point; round(v, n) is v for every n from 53 up, for 'shortest' (-1) and for 'leave as is' (331), so the cut at 329 to 332 never changes the value."
+      },
+      {
+        "where": "humanize/number.go:474",
+        "change": "'331' -> '332'",
+        "why": "equivalent (round): v is between about 0.99 and 1000 here (a value divided by its power-of-1000 bucket), so its exact decimal expansion has at most 53 digits after the point; round(v, n) is v for every n from 53 up, for 'shortest' (-1) and for 'leave as is' (331), so the cut at 329 to 332 never changes the value."
+      },
+      {
+        "where": "humanize/number.go:474",
+        "change": "'331' -> '330'",
+        "why": "equivalent (round): v is between about 0.99 and 1000 here (a value divided by its power-of-1000 bucket), so its exact decimal expansion has at most 53 digits after the point; round(v, n) is v for every n from 53 up, for 'shortest' (-1) and for 'leave as is' (331), so the cut at 329 to 332 never changes the value."
+      },
+      {
+        "where": "humanize/number.go:475",
+        "change": "'331' -> '332'",
+        "why": "equivalent (round): v is between about 0.99 and 1000 here (a value divided by its power-of-1000 bucket), so its exact decimal expansion has at most 53 digits after the point; round(v, n) is v for every n from 53 up, for 'shortest' (-1) and for 'leave as is' (331), so the cut at 329 to 332 never changes the value."
+      },
+      {
+        "where": "humanize/number.go:475",
+        "change": "'331' -> '330'",
+        "why": "equivalent (round): v is between about 0.99 and 1000 here (a value divided by its power-of-1000 bucket), so its exact decimal expansion has at most 53 digits after the point; round(v, n) is v for every n from 53 up, for 'shortest' (-1) and for 'leave as is' (331), so the cut at 329 to 332 never changes the value."
+      },
+      {
+        "where": "humanize/number.go:482",
+        "change": "'>' -> '>='",
+        "why": "equivalent (round): v is between about 0.99 and 1000 here (a value divided by its power-of-1000 bucket), so its exact decimal expansion has at most 53 digits after the point; round(v, n) is v for every n from 53 up, for 'shortest' (-1) and for 'leave as is' (331), so the cut at 329 to 332 never changes the value."
+      },
+      {
+        "where": "humanize/number.go:482",
+        "change": "'330' -> '331'",
+        "why": "equivalent (round): v is between about 0.99 and 1000 here (a value divided by its power-of-1000 bucket), so its exact decimal expansion has at most 53 digits after the point; round(v, n) is v for every n from 53 up, for 'shortest' (-1) and for 'leave as is' (331), so the cut at 329 to 332 never changes the value."
+      },
+      {
+        "where": "humanize/number.go:482",
+        "change": "'330' -> '329'",
+        "why": "equivalent (round): v is between about 0.99 and 1000 here (a value divided by its power-of-1000 bucket), so its exact decimal expansion has at most 53 digits after the point; round(v, n) is v for every n from 53 up, for 'shortest' (-1) and for 'leave as is' (331), so the cut at 329 to 332 never changes the value."
+      },
+      {
+        "where": "humanize/number.go:485",
+        "change": "'64' -> '65'",
+        "why": "equivalent (same): strconv.ParseFloat treats every bitSize other than 32 as 64."
+      },
+      {
+        "where": "humanize/number.go:485",
+        "change": "'64' -> '63'",
+        "why": "equivalent (same): strconv.ParseFloat treats every bitSize other than 32 as 64."
+      },
+      {
+        "where": "humanize/printf.go:13",
+        "change": "'1' -> '2'",
+        "why": "equivalent (same): The flags stay distinct bits and are only tested by name."
+      },
+      {
+        "where": "humanize/printf.go:70",
+        "change": "'1' -> '2'",
+        "why": "equivalent (same): width -1 becomes -2 or 0: it is only compared with the body's length (at least 0) and raised to it; prec -1 becomes -2: it is only tested as negative."
+      },
+      {
+        "where": "humanize/printf.go:70",
+        "change": "'1' -> '0'",
+        "why": "equivalent (same): width -1 becomes -2 or 0: it is only compared with the body's length (at least 0) and raised to it; prec -1 becomes -2: it is only tested as negative."
+      },
+      {
+        "where": "humanize/printf.go:70",
+        "change": "'1' -> '2'",
+        "why": "equivalent (same): width -1 becomes -2 or 0: it is only compared with the body's length (at least 0) and raised to it; prec -1 becomes -2: it is only tested as negative."
+      },
+      {
+        "where": "humanize/printf.go:79",
+        "change": "removed '!'",
+        "why": "equivalent (message): Both branches raise TypeError ('* wants int' or 'not enough arguments')."
+      },
+      {
+        "where": "humanize/printf.go:83",
+        "change": "'>=' -> '>'",
+        "why": "equivalent (domain): A '0' here has already been taken as a flag by the loop above, so ch is never '0'."
+      },
+      {
+        "where": "humanize/printf.go:100",
+        "change": "removed '!'",
+        "why": "equivalent (message): Both branches raise TypeError ('* wants int' or 'not enough arguments')."
+      },
+      {
+        "where": "humanize/printf.go:136",
+        "change": "'>' -> '>='",
+        "why": "equivalent (same): Truncating a string to its own length changes nothing."
+      },
+      {
+        "where": "humanize/printf.go:149",
+        "change": "'>' -> '>='",
+        "why": "detected (slow): call 4 of shadow/slow/digest.jsonl gives a different answer, as replayed on this mutant on its own."
+      },
+      {
+        "where": "humanize/printf.go:149",
+        "change": "'1' -> '2'",
+        "why": "open (port-limit): Moves the port's 2**30 printf precision limit up, so the mutant formats what the port refuses. Above 2**30 the unchanged port answers unsupported, which never matches, so no tape it passes can tell them apart; shadow/slow/digest.jsonl kills the mutants of this limit that move it down or to >=."
+      },
+      {
+        "where": "humanize/printf.go:149",
+        "change": "'30' -> '31'",
+        "why": "open (port-limit): Moves the port's 2**30 printf precision limit up, so the mutant formats what the port refuses. Above 2**30 the unchanged port answers unsupported, which never matches, so no tape it passes can tell them apart; shadow/slow/digest.jsonl kills the mutants of this limit that move it down or to >=."
+      },
+      {
+        "where": "humanize/printf.go:149",
+        "change": "'30' -> '29'",
+        "why": "detected (slow): call 4 of shadow/slow/digest.jsonl gives a different answer, as replayed on this mutant on its own."
+      },
+      {
+        "where": "humanize/printf.go:156",
+        "change": "removed '!'",
+        "why": "equivalent (printf-float): A user format is only ever applied to a float (intword's chopped and rounded values, naturalsize's scaled bytes); an int comes only with the fixed '%d Byte' and '%d Bytes'. So %c never gets an int or a str, and %o, %x and %X raise TypeError on the float before a base or a '0x' prefix is used."
+      },
+      {
+        "where": "humanize/printf.go:156",
+        "change": "'||' -> '&&'",
+        "why": "equivalent (printf-float): A user format is only ever applied to a float (intword's chopped and rounded values, naturalsize's scaled bytes); an int comes only with the fixed '%d Byte' and '%d Bytes'. So %c never gets an int or a str, and %o, %x and %X raise TypeError on the float before a base or a '0x' prefix is used."
+      },
+      {
+        "where": "humanize/printf.go:156",
+        "change": "'<' -> '<='",
+        "why": "equivalent (printf-float): A user format is only ever applied to a float (intword's chopped and rounded values, naturalsize's scaled bytes); an int comes only with the fixed '%d Byte' and '%d Bytes'. So %c never gets an int or a str, and %o, %x and %X raise TypeError on the float before a base or a '0x' prefix is used."
+      },
+      {
+        "where": "humanize/printf.go:156",
+        "change": "'0' -> '1'",
+        "why": "equivalent (printf-float): A user format is only ever applied to a float (intword's chopped and rounded values, naturalsize's scaled bytes); an int comes only with the fixed '%d Byte' and '%d Bytes'. So %c never gets an int or a str, and %o, %x and %X raise TypeError on the float before a base or a '0x' prefix is used."
+      },
+      {
+        "where": "humanize/printf.go:156",
+        "change": "'||' -> '&&'",
+        "why": "equivalent (printf-float): A user format is only ever applied to a float (intword's chopped and rounded values, naturalsize's scaled bytes); an int comes only with the fixed '%d Byte' and '%d Bytes'. So %c never gets an int or a str, and %o, %x and %X raise TypeError on the float before a base or a '0x' prefix is used."
+      },
+      {
+        "where": "humanize/printf.go:156",
+        "change": "'>' -> '>='",
+        "why": "equivalent (printf-float): A user format is only ever applied to a float (intword's chopped and rounded values, naturalsize's scaled bytes); an int comes only with the fixed '%d Byte' and '%d Bytes'. So %c never gets an int or a str, and %o, %x and %X raise TypeError on the float before a base or a '0x' prefix is used."
+      },
+      {
+        "where": "humanize/printf.go:161",
+        "change": "'!=' -> '=='",
+        "why": "equivalent (printf-float): A user format is only ever applied to a float (intword's chopped and rounded values, naturalsize's scaled bytes); an int comes only with the fixed '%d Byte' and '%d Bytes'. So %c never gets an int or a str, and %o, %x and %X raise TypeError on the float before a base or a '0x' prefix is used."
+      },
+      {
+        "where": "humanize/printf.go:161",
+        "change": "'1' -> '2'",
+        "why": "equivalent (printf-float): A user format is only ever applied to a float (intword's chopped and rounded values, naturalsize's scaled bytes); an int comes only with the fixed '%d Byte' and '%d Bytes'. So %c never gets an int or a str, and %o, %x and %X raise TypeError on the float before a base or a '0x' prefix is used."
+      },
+      {
+        "where": "humanize/printf.go:161",
+        "change": "'1' -> '0'",
+        "why": "equivalent (printf-float): A user format is only ever applied to a float (intword's chopped and rounded values, naturalsize's scaled bytes); an int comes only with the fixed '%d Byte' and '%d Bytes'. So %c never gets an int or a str, and %o, %x and %X raise TypeError on the float before a base or a '0x' prefix is used."
+      },
+      {
+        "where": "humanize/printf.go:169",
+        "change": "'-' -> '+'",
+        "why": "equivalent (message): Only the index in the ValueError message changes."
+      },
+      {
+        "where": "humanize/printf.go:169",
+        "change": "'1' -> '2'",
+        "why": "equivalent (message): Only the index in the ValueError message changes."
+      },
+      {
+        "where": "humanize/printf.go:169",
+        "change": "'1' -> '0'",
+        "why": "equivalent (message): Only the index in the ValueError message changes."
+      },
+      {
+        "where": "humanize/printf.go:190",
         "change": "'==' -> '!='",
-        "why": "equivalent: both branches raise TypeError; only the message differs"
-      },
-      {
-        "where": "humanize/printf.go:188",
-        "change": "'8' -> '9'"
-      },
-      {
-        "where": "humanize/printf.go:188",
-        "change": "'8' -> '7'"
+        "why": "equivalent (message): Both branches raise TypeError; only the message differs."
       },
       {
         "where": "humanize/printf.go:190",
-        "change": "'16' -> '17'"
+        "change": "'||' -> '&&'",
+        "why": "equivalent (message): Both branches raise TypeError; only the message differs."
       },
       {
         "where": "humanize/printf.go:190",
-        "change": "'16' -> '15'"
+        "change": "'==' -> '!='",
+        "why": "equivalent (message): Both branches raise TypeError; only the message differs."
       },
       {
-        "where": "humanize/printf.go:194",
-        "change": "'==' -> '!='"
+        "where": "humanize/printf.go:190",
+        "change": "'||' -> '&&'",
+        "why": "equivalent (message): Both branches raise TypeError; only the message differs."
       },
       {
-        "where": "humanize/printf.go:194",
-        "change": "'10' -> '11'"
+        "where": "humanize/printf.go:190",
+        "change": "'==' -> '!='",
+        "why": "equivalent (message): Both branches raise TypeError; only the message differs."
       },
       {
-        "where": "humanize/printf.go:194",
-        "change": "'10' -> '9'"
+        "where": "humanize/printf.go:198",
+        "change": "'8' -> '9'",
+        "why": "equivalent (printf-float): A user format is only ever applied to a float (intword's chopped and rounded values, naturalsize's scaled bytes); an int comes only with the fixed '%d Byte' and '%d Bytes'. So %c never gets an int or a str, and %o, %x and %X raise TypeError on the float before a base or a '0x' prefix is used."
       },
       {
-        "where": "humanize/printf.go:199",
-        "change": "'==' -> '!='"
+        "where": "humanize/printf.go:198",
+        "change": "'8' -> '7'",
+        "why": "equivalent (printf-float): A user format is only ever applied to a float (intword's chopped and rounded values, naturalsize's scaled bytes); an int comes only with the fixed '%d Byte' and '%d Bytes'. So %c never gets an int or a str, and %o, %x and %X raise TypeError on the float before a base or a '0x' prefix is used."
       },
       {
-        "where": "humanize/printf.go:202",
-        "change": "'>' -> '>='"
+        "where": "humanize/printf.go:200",
+        "change": "'16' -> '17'",
+        "why": "equivalent (printf-float): A user format is only ever applied to a float (intword's chopped and rounded values, naturalsize's scaled bytes); an int comes only with the fixed '%d Byte' and '%d Bytes'. So %c never gets an int or a str, and %o, %x and %X raise TypeError on the float before a base or a '0x' prefix is used."
       },
       {
-        "where": "humanize/printf.go:205",
-        "change": "'!=' -> '=='"
+        "where": "humanize/printf.go:200",
+        "change": "'16' -> '15'",
+        "why": "equivalent (printf-float): A user format is only ever applied to a float (intword's chopped and rounded values, naturalsize's scaled bytes); an int comes only with the fixed '%d Byte' and '%d Bytes'. So %c never gets an int or a str, and %o, %x and %X raise TypeError on the float before a base or a '0x' prefix is used."
       },
       {
-        "where": "humanize/printf.go:205",
-        "change": "'0' -> '1'"
+        "where": "humanize/printf.go:204",
+        "change": "'==' -> '!='",
+        "why": "equivalent (printf-float): Only base 10 reaches here (see the %o/%x note), and abs.Text(10) and intStr differ only above 4,300 digits, while the ints here (a float truncated, or a byte count below the base) have at most 309."
       },
       {
-        "where": "humanize/printf.go:230",
-        "change": "'>' -> '>='"
+        "where": "humanize/printf.go:204",
+        "change": "'10' -> '11'",
+        "why": "equivalent (printf-float): Only base 10 reaches here (see the %o/%x note), and abs.Text(10) and intStr differ only above 4,300 digits, while the ints here (a float truncated, or a byte count below the base) have at most 309."
       },
       {
-        "where": "humanize/printf.go:230",
-        "change": "'0' -> '1'"
+        "where": "humanize/printf.go:204",
+        "change": "'10' -> '9'",
+        "why": "equivalent (printf-float): Only base 10 reaches here (see the %o/%x note), and abs.Text(10) and intStr differ only above 4,300 digits, while the ints here (a float truncated, or a byte count below the base) have at most 309."
+      },
+      {
+        "where": "humanize/printf.go:209",
+        "change": "'==' -> '!='",
+        "why": "equivalent (printf-float): Only decimal digits reach here (%X raises on a float first), and upper-casing digits changes nothing."
+      },
+      {
+        "where": "humanize/printf.go:212",
+        "change": "'>' -> '>='",
+        "why": "equivalent (same): Padding with zero zeros changes nothing."
+      },
+      {
+        "where": "humanize/printf.go:216",
+        "change": "'!=' -> '=='",
+        "why": "equivalent (printf-float): Only %o, %x and %X add a prefix, and they never get this far; for d, i and u the switch does nothing either way."
+      },
+      {
+        "where": "humanize/printf.go:216",
+        "change": "'0' -> '1'",
+        "why": "equivalent (printf-float): Only %o, %x and %X add a prefix, and they never get this far; for d, i and u the switch does nothing either way."
       },
       {
         "where": "humanize/printf.go:242",
-        "change": "'<' -> '<='"
+        "change": "'>' -> '>='",
+        "why": "equivalent (domain): A numeric body is never empty and a one-character body is a digit, so neither change alters which bodies start with a sign."
       },
       {
-        "where": "humanize/printf.go:250",
-        "change": "'>' -> '>='"
+        "where": "humanize/printf.go:242",
+        "change": "'0' -> '1'",
+        "why": "equivalent (domain): A numeric body is never empty and a one-character body is a digit, so neither change alters which bodies start with a sign."
       },
       {
-        "where": "humanize/printf.go:255",
-        "change": "'!=' -> '=='"
-      },
-      {
-        "where": "humanize/printf.go:255",
-        "change": "'0' -> '1'"
-      },
-      {
-        "where": "humanize/printf.go:255",
-        "change": "'||' -> '&&'"
-      },
-      {
-        "where": "humanize/printf.go:255",
-        "change": "'||' -> '&&'"
+        "where": "humanize/printf.go:254",
+        "change": "'<' -> '<='",
+        "why": "equivalent (same): Assigning length to width when they are equal changes nothing."
       },
       {
         "where": "humanize/printf.go:256",
-        "change": "'2' -> '3'"
+        "change": "'>' -> '>='",
+        "why": "detected (slow): call 9 of shadow/slow/digest.jsonl gives a different answer, as replayed on this mutant on its own."
       },
       {
-        "where": "humanize/printf.go:256",
-        "change": "'2' -> '1'"
+        "where": "humanize/printf.go:264",
+        "change": "'>' -> '>='",
+        "why": "equivalent (same): When width equals length, decrementing it leaves width < length, and every later use pads only when width > length."
       },
       {
-        "where": "humanize/printf.go:257",
-        "change": "'!=' -> '=='"
+        "where": "humanize/printf.go:269",
+        "change": "'!=' -> '=='",
+        "why": "equivalent (printf-float): ch is never x, X or o here (they raise on a float first), so the mutated condition is false like the original."
       },
       {
-        "where": "humanize/printf.go:258",
-        "change": "'2' -> '3'"
+        "where": "humanize/printf.go:269",
+        "change": "'0' -> '1'",
+        "why": "equivalent (printf-float): ch is never x, X or o here (they raise on a float first), so the mutated condition is false like the original."
       },
       {
-        "where": "humanize/printf.go:258",
-        "change": "'2' -> '1'"
+        "where": "humanize/printf.go:269",
+        "change": "'||' -> '&&'",
+        "why": "equivalent (printf-float): ch is never x, X or o here (they raise on a float first), so the mutated condition is false like the original."
       },
       {
-        "where": "humanize/printf.go:260",
-        "change": "'2' -> '3'"
+        "where": "humanize/printf.go:269",
+        "change": "'||' -> '&&'",
+        "why": "equivalent (printf-float): ch is never x, X or o here (they raise on a float first), so the mutated condition is false like the original."
       },
       {
-        "where": "humanize/printf.go:260",
+        "where": "humanize/printf.go:270",
+        "change": "'2' -> '3'",
+        "why": "equivalent (printf-float): A user format is only ever applied to a float (intword's chopped and rounded values, naturalsize's scaled bytes); an int comes only with the fixed '%d Byte' and '%d Bytes'. So %c never gets an int or a str, and %o, %x and %X raise TypeError on the float before a base or a '0x' prefix is used."
+      },
+      {
+        "where": "humanize/printf.go:270",
         "change": "'2' -> '1'",
-        "why": "equivalent: the '#' prefix width only matters for %x and %o, which raise TypeError here because intword and naturalsize pass floats"
+        "why": "equivalent (printf-float): A user format is only ever applied to a float (intword's chopped and rounded values, naturalsize's scaled bytes); an int comes only with the fixed '%d Byte' and '%d Bytes'. So %c never gets an int or a str, and %o, %x and %X raise TypeError on the float before a base or a '0x' prefix is used."
       },
       {
-        "where": "humanize/printf.go:261",
-        "change": "'<' -> '<='"
+        "where": "humanize/printf.go:271",
+        "change": "'!=' -> '=='",
+        "why": "equivalent (printf-float): A user format is only ever applied to a float (intword's chopped and rounded values, naturalsize's scaled bytes); an int comes only with the fixed '%d Byte' and '%d Bytes'. So %c never gets an int or a str, and %o, %x and %X raise TypeError on the float before a base or a '0x' prefix is used."
       },
       {
-        "where": "humanize/printf.go:261",
-        "change": "'0' -> '1'"
+        "where": "humanize/printf.go:272",
+        "change": "'2' -> '3'",
+        "why": "equivalent (printf-float): A user format is only ever applied to a float (intword's chopped and rounded values, naturalsize's scaled bytes); an int comes only with the fixed '%d Byte' and '%d Bytes'. So %c never gets an int or a str, and %o, %x and %X raise TypeError on the float before a base or a '0x' prefix is used."
       },
       {
-        "where": "humanize/printf.go:262",
-        "change": "'0' -> '1'"
-      },
-      {
-        "where": "humanize/printf.go:264",
-        "change": "'2' -> '3'"
-      },
-      {
-        "where": "humanize/printf.go:264",
-        "change": "'2' -> '1'"
-      },
-      {
-        "where": "humanize/printf.go:266",
-        "change": "'>' -> '>='"
+        "where": "humanize/printf.go:272",
+        "change": "'2' -> '1'",
+        "why": "equivalent (printf-float): A user format is only ever applied to a float (intword's chopped and rounded values, naturalsize's scaled bytes); an int comes only with the fixed '%d Byte' and '%d Bytes'. So %c never gets an int or a str, and %o, %x and %X raise TypeError on the float before a base or a '0x' prefix is used."
       },
       {
         "where": "humanize/printf.go:274",
-        "change": "'0' -> '1'"
+        "change": "'2' -> '3'",
+        "why": "equivalent (printf-float): A user format is only ever applied to a float (intword's chopped and rounded values, naturalsize's scaled bytes); an int comes only with the fixed '%d Byte' and '%d Bytes'. So %c never gets an int or a str, and %o, %x and %X raise TypeError on the float before a base or a '0x' prefix is used."
+      },
+      {
+        "where": "humanize/printf.go:274",
+        "change": "'2' -> '1'",
+        "why": "equivalent (printf-float): A user format is only ever applied to a float (intword's chopped and rounded values, naturalsize's scaled bytes); an int comes only with the fixed '%d Byte' and '%d Bytes'. So %c never gets an int or a str, and %o, %x and %X raise TypeError on the float before a base or a '0x' prefix is used."
       },
       {
         "where": "humanize/printf.go:275",
-        "change": "'2' -> '3'"
+        "change": "'<' -> '<='",
+        "why": "equivalent (printf-float): A user format is only ever applied to a float (intword's chopped and rounded values, naturalsize's scaled bytes); an int comes only with the fixed '%d Byte' and '%d Bytes'. So %c never gets an int or a str, and %o, %x and %X raise TypeError on the float before a base or a '0x' prefix is used."
       },
       {
         "where": "humanize/printf.go:275",
-        "change": "'2' -> '1'"
+        "change": "'0' -> '1'",
+        "why": "equivalent (printf-float): A user format is only ever applied to a float (intword's chopped and rounded values, naturalsize's scaled bytes); an int comes only with the fixed '%d Byte' and '%d Bytes'. So %c never gets an int or a str, and %o, %x and %X raise TypeError on the float before a base or a '0x' prefix is used."
       },
       {
-        "where": "humanize/printf.go:279",
-        "change": "'>' -> '>='"
+        "where": "humanize/printf.go:276",
+        "change": "'0' -> '1'",
+        "why": "equivalent (printf-float): A user format is only ever applied to a float (intword's chopped and rounded values, naturalsize's scaled bytes); an int comes only with the fixed '%d Byte' and '%d Bytes'. So %c never gets an int or a str, and %o, %x and %X raise TypeError on the float before a base or a '0x' prefix is used."
+      },
+      {
+        "where": "humanize/printf.go:278",
+        "change": "'2' -> '3'",
+        "why": "equivalent (printf-float): A user format is only ever applied to a float (intword's chopped and rounded values, naturalsize's scaled bytes); an int comes only with the fixed '%d Byte' and '%d Bytes'. So %c never gets an int or a str, and %o, %x and %X raise TypeError on the float before a base or a '0x' prefix is used."
+      },
+      {
+        "where": "humanize/printf.go:278",
+        "change": "'2' -> '1'",
+        "why": "equivalent (printf-float): A user format is only ever applied to a float (intword's chopped and rounded values, naturalsize's scaled bytes); an int comes only with the fixed '%d Byte' and '%d Bytes'. So %c never gets an int or a str, and %o, %x and %X raise TypeError on the float before a base or a '0x' prefix is used."
+      },
+      {
+        "where": "humanize/printf.go:280",
+        "change": "'>' -> '>='",
+        "why": "equivalent (same): When width equals length the padding is empty."
+      },
+      {
+        "where": "humanize/printf.go:288",
+        "change": "'0' -> '1'",
+        "why": "equivalent (printf-float): A user format is only ever applied to a float (intword's chopped and rounded values, naturalsize's scaled bytes); an int comes only with the fixed '%d Byte' and '%d Bytes'. So %c never gets an int or a str, and %o, %x and %X raise TypeError on the float before a base or a '0x' prefix is used."
+      },
+      {
+        "where": "humanize/printf.go:289",
+        "change": "'2' -> '3'",
+        "why": "equivalent (printf-float): A user format is only ever applied to a float (intword's chopped and rounded values, naturalsize's scaled bytes); an int comes only with the fixed '%d Byte' and '%d Bytes'. So %c never gets an int or a str, and %o, %x and %X raise TypeError on the float before a base or a '0x' prefix is used."
+      },
+      {
+        "where": "humanize/printf.go:289",
+        "change": "'2' -> '1'",
+        "why": "equivalent (printf-float): A user format is only ever applied to a float (intword's chopped and rounded values, naturalsize's scaled bytes); an int comes only with the fixed '%d Byte' and '%d Bytes'. So %c never gets an int or a str, and %o, %x and %X raise TypeError on the float before a base or a '0x' prefix is used."
+      },
+      {
+        "where": "humanize/printf.go:293",
+        "change": "'>' -> '>='",
+        "why": "equivalent (same): When width equals length the padding is empty."
       },
       {
         "where": "humanize/py.go:53",
-        "change": "'0' -> '1'"
+        "change": "'0' -> '1'",
+        "why": "equivalent (dead): Callers ignore the index when the second result is false."
       },
       {
         "where": "humanize/py.go:58",
         "change": "'<' -> '<='",
-        "why": "equivalent: U+0080 is not whitespace in either branch"
+        "why": "equivalent (domain): pyIsSpace is called only from toASCIIDigits for r >= 127; U+0080 is not whitespace in the table or the ASCII test."
       },
       {
         "where": "humanize/py.go:59",
-        "change": "'>=' -> '>'"
+        "change": "'>=' -> '>'",
+        "why": "equivalent (domain): pyIsSpace is called only for r >= 127, so of this ASCII test only r = 127 is evaluated, which no change makes a space."
       },
       {
         "where": "humanize/py.go:59",
-        "change": "'<=' -> '<'"
+        "change": "'<=' -> '<'",
+        "why": "equivalent (domain): pyIsSpace is called only for r >= 127, so of this ASCII test only r = 127 is evaluated, which no change makes a space."
       },
       {
         "where": "humanize/py.go:59",
-        "change": "'||' -> '&&'"
+        "change": "'||' -> '&&'",
+        "why": "equivalent (domain): pyIsSpace is called only for r >= 127, so of this ASCII test only r = 127 is evaluated, which no change makes a space."
       },
       {
         "where": "humanize/py.go:59",
-        "change": "'>=' -> '>'"
+        "change": "'>=' -> '>'",
+        "why": "equivalent (domain): pyIsSpace is called only for r >= 127, so of this ASCII test only r = 127 is evaluated, which no change makes a space."
       },
       {
         "where": "humanize/py.go:59",
-        "change": "'<=' -> '<'"
+        "change": "'<=' -> '<'",
+        "why": "equivalent (domain): pyIsSpace is called only for r >= 127, so of this ASCII test only r = 127 is evaluated, which no change makes a space."
       },
       {
         "where": "humanize/py.go:59",
-        "change": "'||' -> '&&'"
-      },
-      {
-        "where": "humanize/py.go:67",
-        "change": "'||' -> '&&'"
-      },
-      {
-        "where": "humanize/py.go:67",
-        "change": "'||' -> '&&'"
+        "change": "'||' -> '&&'",
+        "why": "equivalent (domain): pyIsSpace is called only for r >= 127, so of this ASCII test only r = 127 is evaluated, which no change makes a space."
       },
       {
         "where": "humanize/py.go:77",
-        "change": "'<' -> '<='"
+        "change": "'<' -> '<='",
+        "why": "equivalent (domain): U+0080 is not a decimal digit, so the table gives -1 as the early return does."
       },
       {
         "where": "humanize/py.go:78",
-        "change": "'1' -> '2'"
+        "change": "'1' -> '2'",
+        "why": "equivalent (domain): Callers only test d < 0 (or d >= 0), so -2 is -1."
       },
       {
         "where": "humanize/py.go:83",
-        "change": "'1' -> '2'"
+        "change": "'1' -> '2'",
+        "why": "equivalent (domain): Callers only test d < 0 (or d >= 0), so -2 is -1."
       },
       {
         "where": "humanize/py.go:89",
-        "change": "'true' -> 'false'"
+        "change": "'true' -> 'false'",
+        "why": "equivalent (parse): The slow path keeps characters below 127 and turns DEL into '?'; both are invalid in int() and float(), and the converted text is used only to parse, so the answer is the same."
       },
       {
         "where": "humanize/py.go:90",
-        "change": "'0' -> '1'"
+        "change": "'0' -> '1'",
+        "why": "equivalent (domain): Strings from JSON are valid UTF-8: a non-ASCII character at byte 0 has a continuation byte (>= 0x80) at byte 1, so the scan still finds it."
       },
       {
         "where": "humanize/py.go:91",
-        "change": "'>=' -> '>'"
+        "change": "'>=' -> '>'",
+        "why": "equivalent (domain): A 0x80 byte is a continuation byte, always after a lead byte of 0xc2 or more, which the scan finds first."
       },
       {
         "where": "humanize/py.go:102",
-        "change": "'<' -> '<='"
+        "change": "'<' -> '<='",
+        "why": "equivalent (parse): Only DEL (127) or '~' (126) move between branches, becoming '?' or staying as they are; all are invalid in int() and float(), so parsing answers the same."
       },
       {
         "where": "humanize/py.go:102",
-        "change": "'127' -> '128'"
+        "change": "'127' -> '128'",
+        "why": "equivalent (parse): Only DEL (127) or '~' (126) move between branches, becoming '?' or staying as they are; all are invalid in int() and float(), so parsing answers the same."
       },
       {
         "where": "humanize/py.go:102",
-        "change": "'127' -> '126'"
+        "change": "'127' -> '126'",
+        "why": "equivalent (parse): Only DEL (127) or '~' (126) move between branches, becoming '?' or staying as they are; all are invalid in int() and float(), so parsing answers the same."
       },
       {
         "where": "humanize/py.go:122",
         "change": "'>' -> '>='",
-        "why": "equivalent: Go's int64 to float64 conversion rounds to nearest even, like big.Float and like Python, so the fast path's bounds do not change the result"
+        "why": "equivalent (fastpath): float64(int64) and big.Float's Float64 both round to nearest, ties to even, so moving the 2**53 bounds (or taking every int64) gives the same float."
       },
       {
         "where": "humanize/py.go:122",
         "change": "'1' -> '2'",
-        "why": "equivalent: as above"
+        "why": "equivalent (fastpath): float64(int64) and big.Float's Float64 both round to nearest, ties to even, so moving the 2**53 bounds (or taking every int64) gives the same float."
       },
       {
         "where": "humanize/py.go:122",
-        "change": "'1' -> '0'"
+        "change": "'1' -> '0'",
+        "why": "equivalent (fastpath): float64(int64) and big.Float's Float64 both round to nearest, ties to even, so moving the 2**53 bounds (or taking every int64) gives the same float."
       },
       {
         "where": "humanize/py.go:122",
-        "change": "'53' -> '54'"
+        "change": "'53' -> '54'",
+        "why": "equivalent (fastpath): float64(int64) and big.Float's Float64 both round to nearest, ties to even, so moving the 2**53 bounds (or taking every int64) gives the same float."
       },
       {
         "where": "humanize/py.go:122",
-        "change": "'53' -> '52'"
+        "change": "'53' -> '52'",
+        "why": "equivalent (fastpath): float64(int64) and big.Float's Float64 both round to nearest, ties to even, so moving the 2**53 bounds (or taking every int64) gives the same float."
       },
       {
         "where": "humanize/py.go:122",
         "change": "'&&' -> '||'",
-        "why": "equivalent: as above"
+        "why": "equivalent (fastpath): float64(int64) and big.Float's Float64 both round to nearest, ties to even, so moving the 2**53 bounds (or taking every int64) gives the same float."
       },
       {
         "where": "humanize/py.go:122",
-        "change": "'<' -> '<='"
+        "change": "'<' -> '<='",
+        "why": "equivalent (fastpath): float64(int64) and big.Float's Float64 both round to nearest, ties to even, so moving the 2**53 bounds (or taking every int64) gives the same float."
       },
       {
         "where": "humanize/py.go:122",
-        "change": "'1' -> '2'"
+        "change": "'1' -> '2'",
+        "why": "equivalent (fastpath): float64(int64) and big.Float's Float64 both round to nearest, ties to even, so moving the 2**53 bounds (or taking every int64) gives the same float."
       },
       {
         "where": "humanize/py.go:122",
-        "change": "'1' -> '0'"
+        "change": "'1' -> '0'",
+        "why": "equivalent (fastpath): float64(int64) and big.Float's Float64 both round to nearest, ties to even, so moving the 2**53 bounds (or taking every int64) gives the same float."
       },
       {
         "where": "humanize/py.go:122",
-        "change": "'53' -> '54'"
+        "change": "'53' -> '54'",
+        "why": "equivalent (fastpath): float64(int64) and big.Float's Float64 both round to nearest, ties to even, so moving the 2**53 bounds (or taking every int64) gives the same float."
       },
       {
         "where": "humanize/py.go:122",
-        "change": "'53' -> '52'"
-      },
-      {
-        "where": "humanize/py.go:127",
-        "change": "'0' -> '1'"
-      },
-      {
-        "where": "humanize/py.go:153",
-        "change": "'0' -> '1'"
-      },
-      {
-        "where": "humanize/py.go:164",
-        "change": "'0' -> '1'"
+        "change": "'53' -> '52'",
+        "why": "equivalent (fastpath): float64(int64) and big.Float's Float64 both round to nearest, ties to even, so moving the 2**53 bounds (or taking every int64) gives the same float."
       },
       {
         "where": "humanize/py.go:179",
-        "change": "'false' -> 'true'"
-      },
-      {
-        "where": "humanize/py.go:183",
-        "change": "'&&' -> '||'"
+        "change": "'false' -> 'true'",
+        "why": "equivalent (parse): On a misplaced underscore the mutant returns '' as valid; validFloatSyntax refuses '', so float() still fails."
       },
       {
         "where": "humanize/py.go:184",
-        "change": "'false' -> 'true'"
+        "change": "'false' -> 'true'",
+        "why": "equivalent (parse): On a misplaced underscore the mutant returns '' as valid; validFloatSyntax refuses '', so float() still fails."
       },
       {
         "where": "humanize/py.go:190",
-        "change": "'false' -> 'true'"
+        "change": "'false' -> 'true'",
+        "why": "equivalent (parse): On a trailing underscore the mutant returns '' as valid; validFloatSyntax refuses '', so float() still fails."
       },
       {
         "where": "humanize/py.go:198",
-        "change": "'0' -> '1'"
+        "change": "'0' -> '1'",
+        "why": "equivalent (dead): The value is ignored when the second result is false."
       },
       {
         "where": "humanize/py.go:209",
-        "change": "'0' -> '1'"
-      },
-      {
-        "where": "humanize/py.go:214",
-        "change": "'64' -> '65'"
-      },
-      {
-        "where": "humanize/py.go:214",
-        "change": "'64' -> '63'"
-      },
-      {
-        "where": "humanize/py.go:216",
-        "change": "'&&' -> '||'",
-        "why": "equivalent: strconv.ParseFloat's error is always a *NumError, so ok is always true"
-      },
-      {
-        "where": "humanize/py.go:219",
-        "change": "'0' -> '1'"
-      },
-      {
-        "where": "humanize/py.go:219",
-        "change": "'false' -> 'true'"
-      },
-      {
-        "where": "humanize/py.go:235",
         "change": "'0' -> '1'",
-        "why": "equivalent: a string with no digits that the syntax check lets through is refused by strconv.ParseFloat a line later"
+        "why": "equivalent (dead): The value is ignored when the second result is false."
       },
       {
-        "where": "humanize/py.go:248",
-        "change": "'false' -> 'true'"
+        "where": "humanize/py.go:215",
+        "change": "'0' -> '1'",
+        "why": "equivalent (dead): parseFloatString's number is read only when ok is true; with false pyFloat raises ValueError."
       },
       {
-        "where": "humanize/py.go:255",
-        "change": "'0' -> '1'"
-      },
-      {
-        "where": "humanize/py.go:261",
+        "where": "humanize/py.go:215",
         "change": "'false' -> 'true'",
-        "why": "equivalent: an exponent with no digits is refused by strconv.ParseFloat a line later"
+        "why": "detected (slow): call 4 of shadow/slow/digest.jsonl gives a different answer, as replayed on this mutant on its own."
       },
       {
-        "where": "humanize/py.go:271",
-        "change": "'<' -> '<='"
+        "where": "humanize/py.go:217",
+        "change": "'64' -> '65'",
+        "why": "equivalent (same): strconv.ParseFloat treats every bitSize other than 32 as 64."
       },
       {
-        "where": "humanize/py.go:275",
-        "change": "'<' -> '<='"
+        "where": "humanize/py.go:217",
+        "change": "'64' -> '63'",
+        "why": "equivalent (same): strconv.ParseFloat treats every bitSize other than 32 as 64."
       },
       {
-        "where": "humanize/py.go:280",
-        "change": "'false' -> 'true'"
+        "where": "humanize/py.go:219",
+        "change": "'&&' -> '||'",
+        "why": "equivalent (parse): err is always a *strconv.NumError, and after validFloatSyntax ParseFloat fails only with ErrRange (it accepts every string the syntax check admits: inf, infinity, digits with an optional point and exponent), so the condition is true whenever it runs either way."
       },
       {
-        "where": "humanize/py.go:289",
-        "change": "'||' -> '&&'"
+        "where": "humanize/py.go:222",
+        "change": "'0' -> '1'",
+        "why": "equivalent (parse): Never reached: after validFloatSyntax, strconv.ParseFloat fails only with ErrRange, handled above."
       },
       {
-        "where": "humanize/py.go:289",
-        "change": "'+' -> '-'",
-        "why": "equivalent: a trailing underscore makes float() fail first, so int() never sees it"
+        "where": "humanize/py.go:222",
+        "change": "'false' -> 'true'",
+        "why": "equivalent (parse): Never reached: after validFloatSyntax, strconv.ParseFloat fails only with ErrRange, handled above."
       },
       {
-        "where": "humanize/py.go:289",
-        "change": "'1' -> '0'"
+        "where": "humanize/py.go:238",
+        "change": "'0' -> '1'",
+        "why": "equivalent (parse): The mutant lets strings with no digits ('', '.', '+', 'e5', '.e-3') past the syntax check; strconv.ParseFloat refuses every one, so float() still fails."
       },
       {
-        "where": "humanize/py.go:289",
-        "change": "'>=' -> '>'"
+        "where": "humanize/py.go:258",
+        "change": "'0' -> '1'",
+        "why": "equivalent (parse): The mutant lets an exponent with no digits ('1e', '1e+') past the syntax check; strconv.ParseFloat refuses it, so float() still fails."
       },
       {
-        "where": "humanize/py.go:289",
-        "change": "'||' -> '&&'"
-      },
-      {
-        "where": "humanize/py.go:289",
-        "change": "'+' -> '-'"
-      },
-      {
-        "where": "humanize/py.go:289",
-        "change": "'1' -> '0'"
-      },
-      {
-        "where": "humanize/py.go:289",
-        "change": "'||' -> '&&'"
-      },
-      {
-        "where": "humanize/py.go:289",
-        "change": "'+' -> '-'"
-      },
-      {
-        "where": "humanize/py.go:290",
-        "change": "'false' -> 'true'"
+        "where": "humanize/py.go:264",
+        "change": "'false' -> 'true'",
+        "why": "equivalent (parse): The mutant lets an exponent with no digits past the syntax check; strconv.ParseFloat refuses it, so float() still fails."
       },
       {
         "where": "humanize/py.go:292",
-        "change": "'false' -> 'true'"
+        "change": "'+' -> '-'",
+        "why": "equivalent (parse): When this test runs t[i-1] is a digit (prevDigit), so t[i-1] > '9' is false; the original refuses a '_' followed by a character above '9', and the mutant accepts that '_' but then stops at that character (a letter or '_'), which is neither a digit nor whitespace, so int() fails either way."
       },
       {
-        "where": "humanize/py.go:299",
-        "change": "'false' -> 'true'"
+        "where": "humanize/py.go:295",
+        "change": "'false' -> 'true'",
+        "why": "equivalent (parse): An underscore is accepted only when a digit follows it, and that digit sets prevDigit back to true before it is read again; so the value written here is never read."
       },
       {
-        "where": "humanize/py.go:321",
-        "change": "'0' -> '1'"
+        "where": "humanize/py.go:327",
+        "change": "'>' -> '>='",
+        "why": "equivalent (fastpath): int64(f) is exact for every float below 2**63 in magnitude, and the slow path (Trunc, then big.Float.Int) is exact for all, so moving the fast-path bounds anywhere up to 2**63 gives the same int."
       },
       {
-        "where": "humanize/py.go:324",
-        "change": "'>' -> '>='"
-      },
-      {
-        "where": "humanize/py.go:324",
-        "change": "'1' -> '2'"
-      },
-      {
-        "where": "humanize/py.go:324",
-        "change": "'1' -> '0'"
-      },
-      {
-        "where": "humanize/py.go:324",
-        "change": "'62' -> '63'"
-      },
-      {
-        "where": "humanize/py.go:324",
-        "change": "'62' -> '61'"
-      },
-      {
-        "where": "humanize/py.go:324",
-        "change": "'<' -> '<='"
-      },
-      {
-        "where": "humanize/py.go:324",
+        "where": "humanize/py.go:327",
         "change": "'1' -> '2'",
-        "why": "equivalent: int64(f) is exact for every float below 2**63, so the wider fast path gives the same integer"
+        "why": "equivalent (fastpath): int64(f) is exact for every float below 2**63 in magnitude, and the slow path (Trunc, then big.Float.Int) is exact for all, so moving the fast-path bounds anywhere up to 2**63 gives the same int."
       },
       {
-        "where": "humanize/py.go:324",
-        "change": "'1' -> '0'"
+        "where": "humanize/py.go:327",
+        "change": "'1' -> '0'",
+        "why": "equivalent (fastpath): int64(f) is exact for every float below 2**63 in magnitude, and the slow path (Trunc, then big.Float.Int) is exact for all, so moving the fast-path bounds anywhere up to 2**63 gives the same int."
       },
       {
-        "where": "humanize/py.go:324",
-        "change": "'62' -> '63'"
+        "where": "humanize/py.go:327",
+        "change": "'62' -> '63'",
+        "why": "equivalent (fastpath): int64(f) is exact for every float below 2**63 in magnitude, and the slow path (Trunc, then big.Float.Int) is exact for all, so moving the fast-path bounds anywhere up to 2**63 gives the same int."
       },
       {
-        "where": "humanize/py.go:324",
-        "change": "'62' -> '61'"
+        "where": "humanize/py.go:327",
+        "change": "'62' -> '61'",
+        "why": "equivalent (fastpath): int64(f) is exact for every float below 2**63 in magnitude, and the slow path (Trunc, then big.Float.Int) is exact for all, so moving the fast-path bounds anywhere up to 2**63 gives the same int."
       },
       {
-        "where": "humanize/py.go:372",
-        "change": "'!=' -> '=='"
+        "where": "humanize/py.go:327",
+        "change": "'<' -> '<='",
+        "why": "equivalent (fastpath): int64(f) is exact for every float below 2**63 in magnitude, and the slow path (Trunc, then big.Float.Int) is exact for all, so moving the fast-path bounds anywhere up to 2**63 gives the same int."
       },
       {
-        "where": "humanize/py.go:372",
-        "change": "'0' -> '1'"
+        "where": "humanize/py.go:327",
+        "change": "'1' -> '2'",
+        "why": "equivalent (fastpath): int64(f) is exact for every float below 2**63 in magnitude, and the slow path (Trunc, then big.Float.Int) is exact for all, so moving the fast-path bounds anywhere up to 2**63 gives the same int."
       },
       {
-        "where": "humanize/py.go:376",
-        "change": "'>' -> '>='"
+        "where": "humanize/py.go:327",
+        "change": "'1' -> '0'",
+        "why": "equivalent (fastpath): int64(f) is exact for every float below 2**63 in magnitude, and the slow path (Trunc, then big.Float.Int) is exact for all, so moving the fast-path bounds anywhere up to 2**63 gives the same int."
       },
       {
-        "where": "humanize/py.go:376",
-        "change": "'0' -> '1'"
+        "where": "humanize/py.go:327",
+        "change": "'62' -> '63'",
+        "why": "equivalent (fastpath): int64(f) is exact for every float below 2**63 in magnitude, and the slow path (Trunc, then big.Float.Int) is exact for all, so moving the fast-path bounds anywhere up to 2**63 gives the same int."
       },
       {
-        "where": "humanize/py.go:378",
-        "change": "'>' -> '>='"
+        "where": "humanize/py.go:327",
+        "change": "'62' -> '61'",
+        "why": "equivalent (fastpath): int64(f) is exact for every float below 2**63 in magnitude, and the slow path (Trunc, then big.Float.Int) is exact for all, so moving the fast-path bounds anywhere up to 2**63 gives the same int."
       },
       {
-        "where": "humanize/py.go:378",
-        "change": "'0' -> '1'"
-      },
-      {
-        "where": "humanize/py.go:380",
-        "change": "'true' -> 'false'"
-      },
-      {
-        "where": "humanize/py.go:391",
-        "change": "'<' -> '<='"
-      },
-      {
-        "where": "humanize/py.go:391",
-        "change": "'0' -> '1'"
+        "where": "humanize/py.go:383",
+        "change": "'true' -> 'false'",
+        "why": "equivalent (domain): Every Value is one of the types listed above (JSON gives no other), so the default return never runs."
       },
       {
         "where": "humanize/py.go:394",
-        "change": "'>' -> '>='"
+        "change": "'<' -> '<='",
+        "why": "equivalent (same): n is not 0 here (IsInt64 takes 0), so Sign() is -1 or 1, and < 0, <= 0 and < 1 all mean negative."
       },
       {
-        "where": "humanize/py.go:402",
-        "change": "'0' -> '1'"
-      },
-      {
-        "where": "humanize/py.go:450",
-        "change": "'<' -> '<='"
-      },
-      {
-        "where": "humanize/py.go:469",
-        "change": "'<=' -> '<'"
-      },
-      {
-        "where": "humanize/py.go:473",
-        "change": "'<=' -> '<'"
-      },
-      {
-        "where": "humanize/py.go:489",
-        "change": "'>=' -> '>'"
-      },
-      {
-        "where": "humanize/py.go:489",
-        "change": "'0' -> '1'"
-      },
-      {
-        "where": "humanize/py.go:489",
-        "change": "'<' -> '<='"
-      },
-      {
-        "where": "humanize/py.go:489",
-        "change": "'0' -> '1'"
-      },
-      {
-        "where": "humanize/py.go:496",
-        "change": "'||' -> '&&'"
-      },
-      {
-        "where": "humanize/py.go:507",
-        "change": "'<' -> '<='"
-      },
-      {
-        "where": "humanize/py.go:550",
-        "change": "'<' -> '<='"
-      },
-      {
-        "where": "humanize/py.go:554",
-        "change": "'==' -> '!='"
-      },
-      {
-        "where": "humanize/py.go:557",
-        "change": "'2' -> '3'"
-      },
-      {
-        "where": "humanize/py.go:557",
-        "change": "'2' -> '1'",
-        "why": "equivalent: pyCompare never sees NaN: clamp and metric answer NaN and infinities first, floor and ceil are finite JSON numbers, and intword compares a formatted finite number"
-      },
-      {
-        "where": "humanize/py.go:559",
-        "change": "'||' -> '&&'"
-      },
-      {
-        "where": "humanize/py.go:559",
-        "change": "'0' -> '1'"
-      },
-      {
-        "where": "humanize/py.go:561",
-        "change": "'2' -> '3'"
-      },
-      {
-        "where": "humanize/py.go:561",
-        "change": "'2' -> '1'"
-      },
-      {
-        "where": "humanize/py.go:563",
-        "change": "'>' -> '>='"
-      },
-      {
-        "where": "humanize/py.go:563",
-        "change": "'0' -> '1'"
-      },
-      {
-        "where": "humanize/py.go:564",
-        "change": "'1' -> '2'"
-      },
-      {
-        "where": "humanize/py.go:564",
-        "change": "'1' -> '0'",
-        "why": "equivalent: as above, for an infinity"
-      },
-      {
-        "where": "humanize/py.go:566",
-        "change": "'-' -> '+'"
-      },
-      {
-        "where": "humanize/py.go:566",
-        "change": "'1' -> '2'"
-      },
-      {
-        "where": "humanize/py.go:566",
-        "change": "'1' -> '0'"
-      },
-      {
-        "where": "humanize/py.go:568",
-        "change": "'||' -> '&&'"
-      },
-      {
-        "where": "humanize/py.go:568",
-        "change": "'0' -> '1'"
-      },
-      {
-        "where": "humanize/py.go:570",
-        "change": "'2' -> '3'"
-      },
-      {
-        "where": "humanize/py.go:570",
-        "change": "'2' -> '1'"
-      },
-      {
-        "where": "humanize/py.go:572",
-        "change": "'>' -> '>='"
-      },
-      {
-        "where": "humanize/py.go:572",
-        "change": "'0' -> '1'"
-      },
-      {
-        "where": "humanize/py.go:573",
-        "change": "'-' -> '+'"
-      },
-      {
-        "where": "humanize/py.go:573",
-        "change": "'1' -> '2'",
-        "why": "equivalent: as above, for an infinity"
-      },
-      {
-        "where": "humanize/py.go:573",
-        "change": "'1' -> '0'"
-      },
-      {
-        "where": "humanize/py.go:575",
-        "change": "'1' -> '2'"
-      },
-      {
-        "where": "humanize/py.go:575",
-        "change": "'1' -> '0'"
-      },
-      {
-        "where": "humanize/py.go:589",
-        "change": "'0' -> '1'"
-      },
-      {
-        "where": "humanize/py.go:613",
-        "change": "'true' -> 'false'"
-      },
-      {
-        "where": "humanize/py.go:615",
-        "change": "'true' -> 'false'"
-      },
-      {
-        "where": "humanize/py.go:617",
-        "change": "'true' -> 'false'"
-      },
-      {
-        "where": "humanize/py.go:625",
-        "change": "removed '!'"
-      },
-      {
-        "where": "humanize/py.go:625",
+        "where": "humanize/py.go:394",
         "change": "'0' -> '1'",
-        "why": "equivalent: isFinite is never called"
+        "why": "equivalent (same): n is not 0 here (IsInt64 takes 0), so Sign() is -1 or 1, and < 0, <= 0 and < 1 all mean negative."
       },
       {
-        "where": "humanize/py.go:625",
-        "change": "'&&' -> '||'"
+        "where": "humanize/py.go:405",
+        "change": "'0' -> '1'",
+        "why": "equivalent (dead): For 'r' formatFloatShort sets the precision to 0 itself."
       },
       {
-        "where": "humanize/py.go:625",
-        "change": "removed '!'"
+        "where": "humanize/py.go:453",
+        "change": "'<' -> '<='",
+        "why": "equivalent (domain): pyASCII gets only repr() of numbers (a printf %a of a float, a !a field of a number), which is ASCII, so 0x80 never occurs."
       },
       {
-        "where": "humanize/py.go:637",
-        "change": "'<' -> '<='"
+        "where": "humanize/py.go:472",
+        "change": "'<=' -> '<'",
+        "why": "equivalent (domain): Only U+00FF moves to the \\u branch: repr() of a str prints U+00FF as it is (printable), and pyASCII sees only ASCII, so it is never escaped."
       },
       {
-        "where": "humanize/py.go:637",
-        "change": "'0' -> '1'"
+        "where": "humanize/py.go:510",
+        "change": "'<' -> '<='",
+        "why": "equivalent (domain): 0x7f is caught by the case above, so it never reaches this one."
       },
       {
-        "where": "humanize/py.go:637",
-        "change": "'<' -> '<='"
+        "where": "humanize/py.go:557",
+        "change": "'==' -> '!='",
+        "why": "equivalent (domain): With two equal floats the mutant returns 2 instead of 0; the only callers with two floats are less and greater (clamp's bounds), which test for -1 and 1, so neither result counts."
       },
       {
-        "where": "humanize/py.go:637",
-        "change": "'0' -> '1'"
+        "where": "humanize/py.go:560",
+        "change": "'2' -> '3'",
+        "why": "equivalent (domain): An unordered result (a NaN against a float): every caller tests the result for -1, 0 or 1 (less, greater, and number.go's == 0 and != 0), so 2 and 3 read the same; shadow/oracle.jsonl has NaN bounds and kills the mutant that returns 1."
       },
       {
-        "where": "humanize/py.go:645",
-        "change": "'0' -> '1'"
+        "where": "humanize/py.go:564",
+        "change": "'2' -> '3'",
+        "why": "equivalent (domain): An infinite or NaN a with an int b comes only from intword (a format such as '%.0sinf'), which tests the result for == 0 only; -1, 1, 2 and 3 all fail it, then math.ceil raises as before."
       },
       {
-        "where": "humanize/py.go:645",
-        "change": "'<' -> '<='"
+        "where": "humanize/py.go:564",
+        "change": "'2' -> '1'",
+        "why": "equivalent (domain): An infinite or NaN a with an int b comes only from intword (a format such as '%.0sinf'), which tests the result for == 0 only; -1, 1, 2 and 3 all fail it, then math.ceil raises as before."
       },
       {
-        "where": "humanize/py.go:645",
-        "change": "'0' -> '1'"
+        "where": "humanize/py.go:566",
+        "change": "'>' -> '>='",
+        "why": "equivalent (domain): An infinite or NaN a with an int b comes only from intword (a format such as '%.0sinf'), which tests the result for == 0 only; -1, 1, 2 and 3 all fail it, then math.ceil raises as before."
       },
       {
-        "where": "humanize/py.go:645",
-        "change": "'<' -> '<='"
+        "where": "humanize/py.go:566",
+        "change": "'0' -> '1'",
+        "why": "equivalent (domain): An infinite or NaN a with an int b comes only from intword (a format such as '%.0sinf'), which tests the result for == 0 only; -1, 1, 2 and 3 all fail it, then math.ceil raises as before."
       },
       {
-        "where": "humanize/py.go:645",
-        "change": "'0' -> '1'"
+        "where": "humanize/py.go:567",
+        "change": "'1' -> '2'",
+        "why": "equivalent (domain): An infinite or NaN a with an int b comes only from intword (a format such as '%.0sinf'), which tests the result for == 0 only; -1, 1, 2 and 3 all fail it, then math.ceil raises as before."
       },
       {
-        "where": "humanize/strformat.go:25",
-        "change": "'2' -> '3'"
+        "where": "humanize/py.go:569",
+        "change": "'-' -> '+'",
+        "why": "equivalent (domain): An infinite or NaN a with an int b comes only from intword (a format such as '%.0sinf'), which tests the result for == 0 only; -1, 1, 2 and 3 all fail it, then math.ceil raises as before."
+      },
+      {
+        "where": "humanize/py.go:569",
+        "change": "'1' -> '2'",
+        "why": "equivalent (domain): An infinite or NaN a with an int b comes only from intword (a format such as '%.0sinf'), which tests the result for == 0 only; -1, 1, 2 and 3 all fail it, then math.ceil raises as before."
+      },
+      {
+        "where": "humanize/py.go:573",
+        "change": "'2' -> '3'",
+        "why": "equivalent (domain): An unordered result (a NaN b): every caller tests the result for -1, 0 or 1, so 2 and 3 read the same; shadow/oracle.jsonl kills the mutant that returns 1."
+      },
+      {
+        "where": "humanize/py.go:575",
+        "change": "'>' -> '>='",
+        "why": "equivalent (same): fb is +inf or -inf here (NaN returned above), so fb > 0, fb >= 0 and fb > 1 agree."
+      },
+      {
+        "where": "humanize/py.go:575",
+        "change": "'0' -> '1'",
+        "why": "equivalent (same): fb is +inf or -inf here (NaN returned above), so fb > 0, fb >= 0 and fb > 1 agree."
+      },
+      {
+        "where": "humanize/py.go:592",
+        "change": "'0' -> '1'",
+        "why": "equivalent (domain): intTrueDiv never overflows to -inf: intword divides a positive n by a power of ten, and metric divides an int below 10**33 in magnitude by a power of ten."
+      },
+      {
+        "where": "humanize/py.go:616",
+        "change": "'true' -> 'false'",
+        "why": "equivalent (domain): Only trueDiv reads the flag; for True it then divides float(True) = 1.0 by 1.0 (metric's bucket for 1 is 0), the same as the int division."
+      },
+      {
+        "where": "humanize/py.go:618",
+        "change": "'true' -> 'false'",
+        "why": "equivalent (domain): Only trueDiv reads the flag; metric(False) has exponent 0 and divides 0.0 by 1.0, the same as the int division."
+      },
+      {
+        "where": "humanize/py.go:634",
+        "change": "'<' -> '<='",
+        "why": "equivalent (domain): floorDiv is called only with b = 3 and adjusts only when a % 3 != 0, so a != 0; then a < 1, a <= 0 and a < 0 agree, and b < 1, b <= 0, b < 0 are all false."
+      },
+      {
+        "where": "humanize/py.go:634",
+        "change": "'0' -> '1'",
+        "why": "equivalent (domain): floorDiv is called only with b = 3 and adjusts only when a % 3 != 0, so a != 0; then a < 1, a <= 0 and a < 0 agree, and b < 1, b <= 0, b < 0 are all false."
+      },
+      {
+        "where": "humanize/py.go:634",
+        "change": "'<' -> '<='",
+        "why": "equivalent (domain): floorDiv is called only with b = 3 and adjusts only when a % 3 != 0, so a != 0; then a < 1, a <= 0 and a < 0 agree, and b < 1, b <= 0, b < 0 are all false."
+      },
+      {
+        "where": "humanize/py.go:634",
+        "change": "'0' -> '1'",
+        "why": "equivalent (domain): floorDiv is called only with b = 3 and adjusts only when a % 3 != 0, so a != 0; then a < 1, a <= 0 and a < 0 agree, and b < 1, b <= 0, b < 0 are all false."
+      },
+      {
+        "where": "humanize/py.go:642",
+        "change": "'0' -> '1'",
+        "why": "equivalent (domain): floorMod is called only with b = 3: m != 1 differs from m != 0 only for m in {0, 1}, where the sign test is false anyway; for m != 0, m < 1 and m <= 0 are m < 0; b < 1 and b <= 0 are false like b < 0."
+      },
+      {
+        "where": "humanize/py.go:642",
+        "change": "'<' -> '<='",
+        "why": "equivalent (domain): floorMod is called only with b = 3: m != 1 differs from m != 0 only for m in {0, 1}, where the sign test is false anyway; for m != 0, m < 1 and m <= 0 are m < 0; b < 1 and b <= 0 are false like b < 0."
+      },
+      {
+        "where": "humanize/py.go:642",
+        "change": "'0' -> '1'",
+        "why": "equivalent (domain): floorMod is called only with b = 3: m != 1 differs from m != 0 only for m in {0, 1}, where the sign test is false anyway; for m != 0, m < 1 and m <= 0 are m < 0; b < 1 and b <= 0 are false like b < 0."
+      },
+      {
+        "where": "humanize/py.go:642",
+        "change": "'<' -> '<='",
+        "why": "equivalent (domain): floorMod is called only with b = 3: m != 1 differs from m != 0 only for m in {0, 1}, where the sign test is false anyway; for m != 0, m < 1 and m <= 0 are m < 0; b < 1 and b <= 0 are false like b < 0."
+      },
+      {
+        "where": "humanize/py.go:642",
+        "change": "'0' -> '1'",
+        "why": "equivalent (domain): floorMod is called only with b = 3: m != 1 differs from m != 0 only for m in {0, 1}, where the sign test is false anyway; for m != 0, m < 1 and m <= 0 are m < 0; b < 1 and b <= 0 are false like b < 0."
+      },
+      {
+        "where": "humanize/py.go:652",
+        "change": "'>=' -> '>'",
+        "why": "detected (slow): call 4 of shadow/slow/digest.jsonl gives a different answer, as replayed on this mutant on its own."
+      },
+      {
+        "where": "humanize/py.go:652",
+        "change": "'<=' -> '<'",
+        "why": "detected (slow): call 13 of shadow/slow/digest.jsonl gives a different answer, as replayed on this mutant on its own."
+      },
+      {
+        "where": "humanize/py.go:653",
+        "change": "'0' -> '1'",
+        "why": "detected (slow): call 11 of shadow/slow/digest.jsonl gives a different answer, as replayed on this mutant on its own."
+      },
+      {
+        "where": "humanize/py.go:654",
+        "change": "'<' -> '<='",
+        "why": "equivalent (same): i is 0 here and t is never empty (validFloatSyntax needs a digit), so i < len(t) and i <= len(t) are both true."
+      },
+      {
+        "where": "humanize/py.go:654",
+        "change": "'&&' -> '||'",
+        "why": "detected (slow): call 11 of shadow/slow/digest.jsonl gives a different answer, as replayed on this mutant on its own."
+      },
+      {
+        "where": "humanize/py.go:654",
+        "change": "'==' -> '!='",
+        "why": "detected (slow): call 11 of shadow/slow/digest.jsonl gives a different answer, as replayed on this mutant on its own."
+      },
+      {
+        "where": "humanize/py.go:654",
+        "change": "'||' -> '&&'",
+        "why": "detected (slow): call 15 of shadow/slow/digest.jsonl gives a different answer, as replayed on this mutant on its own."
+      },
+      {
+        "where": "humanize/py.go:654",
+        "change": "'==' -> '!='",
+        "why": "detected (slow): call 11 of shadow/slow/digest.jsonl gives a different answer, as replayed on this mutant on its own."
+      },
+      {
+        "where": "humanize/py.go:657",
+        "change": "'==' -> '!='",
+        "why": "detected (slow): call 11 of shadow/slow/digest.jsonl gives a different answer, as replayed on this mutant on its own."
+      },
+      {
+        "where": "humanize/py.go:664",
+        "change": "'-' -> '+'",
+        "why": "detected (slow): call 14 of shadow/slow/digest.jsonl gives a different answer, as replayed on this mutant on its own."
+      },
+      {
+        "where": "humanize/py.go:664",
+        "change": "'0' -> '1'",
+        "why": "equivalent (same): fraclen starts at 0 or 1 only when the number has digits before the point (otherwise the zeros branch sets it); then ndigits >= fraclen + 1, so a fraclen over 10**9 by one more means ndigits is over 10**9 too, and float() refuses either way."
+      },
+      {
+        "where": "humanize/py.go:665",
+        "change": "'==' -> '!='",
+        "why": "detected (slow): call 4 of shadow/slow/digest.jsonl gives a different answer, as replayed on this mutant on its own."
+      },
+      {
+        "where": "humanize/py.go:667",
+        "change": "'==' -> '!='",
+        "why": "detected (slow): call 11 of shadow/slow/digest.jsonl gives a different answer, as replayed on this mutant on its own."
+      },
+      {
+        "where": "humanize/py.go:667",
+        "change": "'0' -> '1'",
+        "why": "detected (slow): call 11 of shadow/slow/digest.jsonl gives a different answer, as replayed on this mutant on its own."
+      },
+      {
+        "where": "humanize/py.go:669",
+        "change": "'==' -> '!='",
+        "why": "detected (slow): call 22 of shadow/slow/digest.jsonl gives a different answer, as replayed on this mutant on its own."
+      },
+      {
+        "where": "humanize/py.go:672",
+        "change": "'-' -> '+'",
+        "why": "detected (slow): call 20 of shadow/slow/digest.jsonl gives a different answer, as replayed on this mutant on its own."
+      },
+      {
+        "where": "humanize/py.go:678",
+        "change": "'-' -> '+'",
+        "why": "detected (slow): call 10 of shadow/slow/digest.jsonl gives a different answer, as replayed on this mutant on its own."
+      },
+      {
+        "where": "humanize/py.go:679",
+        "change": "'-' -> '+'",
+        "why": "detected (slow): call 10 of shadow/slow/digest.jsonl gives a different answer, as replayed on this mutant on its own."
+      },
+      {
+        "where": "humanize/py.go:681",
+        "change": "'<=' -> '<'",
+        "why": "detected (slow): call 20 of shadow/slow/digest.jsonl gives a different answer, as replayed on this mutant on its own."
+      },
+      {
+        "where": "humanize/py.go:681",
+        "change": "'1000000000' -> '1000000001'",
+        "why": "detected (slow): call 21 of shadow/slow/digest.jsonl gives a different answer, as replayed on this mutant on its own."
+      },
+      {
+        "where": "humanize/py.go:681",
+        "change": "'1000000000' -> '999999999'",
+        "why": "detected (slow): call 20 of shadow/slow/digest.jsonl gives a different answer, as replayed on this mutant on its own."
+      },
+      {
+        "where": "humanize/py.go:681",
+        "change": "'&&' -> '||'",
+        "why": "detected (slow): call 11 of shadow/slow/digest.jsonl gives a different answer, as replayed on this mutant on its own."
+      },
+      {
+        "where": "humanize/py.go:681",
+        "change": "'<=' -> '<'",
+        "why": "detected (slow): call 20 of shadow/slow/digest.jsonl gives a different answer, as replayed on this mutant on its own."
+      },
+      {
+        "where": "humanize/py.go:681",
+        "change": "'1000000000' -> '1000000001'",
+        "why": "detected (slow): call 21 of shadow/slow/digest.jsonl gives a different answer, as replayed on this mutant on its own."
+      },
+      {
+        "where": "humanize/py.go:681",
+        "change": "'1000000000' -> '999999999'",
+        "why": "detected (slow): call 20 of shadow/slow/digest.jsonl gives a different answer, as replayed on this mutant on its own."
+      },
+      {
+        "where": "humanize/strformat.go:26",
+        "change": "'47' -> '46'",
+        "why": "open (terabytes): Moves the MemoryError limit down to 2**46 bytes; between 2**46 and 2**47 bytes CPython builds the string when the request is below about 0.9966 * 2**47 bytes (measured), so the original would fill terabytes, and the unchanged port answers unsupported there."
       },
       {
         "where": "humanize/strformat.go:29",
-        "change": "'<=' -> '<'"
+        "change": "'>' -> '>='",
+        "why": "detected (slow): call 3 of shadow/slow/digest.jsonl gives a different answer, as replayed on this mutant on its own."
       },
       {
-        "where": "humanize/strformat.go:38",
-        "change": "'1' -> '0'"
+        "where": "humanize/strformat.go:29",
+        "change": "'1' -> '2'",
+        "why": "open (port-limit): Moves the port's 2**30-character limit up, so the mutant pads to widths the port refuses. Above 2**30 the unchanged port answers unsupported, which never matches, so no tape it passes can tell them apart; shadow/slow/digest.jsonl kills the mutants of this limit that move it down or to >=."
+      },
+      {
+        "where": "humanize/strformat.go:29",
+        "change": "'30' -> '31'",
+        "why": "open (port-limit): Moves the port's 2**30-character limit up, so the mutant pads to widths the port refuses. Above 2**30 the unchanged port answers unsupported, which never matches, so no tape it passes can tell them apart; shadow/slow/digest.jsonl kills the mutants of this limit that move it down or to >=."
+      },
+      {
+        "where": "humanize/strformat.go:29",
+        "change": "'30' -> '29'",
+        "why": "detected (slow): call 3 of shadow/slow/digest.jsonl gives a different answer, as replayed on this mutant on its own."
+      },
+      {
+        "where": "humanize/strformat.go:37",
+        "change": "'1' -> '2'",
+        "why": "open (terabytes): Counts one-byte text as two bytes per character, so the mutant raises MemoryError from 2**46 one-byte characters; CPython builds the string when the request is below about 0.9966 * 2**47 bytes (measured), so the original would fill terabytes, and the unchanged port answers unsupported there."
+      },
+      {
+        "where": "humanize/strformat.go:39",
+        "change": "'>' -> '>='",
+        "why": "open (terabytes): Counts U+FFFF as four bytes per character instead of two; it differs only for a U+FFFF result of 2**45 to 2**46 characters; CPython builds the string when the request is below about 0.9966 * 2**47 bytes (measured), so the original would fill terabytes, and the unchanged port answers unsupported there."
       },
       {
         "where": "humanize/strformat.go:40",
-        "change": "'2' -> '3'"
+        "change": "'4' -> '5'",
+        "why": "open (terabytes): Five bytes per character move the limit for four-byte text from 2**45 down to 2**47/5 characters; in between CPython builds the string when the request is below about 0.9966 * 2**47 bytes (measured), so the original would fill terabytes, and the unchanged port answers unsupported there."
       },
       {
-        "where": "humanize/strformat.go:50",
-        "change": "'1' -> '2'"
+        "where": "humanize/strformat.go:42",
+        "change": "'>' -> '>='",
+        "why": "open (terabytes): Counts U+00FF as two bytes per character instead of one; it differs only for a result of 2**46 to 2**47 characters; CPython builds the string when the request is below about 0.9966 * 2**47 bytes (measured), so the original would fill terabytes, and the unchanged port answers unsupported there."
       },
       {
-        "where": "humanize/strformat.go:69",
-        "change": "'>=' -> '>'"
+        "where": "humanize/strformat.go:43",
+        "change": "'2' -> '3'",
+        "why": "open (terabytes): Three bytes per character move the limit for two-byte text from 2**46 down to 2**47/3 characters; in between CPython builds the string when the request is below about 0.9966 * 2**47 bytes (measured), so the original would fill terabytes, and the unchanged port answers unsupported there."
       },
       {
-        "where": "humanize/strformat.go:69",
-        "change": "'&&' -> '||'"
+        "where": "humanize/strformat.go:104",
+        "change": "'>=' -> '>'",
+        "why": "equivalent (message): With '{' at the end the mutant enters the loop, which raises ValueError ('expected }') at once, as the original raises ValueError here."
       },
       {
-        "where": "humanize/strformat.go:69",
-        "change": "'>=' -> '>'"
+        "where": "humanize/strformat.go:135",
+        "change": "'>=' -> '>'",
+        "why": "equivalent (message): With '!' at the end the next check raises ValueError, as the original does here."
       },
       {
-        "where": "humanize/strformat.go:88",
-        "change": "'true' -> 'false'"
+        "where": "humanize/strformat.go:176",
+        "change": "'false' -> 'true'",
+        "why": "equivalent (domain): A field name holding '[' always raises at the '[' in fieldAccess (TypeError: numbers are not subscriptable, or ValueError for an empty or unclosed key) before anything after the ']' is read, and the field number before it is the same; so where the name ends after ']' changes nothing."
       },
       {
-        "where": "humanize/strformat.go:105",
-        "change": "'2' -> '3'"
+        "where": "humanize/strformat.go:187",
+        "change": "'+' -> '-'",
+        "why": "equivalent (domain): fieldEnd has already refused a '!' with nothing after it, so k+1 < len(field) always holds here."
       },
       {
-        "where": "humanize/strformat.go:125",
-        "change": "'1' -> '0'"
+        "where": "humanize/strformat.go:187",
+        "change": "'1' -> '0'",
+        "why": "equivalent (domain): fieldEnd has already refused a '!' with nothing after it, so k+1 < len(field) always holds here."
       },
       {
-        "where": "humanize/strformat.go:158",
-        "change": "'-' -> '+'"
+        "where": "humanize/strformat.go:187",
+        "change": "'>=' -> '>'",
+        "why": "equivalent (domain): fieldEnd has already refused a '!' with nothing after it, so k+1 < len(field) always holds here."
       },
       {
-        "where": "humanize/strformat.go:158",
-        "change": "'1' -> '0'"
+        "where": "humanize/strformat.go:191",
+        "change": "'2' -> '3'",
+        "why": "equivalent (domain): When k+2 is the last index, the character there is ':' (fieldEnd checked it) and field[k+3:] is '', the spec both versions end with."
       },
       {
-        "where": "humanize/strformat.go:170",
-        "change": "'<' -> '<='"
+        "where": "humanize/strformat.go:262",
+        "change": "'0' -> '1'",
+        "why": "equivalent (dead): The number is ignored when the second result is false."
       },
       {
-        "where": "humanize/strformat.go:170",
-        "change": "'0' -> '1'"
+        "where": "humanize/strformat.go:290",
+        "change": "'<' -> '<='",
+        "why": "equivalent (domain): rest starts with '[', so a ']' is found at index 1 or later, never 0."
       },
       {
-        "where": "humanize/strformat.go:181",
-        "change": "'<' -> '<='"
-      },
-      {
-        "where": "humanize/strformat.go:181",
-        "change": "'0' -> '1'"
-      },
-      {
-        "where": "humanize/strformat.go:185",
-        "change": "'+' -> '-'"
-      },
-      {
-        "where": "humanize/strformat.go:185",
-        "change": "'1' -> '0'"
-      },
-      {
-        "where": "humanize/strformat.go:207",
-        "change": "'0' -> '1'"
-      },
-      {
-        "where": "humanize/strformat.go:209",
-        "change": "'1' -> '2'"
-      },
-      {
-        "where": "humanize/strformat.go:209",
-        "change": "'1' -> '0'"
-      },
-      {
-        "where": "humanize/value.go:51",
-        "change": "'!=' -> '=='"
+        "where": "humanize/strformat.go:290",
+        "change": "'0' -> '1'",
+        "why": "equivalent (domain): rest starts with '[', so a ']' is found at index 1 or later, never 0."
       }
-    ],
-    "mutated": "humanize/*.go except *_test.go and the generated humanize/unicode_tables.go; -j 12, timeout 30 s per answer",
-    "before": {
-      "edge_calls": 18505,
-      "mutants": 1460,
-      "killed": 1033,
-      "survived": 356,
-      "unviable": 62,
-      "timeout": 9,
-      "score": 0.7437,
-      "wall": "26 min 47 s (an earlier run on a quieter machine: 12 min 23 s, same counts)"
-    },
-    "wall": "20 min 57 s on an Apple M5 Max shared with other jobs",
-    "survivors_reviewed": "a sample of 40 of the 356 first-run survivors (random.Random(1)) was classified by hand: 30 equivalent, 9 missed calls, 1 needing a call the recorder cannot write. The missed ones were killed by the 353 edge calls added; 31 sampled survivors remain and carry their reason here. The other survivors are not reviewed."
+    ]
   },
   "faults": [
     {
@@ -1575,5 +1684,5 @@
     "machine": "arm64, macOS"
   },
   "reproduce": "./verify.sh",
-  "verified": "2026-12-03"
+  "verified": "2026-12-10"
 }

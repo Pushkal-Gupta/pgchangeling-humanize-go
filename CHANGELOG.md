@@ -1,5 +1,27 @@
 # Changelog
 
+## v0.2.1
+
+- **MemoryError by bytes, not characters.** CPython stores a string with 1, 2 or 4 bytes
+  per character, as its widest character needs (the text already written ahead of a
+  field counts; a bool field is formatted on its own), and a request of 2\*\*47 bytes or
+  more fails at once on the recording machine. The port raised MemoryError only from
+  2\*\*48 characters and answered unsupported below, so a width of 2\*\*47 with a
+  one-byte fill, 2\*\*46 with a two-byte fill or 2\*\*45 with a four-byte one did not
+  match. Found by mutation testing; cases in `humanize/qa_test.go`.
+- **float() of more than 10\*\*9 digits.** CPython's float() refuses a string with more
+  than 10\*\*9 significant digits, or more than 10\*\*9 digits after the point, with
+  ValueError; the port parsed it. `naturalsize()` meets it when its printf format asks
+  for 2\*\*30 decimals. Found with the oracle tape below; a case in `humanize/qa_test.go`.
+- `shadow/oracle.jsonl` (219 calls) and `shadow/slow/digest.jsonl` (22 calls), both from
+  `fuzz/oracle_tape.py`: calls through the release-testing oracles in `qa/oracle/`, which
+  carry NaN and infinite floats, ints of more than 4,300 digits and answers of 2\*\*29
+  characters or more across a tape. Package `oracle` answers the oracles' names for the
+  adapter and `go test`. `go test -short` skips the slow tape.
+- `shadow/kill.jsonl` (183 calls, `fuzz/kill_tape.py`): calls recorded from the original
+  that kill mutants the other shadow tapes miss. Every surviving mutant is listed in
+  `shadow/verification.json` with the reason no tape can tell it apart.
+
 ## v0.2.0
 
 - **The module moved.** Its path is now `github.com/Pushkal-Gupta/pgchangeling-humanize-go`;

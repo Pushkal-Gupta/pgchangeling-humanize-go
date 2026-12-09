@@ -27,7 +27,7 @@ You need Go 1.22 or later and a C compiler (the port uses cgo for three C math
 functions, see below). Add the module to your project:
 
 ```sh
-go get github.com/Pushkal-Gupta/pgchangeling-humanize-go@v0.2.0
+go get github.com/Pushkal-Gupta/pgchangeling-humanize-go@v0.2.1
 ```
 
 ```go
@@ -116,7 +116,7 @@ None on the tapes. The port and the original differ only where no tape can look;
 
 ### Tapes
 
-All four tapes were recorded from humanize 4.17.0 on Python 3.12.3. Replayed with
+All seven tapes were recorded from humanize 4.17.0 on Python 3.12.3. Replayed with
 `go test`, and again with `pgchangeling replay`:
 
 | Tape | Calls | Where the calls came from | Match |
@@ -125,6 +125,9 @@ All four tapes were recorded from humanize 4.17.0 on Python 3.12.3. Replayed wit
 | `shadow/random.jsonl` | 4,000 | `fuzz/gen_tape.py`, seed 20261202: 400 calls per function, with huge ints, floats across the whole exponent range, numeric strings with signs, spaces, separators and non-ASCII digits, malformed strings, None, booleans, lists, dicts and random format strings | 4,000 of 4,000 |
 | `shadow/edge.jsonl` | 18,858 | `fuzz/edge_tape.py`: 3,000 format specifications on `clamp()` crossed with awkward values, 54 printf formats on `intword()` and `naturalsize()`, `metric()` and `fractional()` at rounding boundaries, text that `repr()` must escape, and characters Unicode added after 15.0; then 353 calls added after the mutation check (below) | 18,858 of 18,858 |
 | `shadow/holdout.jsonl` | 19,982 | the random generator, seed 7, 2,000 calls per function, recorded after the port matched the other tapes and never used to change anything | 19,982 of 19,982 |
+| `shadow/kill.jsonl` | 183 | `fuzz/kill_tape.py`: calls that kill mutants the other tapes miss, found by replaying candidates on each surviving mutant (see Mutation testing) | 183 of 183 |
+| `shadow/oracle.jsonl` | 219 | `fuzz/oracle_tape.py`: values JSON cannot carry, through the oracles in `qa/oracle/` (below): NaN and infinite floats as arguments, and ints of 4,300 to 5,000 digits | 219 of 219 |
+| `shadow/slow/digest.jsonl` | 22 | `fuzz/oracle_tape.py --digest`: answers of 2\*\*29 characters to just over 10\*\*9 and 2\*\*30, recorded as their length and SHA-256 through `qa/oracle/digest.py`, at the port's limits of 2\*\*30 characters and at float()'s limit of 10\*\*9 digits; about three minutes to replay, so `go test -short` leaves it out | 22 of 22 |
 
 In the original, 7,594 of the edge calls, 355 of the random calls and 1,765 of the holdout
 calls end in an exception, mostly from bad format strings. The first 18,505 lines of the
@@ -137,6 +140,34 @@ edge tape are the edge tape of v0.1.0, byte for byte.
 - An exception matches when the port raises the same Python exception type; the message
   is not compared.
 - A call the port does not support answers `unsupported`, which never matches.
+
+### Oracles for values a tape cannot carry
+
+JSON has no NaN or infinity, the recorder cannot write an int of more than 4,300 digits
+(Python's default limit on int-to-text conversion), and an answer of a gigabyte does not
+belong on a tape line. Three release-testing oracles in `qa/oracle/` carry such values;
+each changes only how a value crosses the tape, never what the original computes, and the
+adapter and `go test` answer the same names in package `oracle` (`oracle/oracle.go`), then
+call the port's own function. Like the adapter, that package is test plumbing and is not
+mutated. They are used by `shadow/oracle.jsonl` and `shadow/slow/digest.jsonl` only.
+
+- [`special_float.py`](qa/oracle/special_float.py), `special_float:<fn>(convert, *args,
+  **kwargs)`: each argument named in `convert` (a position in `args`, from 0, or a
+  keyword) is the text `"nan"`, `"inf"` or `"-inf"`, turned into `float(text)` before
+  humanize's `<fn>` is called. The port reads the text with `strconv.ParseFloat`.
+- [`big_int.py`](qa/oracle/big_int.py), `big_int:<fn>(convert, *args, **kwargs)`: each
+  argument named in `convert` is an int in decimal text, turned into `int(text)` with the
+  limit lifted for that conversion only; humanize's `<fn>` then runs under the default
+  limit, on which its own answer depends. The port reads the text with `math/big`.
+- [`digest.py`](qa/oracle/digest.py), `digest:<fn>(*args, **kwargs)`: calls humanize's
+  `<fn>` unchanged and records a str answer as `"<length> <sha256>"`, its length in
+  characters and the SHA-256 of its UTF-8 bytes in hex; None and exceptions pass through.
+  The port computes the same over its own answer.
+
+Recording needs the oracles on the path: `PYTHONPATH=qa/oracle:qa/work/orig python
+fuzz/oracle_tape.py shadow/oracle.jsonl`, and with `--digest shadow/slow/digest.jsonl` for
+the digest calls. Those build answers of about 1 GiB: the original takes one to two
+seconds for each, the port one to about fifteen.
 
 ### Coverage of the original
 
@@ -154,7 +185,8 @@ and leaves out the time functions, the locale machinery and the version file.
 | holdout | 201 of 210 | 74 of 82 |
 | all four | 208 of 210 | 80 of 82 |
 
-The two lines no tape runs are in `number.py`: the last `return ""` of
+The two lines none of the four tapes runs are in `number.py` (`shadow/oracle.jsonl`, which
+runs the first of them, was not measured): the last `return ""` of
 `_format_not_finite`, which its callers only reach with NaN or an infinity, and the
 translation of `intcomma()`'s separators for a locale other than English. The reports are
 `shadow/*.coverage.json`.
@@ -169,6 +201,26 @@ adapter and replayed every tape. A mutant is killed when a call that matched now
 |---|---|---|---|---|---|
 | Before (edge tape of 18,505 calls) | 1,033 | 356 | 9 | 62 | 74.4% |
 | After (edge tape of 18,858 calls) | 1,057 | 332 | 9 | 62 | 76.1% |
+
+With the kill tape and the MemoryError fix (1,548 mutants, `--artifact adapter`, `-j 4`,
+1 h 9 min): 1,189 killed, 275 survived, 8 timed out, 69 unviable, 7 equivalent by
+identical build output; reviewed score 96.4%, with 45 survivors that need a value no JSON
+tape can carry.
+
+With the oracle tapes and the float() fix (1,585 mutants, the same options, `--timeout 30`,
+52 min): 1,212 killed, 290 survived, 7 timed out, 69 unviable, 7 equivalent by identical
+build output; the tool's score is 80.7%. Every survivor was then reviewed and carries its
+reason in `shadow/verification.json`:
+
+| Survivors | Count | Reason |
+|---|---|---|
+| Equivalent | 239 | no call of the original can tell them apart |
+| Detected by `shadow/slow/digest.jsonl` | 33 | each mutant built and replayed on that tape on its own, which the run leaves out (about three minutes a mutant): 9 at the port's 2\*\*30 limits on a result, a precision and a width, 24 in float()'s limit of 10\*\*9 digits |
+| Open | 18 | 10 move a limit above which the unchanged port answers unsupported, so no tape it passes can show them; 6 differ only where the original would fill terabytes before MemoryError; 2 need an int argument of over 300 million digits |
+
+All 7 timeouts hang on, or first fail, a tape call the original answers in microseconds.
+Reviewed score: (1,212 + 7 + 33) / (1,585 - 69 - 7 - 239) = 98.6%; without the slow tape,
+96.0%. The 18 open survivors keep it below 100%.
 
 With `-j 12` on an Apple M5 Max that other jobs were also using, the runs took 26 min
 47 s and 20 min 57 s; an earlier run on a quieter machine took 12 min 23 s, with the same
@@ -226,7 +278,9 @@ would. [LOG.md](LOG.md) has each iteration of the replay loop and the fault chec
   string of gigabytes, and the port answers unsupported rather than build it. Above
   that, both raise `ValueError`.
 - NaN and infinity as float arguments, and ints of more than 4,300 digits, which JSON
-  cannot carry. The strings `"nan"` and `"inf"` are on the tapes.
+  cannot carry, are on `shadow/oracle.jsonl` only, through the oracles above, for
+  `clamp()`, `intcomma()` and the other number functions. The strings `"nan"` and
+  `"inf"` are on the other tapes.
 - Other platforms: the tapes were recorded and replayed on one arm64 machine under macOS;
   the C `log`, `log10` and `pow` of another C library may round differently.
 - Unicode versions: the character tables are those of Python 3.12 (Unicode 15.0).

@@ -11,6 +11,7 @@ import (
 	"os"
 
 	"github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize"
+	"github.com/Pushkal-Gupta/pgchangeling-humanize-go/oracle"
 )
 
 func main() {
@@ -49,7 +50,7 @@ func answer(line []byte) map[string]any {
 			kwargs, _ = d.Vals[i].(*humanize.Dict)
 		}
 	}
-	res, err := humanize.Call(fn, args, kwargs)
+	res, err := oracle.Call(fn, args, kwargs) // humanize.Call, and the names of qa/oracle/
 	var pe *humanize.PyError
 	switch {
 	case errors.As(err, &pe):

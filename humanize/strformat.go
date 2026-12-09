@@ -15,17 +15,35 @@ type Unsupported struct{ What string }
 
 func unsupported(what string) { panic(&Unsupported{What: what}) }
 
-// checkLength guards a result padded to n characters. CPython raises MemoryError when it
-// cannot allocate the string (measured on the recording machine for 2**48 characters and
-// more); below that it builds a string of up to terabytes, which the port does not: above
+// checkLength guards a result padded to n characters, which CPython stores with one, two
+// or four bytes per character as the widest character of text needs (charKind). CPython
+// raises MemoryError when it cannot allocate the string: on the recording machine (arm64
+// macOS, a user address space of less than 2**47 bytes) every request of 2**47 bytes or
+// more fails at once; requests from about 0.9966 * 2**47 bytes fail too, by what else is
+// mapped. Below that it builds a string of up to terabytes, which the port does not: above
 // 2**30 characters it answers unsupported.
-func checkLength(n int) {
-	if n >= 1<<48 {
+func checkLength(n int, text string) {
+	if n >= (1<<47)/charKind(text) {
 		raise("MemoryError", "")
 	}
 	if n > 1<<30 {
 		unsupported("a result of more than 2**30 characters")
 	}
+}
+
+// charKind is the number of bytes per character of a CPython string whose widest character
+// is the widest in s: 1 up to U+00FF, 2 up to U+FFFF and 4 above.
+func charKind(s string) int {
+	kind := 1
+	for _, r := range s {
+		if r > 0xffff {
+			return 4
+		}
+		if r > 0xff {
+			kind = 2
+		}
+	}
+	return kind
 }
 
 type autoNumber struct {
@@ -70,7 +88,7 @@ func buildString(template string, args []Value, an *autoNumber, depth int) strin
 		j := fieldEnd(rs, start)
 		field := rs[start:j]
 		i = j + 1
-		out.WriteString(renderField(field, args, an, depth))
+		out.WriteString(renderField(field, args, an, depth, out.String()))
 	}
 	return out.String()
 }
@@ -145,7 +163,8 @@ func fieldEnd(rs []rune, start int) int {
 	return i
 }
 
-func renderField(field []rune, args []Value, an *autoNumber, depth int) string {
+// renderField formats one replacement field; before is the text the result already holds.
+func renderField(field []rune, args []Value, an *autoNumber, depth int, before string) string {
 	// field_name [! conversion] [: format_spec]; brackets in the name may hold ':' or '!'.
 	k := 0
 	bracket := false
@@ -224,7 +243,12 @@ func renderField(field []rune, args []Value, an *autoNumber, depth int) string {
 	if strings.ContainsRune(spec, '{') {
 		spec = buildString(spec, args, an, depth-1)
 	}
-	return pyFormat(v, spec)
+	// CPython formats an int, a float or a str straight into the result, whose text before
+	// the field then sets the width of its characters too; a bool is formatted on its own.
+	if _, ok := v.(bool); ok {
+		before = ""
+	}
+	return pyFormatAt(v, spec, before)
 }
 
 // fieldNumber is CPython's get_integer for a field name: every character must be a

@@ -1,7 +1,8 @@
-package humanize
+package humanize_test
 
 // Replays the recorded tapes in shadow/ and shadow/qa/ with go test, without PGchangeling:
-// every call must give the recorded result, or raise the recorded exception type.
+// every call must give the recorded result, or raise the recorded exception type. The
+// oracles' names (qa/oracle/, shadow/oracle.jsonl) are answered by package oracle.
 
 import (
 	"bufio"
@@ -10,12 +11,19 @@ import (
 	"os"
 	"path/filepath"
 	"testing"
+
+	. "github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize"
+	"github.com/Pushkal-Gupta/pgchangeling-humanize-go/oracle"
 )
 
 func TestTapes(t *testing.T) {
 	tapes, _ := filepath.Glob("../shadow/*.jsonl")
 	qa, _ := filepath.Glob("../shadow/qa/*.jsonl") // the release-testing tapes (qa/spec.toml)
 	tapes = append(tapes, qa...)
+	if !testing.Short() { // answers of about 1 GiB, about three minutes (fuzz/oracle_tape.py)
+		slow, _ := filepath.Glob("../shadow/slow/*.jsonl")
+		tapes = append(tapes, slow...)
+	}
 	if len(tapes) == 0 {
 		t.Skip("no tapes in ../shadow")
 	}
@@ -50,7 +58,7 @@ func TestTapes(t *testing.T) {
 				}
 				args, _ := get("args").([]Value)
 				kwargs, _ := get("kwargs").(*Dict)
-				got, gotErr := Call(get("fn").(string), args, kwargs)
+				got, gotErr := oracle.Call(get("fn").(string), args, kwargs)
 				want, wantErr := get("result"), get("error")
 				var pe *PyError
 				switch {

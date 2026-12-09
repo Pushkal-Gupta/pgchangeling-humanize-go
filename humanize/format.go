@@ -200,6 +200,7 @@ type fmtSpec struct {
 	thousands rune // 0, ',', '_', or '4' for underscores every four digits
 	precision int
 	typ       rune
+	before    string // the text written ahead of the field (see renderField)
 }
 
 func isAlign(r rune) bool { return r == '<' || r == '>' || r == '=' || r == '^' }
@@ -222,9 +223,9 @@ func getInteger(rs []rune, pos *int) (int, int) {
 	return n, consumed
 }
 
-func parseSpec(spec string, defaultType, defaultAlign rune, obj Value) fmtSpec {
+func parseSpec(spec string, defaultType, defaultAlign rune, obj Value, before string) fmtSpec {
 	rs := []rune(spec)
-	f := fmtSpec{fill: ' ', align: defaultAlign, width: -1, precision: -1, typ: defaultType}
+	f := fmtSpec{fill: ' ', align: defaultAlign, width: -1, precision: -1, typ: defaultType, before: before}
 	pos := 0
 	fillSet, alignSet := false, false
 	if len(rs)-pos >= 2 && isAlign(rs[pos+1]) {
@@ -390,7 +391,7 @@ func fillNumber(f fmtSpec, signChar rune, prefix, digits string, hasDecimal bool
 	}
 	nonDigit := len(sign) + runeLen(prefix) + nDecimal + runeLen(remainder)
 	if f.width > nonDigit+len(digits) {
-		checkLength(f.width)
+		checkLength(f.width, f.before+string(f.fill)+sign+prefix+digits+remainder)
 	}
 	minWidth := 0
 	if f.fill == '0' && f.align == '=' {
@@ -560,7 +561,7 @@ func formatString(s string, f fmtSpec) string {
 	n := len(rs)
 	pad := f.width - n
 	if pad > 0 {
-		checkLength(f.width)
+		checkLength(f.width, f.before+string(f.fill)+string(rs))
 	}
 	var lpad, rpad int
 	if pad > 0 {
@@ -579,19 +580,22 @@ func formatString(s string, f fmtSpec) string {
 }
 
 // pyFormat is format(v, spec).
-func pyFormat(v Value, spec string) string {
+func pyFormat(v Value, spec string) string { return pyFormatAt(v, spec, "") }
+
+// pyFormatAt is format(v, spec) written into a result that already holds before.
+func pyFormatAt(v Value, spec string, before string) string {
 	switch x := v.(type) {
 	case string:
 		if spec == "" {
 			return x
 		}
-		return formatString(x, parseSpec(spec, 's', '<', v))
+		return formatString(x, parseSpec(spec, 's', '<', v, before))
 	case bool, *big.Int:
 		if spec == "" {
 			return pyStr(v)
 		}
 		n, _ := asBigInt(x)
-		f := parseSpec(spec, 'd', '>', v)
+		f := parseSpec(spec, 'd', '>', v, before)
 		switch f.typ {
 		case 'b', 'c', 'd', 'o', 'x', 'X', 'n':
 			return formatLong(n, f)
@@ -603,7 +607,7 @@ func pyFormat(v Value, spec string) string {
 		if spec == "" {
 			return floatRepr(x)
 		}
-		f := parseSpec(spec, 0, '>', v)
+		f := parseSpec(spec, 0, '>', v, before)
 		switch f.typ {
 		case 0, 'e', 'E', 'f', 'F', 'g', 'G', 'n', '%':
 			return formatFloatSpec(x, f)

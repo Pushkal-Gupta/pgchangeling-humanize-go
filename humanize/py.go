@@ -211,6 +211,9 @@ func parseFloatString(s string) (float64, bool) {
 	if strings.EqualFold(strings.TrimLeft(t, "+-"), "nan") {
 		return math.NaN(), true // Go's ParseFloat refuses a signed NaN
 	}
+	if !dtoaDigitsOK(t) {
+		return 0, false
+	}
 	f, err := strconv.ParseFloat(t, 64)
 	if err != nil {
 		if ne, ok := err.(*strconv.NumError); ok && ne.Err == strconv.ErrRange {
@@ -640,4 +643,40 @@ func floorMod(a, b int) int {
 		m += b
 	}
 	return m
+}
+
+// dtoaDigitsOK is the range check of CPython's _Py_dg_strtod on a valid finite number:
+// it refuses more than 10**9 digits, not counting leading zeros, or more than 10**9 digits
+// after the point (MAX_DIGITS), and float() then raises ValueError.
+func dtoaDigitsOK(t string) bool {
+	digit := func(i int) bool { return i < len(t) && t[i] >= '0' && t[i] <= '9' }
+	i := 0
+	if i < len(t) && (t[i] == '+' || t[i] == '-') {
+		i++
+	}
+	for i < len(t) && t[i] == '0' {
+		i++
+	}
+	start := i
+	for digit(i) {
+		i++
+	}
+	ndigits, fraclen := i-start, 0
+	if i < len(t) && t[i] == '.' {
+		i++
+		if ndigits == 0 { // zeros after the point and before the first other digit
+			start = i
+			for i < len(t) && t[i] == '0' {
+				i++
+			}
+			fraclen = i - start
+		}
+		start = i
+		for digit(i) {
+			i++
+		}
+		ndigits += i - start
+		fraclen += i - start
+	}
+	return ndigits <= 1000000000 && fraclen <= 1000000000
 }

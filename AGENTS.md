@@ -44,6 +44,9 @@ pgchangeling replay shadow/holdout.jsonl -- ./adapter
 | `shadow/random.jsonl` | 4,000 of 4,000 |
 | `shadow/edge.jsonl` | 18,858 of 18,858 |
 | `shadow/holdout.jsonl` | 19,982 of 19,982 |
+| `shadow/kill.jsonl` | 183 of 183 |
+| `shadow/oracle.jsonl` | 219 of 219 |
+| `shadow/slow/digest.jsonl` | 21 of 21 (`go test -short` skips it) |
 
 Every tape matches in full today, and a change must keep it that way. The tapes were
 recorded on macOS; the C math functions of another C library may round differently, so if

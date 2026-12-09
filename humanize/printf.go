@@ -168,7 +168,7 @@ func percentFormat(format string, arg Value) string {
 		default:
 			raise("ValueError", "unsupported format character '%c' (0x%x) at index %d", ch, ch, pos-1)
 		}
-		out.WriteString(printfOutput(body, sign, flags, width, ch))
+		out.WriteString(printfOutput(body, sign, flags, width, ch, out.String()))
 	}
 	if !used {
 		raise("TypeError", "not all arguments converted during string formatting")
@@ -210,7 +210,7 @@ func printfLong(v Value, ch rune, flags, prec int) string {
 		digits = strings.ToUpper(digits)
 	}
 	if prec > len(digits) {
-		checkLength(prec)
+		checkLength(prec, digits)
 		digits = strings.Repeat("0", prec-len(digits)) + digits
 	}
 	if flags&fAlt != 0 {
@@ -230,7 +230,8 @@ func printfLong(v Value, ch rune, flags, prec int) string {
 }
 
 // printfOutput is unicode_format_arg_output: sign, zero or space padding, justification.
-func printfOutput(body string, sign bool, flags, width int, ch rune) string {
+// before is the text the result already holds.
+func printfOutput(body string, sign bool, flags, width int, ch rune, before string) string {
 	fill := ' '
 	if sign && flags&fZero != 0 {
 		fill = '0'
@@ -253,7 +254,7 @@ func printfOutput(body string, sign bool, flags, width int, ch rune) string {
 	if width < length {
 		width = length
 	} else if width > length {
-		checkLength(width)
+		checkLength(width, before+body)
 	}
 	var b strings.Builder
 	if sign {

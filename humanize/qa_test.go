@@ -6,6 +6,7 @@ package humanize
 import (
 	"errors"
 	"math/big"
+	"strings"
 	"testing"
 	"time"
 )
@@ -79,6 +80,16 @@ func TestQAFindings(t *testing.T) {
 		{"intword printf string width 2**48", "intword", []Value{1234567, "%281474976710656s"}, nil, "!MemoryError"},
 		{"naturalsize printf width 2**48", "naturalsize", []Value{3000, false, false, "%-281474976710656f"}, nil, "!MemoryError"},
 		{"naturalsize inf format 5", "naturalsize", []Value{"inf", false, false, 5}, nil, "!TypeError"},
+		// CPython stores 1, 2 or 4 bytes per character, as the widest character of the
+		// result needs, including the text written ahead of the field; a request of 2**47
+		// bytes or more fails at once (mutation testing, shadow/kill.jsonl). The port raised
+		// MemoryError only from 2**48 characters and answered unsupported below.
+		{"clamp width 2**47", "clamp", []Value{1, "{:>140737488355328}"}, nil, "!MemoryError"},
+		{"clamp two-byte fill 2**46", "clamp", []Value{1, "{:Ā>70368744177664}"}, nil, "!MemoryError"},
+		{"clamp four-byte fill 2**45", "clamp", []Value{1, "{:\U0001F600>35184372088832}"}, nil, "!MemoryError"},
+		{"clamp four-byte char 2**45", "clamp", []Value{0x1F600, "{:>35184372088832c}"}, nil, "!MemoryError"},
+		{"clamp two-byte text before 2**46", "clamp", []Value{1.5, "Ā{:>70368744177664}"}, nil, "!MemoryError"},
+		{"intword printf two-byte text before 2**46", "intword", []Value{1234567, "Ā%-70368744177664f"}, nil, "!MemoryError"},
 	}
 	for _, c := range cases {
 		done := make(chan struct{})
@@ -128,5 +139,24 @@ func TestQANaturalListLarge(t *testing.T) {
 		}
 	case <-time.After(10 * time.Second):
 		t.Fatal("natural_list of 3,000,000 items took over 10 s")
+	}
+}
+
+// float() of a str refuses more than 10**9 significant digits, or more than 10**9 digits
+// after the point (dtoa.c's MAX_DIGITS), as naturalsize() meets when its format gives
+// 2**30 decimals: the original raises ValueError (shadow/oracle.jsonl, digest:naturalsize).
+func TestFloatStringDigitLimit(t *testing.T) {
+	const n = 1000000000
+	zeros := strings.Repeat("0", n)
+	for _, s := range []string{"3." + zeros, "3" + zeros, "0." + zeros + "3", "-0." + zeros[1:] + "31",
+		"1" + zeros[:n/2] + "." + zeros[:n/2]} {
+		if _, ok := parseFloatString(s); ok {
+			t.Errorf("float() of %d characters (%.12s...): want ValueError", len(s), s)
+		}
+	}
+	for _, s := range []string{"0000" + zeros[:n-1] + "3", "0." + zeros[:n-1] + "3e5"} {
+		if !dtoaDigitsOK(s) {
+			t.Errorf("float() of %d characters (%.12s...): want a number", len(s), s)
+		}
 	}
 }
