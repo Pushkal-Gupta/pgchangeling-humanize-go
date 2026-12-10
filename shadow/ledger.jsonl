@@ -1,2 +1,8 @@
+{"date": "2026-12-10", "event": "release", "port": "humanize", "version": "0.1.0", "gated": false, "note": "released before the gate existed; recorded after the fact from tags and registries"}
+{"date": "2026-12-10", "event": "release", "port": "humanize", "version": "0.2.0", "gated": false, "note": "released before the gate existed; recorded after the fact from tags and registries"}
+{"date": "2026-12-10", "event": "release", "port": "humanize", "version": "0.2.1", "gated": false, "note": "released before the gate existed; recorded after the fact from tags and registries"}
+{"date": "2026-12-10", "event": "defect", "port": "humanize", "version": "0.1.0", "what": "parsed strings CPython's float() refuses (over 10**9 digits); fixed in 0.2.1"}
+{"date": "2026-12-10", "event": "defect", "port": "humanize", "version": "0.2.0", "what": "parsed strings CPython's float() refuses (over 10**9 digits); fixed in 0.2.1"}
+{"date": "2026-12-10", "event": "gate", "port": "humanize-go", "version": "0.2.1", "allowed": false, "stages": {"manifest": "pass", "fresh differential": "pass", "blind review": "fail", "API coverage": "pass", "README check": "fail"}}
 {"date": "2026-12-10", "event": "gate", "port": "humanize-go", "version": "0.2.2", "allowed": true, "stages": {"manifest": "pass", "fresh differential": "pass", "blind review": "pass", "API coverage": "pass", "README check": "pass"}}
 {"date": "2026-12-10", "event": "release", "port": "humanize-go", "version": "0.2.2", "gated": true, "note": "tag v0.2.2 pushed to GitHub; Go modules publish by tag"}
