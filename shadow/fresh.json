@@ -1,0 +1,60 @@
+{
+  "spec": "humanize.py",
+  "seed": 228096500666018,
+  "reference": {
+    "python": "3.12.3",
+    "implementation": "cpython",
+    "unicode": "15.0.0",
+    "int_max_str_digits": 4300,
+    "recursion_limit": 1000,
+    "caller_frames": 0
+  },
+  "exact": false,
+  "sweep": "default",
+  "calls": 2399947,
+  "matched": 2399947,
+  "agreement": 1.0,
+  "wilson95": [
+    0.9999983993593725,
+    1.0
+  ],
+  "unsupported": 0,
+  "calls_by_fn": {
+    "humanize:ordinal": 530885,
+    "humanize:intcomma": 266423,
+    "humanize:intword": 266423,
+    "humanize:apnumber": 266423,
+    "humanize:fractional": 266423,
+    "humanize:scientific": 266423,
+    "humanize:clamp": 266423,
+    "humanize:metric": 2073,
+    "humanize:naturalsize": 266423,
+    "humanize:natural_list": 2028
+  },
+  "sources": {
+    "probe:bool-as-int": 18,
+    "probe:control": 12,
+    "probe:empty-negative": 110,
+    "probe:float-edge": 234,
+    "probe:int-big": 234,
+    "probe:int-digit-limit": 106,
+    "probe:list-order": 5,
+    "probe:long": 4,
+    "probe:multi-byte": 25,
+    "probe:non-bmp": 13,
+    "probe:numstr-edge": 336,
+    "probe:recursion": 10,
+    "probe:regex": 51,
+    "probe:unicode-case": 20,
+    "probe:unicode-digits": 652,
+    "probe:whitespace": 330,
+    "probe:wrong-type": 59,
+    "random": 20000,
+    "sweep": 2377728
+  },
+  "skipped": {},
+  "groups": [],
+  "verdict": "pass",
+  "reasons": [],
+  "seconds": 177.8
+}

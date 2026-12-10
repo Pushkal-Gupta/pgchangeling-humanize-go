@@ -1,0 +1,288 @@
+{
+  "api": {
+    "tool": "pgchangeling api",
+    "original": {
+      "python": "/private/tmp/claude-501/s/565772230616/scratchpad/qc/venv312/bin/python",
+      "modules": [
+        "humanize"
+      ]
+    },
+    "source_sha256": "2b7b7764d090eb211b54160e375e6cfe8715cb2569ad7291b1ea4d8fca9415c6",
+    "files": [
+      "humanize/call.go",
+      "humanize/filesize.go",
+      "humanize/format.go",
+      "humanize/libm.go",
+      "humanize/number.go",
+      "humanize/printf.go",
+      "humanize/py.go",
+      "humanize/strformat.go",
+      "humanize/value.go"
+    ],
+    "counts": {
+      "function": {
+        "names": 19,
+        "ported": 10,
+        "through_adapter_only": 1,
+        "called_by_name": 10
+      }
+    },
+    "line": "API coverage: 10 of 19 public callables of the original ported, 10 called by name on a tape; not ported: activate, deactivate, decimal_separator, naturaldate, naturalday, naturaldelta, naturaltime, precisedelta, thousands_separator",
+    "adapter_logic_flags": []
+  },
+  "names": [
+    {
+      "module": "humanize",
+      "name": "activate",
+      "kind": "function",
+      "status": "missing",
+      "tape_calls": 0
+    },
+    {
+      "module": "humanize",
+      "name": "apnumber",
+      "kind": "function",
+      "status": "ported",
+      "via": "port",
+      "port": "humanize/call.go: Apnumber",
+      "tape_calls": 2476
+    },
+    {
+      "module": "humanize",
+      "name": "clamp",
+      "kind": "function",
+      "status": "ported",
+      "via": "adapter",
+      "tape_calls": 16761
+    },
+    {
+      "module": "humanize",
+      "name": "deactivate",
+      "kind": "function",
+      "status": "missing",
+      "tape_calls": 0
+    },
+    {
+      "module": "humanize",
+      "name": "decimal_separator",
+      "kind": "function",
+      "status": "missing",
+      "tape_calls": 0
+    },
+    {
+      "module": "humanize",
+      "name": "fractional",
+      "kind": "function",
+      "status": "ported",
+      "via": "port",
+      "port": "humanize/call.go: Fractional",
+      "tape_calls": 2539
+    },
+    {
+      "module": "humanize",
+      "name": "intcomma",
+      "kind": "function",
+      "status": "ported",
+      "via": "port",
+      "port": "humanize/call.go: Intcomma",
+      "tape_calls": 2717
+    },
+    {
+      "module": "humanize",
+      "name": "intword",
+      "kind": "function",
+      "status": "ported",
+      "via": "port",
+      "port": "humanize/call.go: Intword",
+      "tape_calls": 2886
+    },
+    {
+      "module": "humanize",
+      "name": "metric",
+      "kind": "function",
+      "status": "ported",
+      "via": "port",
+      "port": "humanize/call.go: Metric",
+      "tape_calls": 4623
+    },
+    {
+      "module": "humanize",
+      "name": "natural_list",
+      "kind": "function",
+      "status": "ported",
+      "via": "port",
+      "port": "humanize/call.go: NaturalList",
+      "tape_calls": 2471
+    },
+    {
+      "module": "humanize",
+      "name": "naturaldate",
+      "kind": "function",
+      "status": "missing",
+      "tape_calls": 0
+    },
+    {
+      "module": "humanize",
+      "name": "naturalday",
+      "kind": "function",
+      "status": "missing",
+      "tape_calls": 0
+    },
+    {
+      "module": "humanize",
+      "name": "naturaldelta",
+      "kind": "function",
+      "status": "missing",
+      "tape_calls": 0
+    },
+    {
+      "module": "humanize",
+      "name": "naturalsize",
+      "kind": "function",
+      "status": "ported",
+      "via": "port",
+      "port": "humanize/call.go: Naturalsize",
+      "tape_calls": 3895
+    },
+    {
+      "module": "humanize",
+      "name": "naturaltime",
+      "kind": "function",
+      "status": "missing",
+      "tape_calls": 0
+    },
+    {
+      "module": "humanize",
+      "name": "ordinal",
+      "kind": "function",
+      "status": "ported",
+      "via": "port",
+      "port": "humanize/call.go: Ordinal",
+      "tape_calls": 2540
+    },
+    {
+      "module": "humanize",
+      "name": "precisedelta",
+      "kind": "function",
+      "status": "missing",
+      "tape_calls": 0
+    },
+    {
+      "module": "humanize",
+      "name": "scientific",
+      "kind": "function",
+      "status": "ported",
+      "via": "port",
+      "port": "humanize/call.go: Scientific",
+      "tape_calls": 2809
+    },
+    {
+      "module": "humanize",
+      "name": "thousands_separator",
+      "kind": "function",
+      "status": "missing",
+      "tape_calls": 0
+    }
+  ],
+  "adapter_logic": [
+    {
+      "name": "apnumber",
+      "function": "humanize/call.go: apnumber",
+      "calls": 2000,
+      "matched_before": 2000,
+      "results_without_function": 1995,
+      "errors_without_function": 5,
+      "through": "bypass",
+      "adapter_only_results": 0,
+      "flag": false
+    },
+    {
+      "name": "fractional",
+      "function": "humanize/call.go: fractional",
+      "calls": 2000,
+      "matched_before": 2000,
+      "results_without_function": 2000,
+      "errors_without_function": 0,
+      "through": "bypass",
+      "adapter_only_results": 0,
+      "flag": false
+    },
+    {
+      "name": "intcomma",
+      "function": "humanize/call.go: intcomma",
+      "calls": 2000,
+      "matched_before": 2000,
+      "results_without_function": 1755,
+      "errors_without_function": 245,
+      "through": "bypass",
+      "adapter_only_results": 0,
+      "flag": false
+    },
+    {
+      "name": "intword",
+      "function": "humanize/call.go: intword",
+      "calls": 2000,
+      "matched_before": 2000,
+      "results_without_function": 1784,
+      "errors_without_function": 216,
+      "through": "bypass",
+      "adapter_only_results": 0,
+      "flag": false
+    },
+    {
+      "name": "metric",
+      "function": "humanize/call.go: metric",
+      "calls": 2000,
+      "matched_before": 2000,
+      "results_without_function": 1954,
+      "errors_without_function": 46,
+      "through": "bypass",
+      "adapter_only_results": 0,
+      "flag": false
+    },
+    {
+      "name": "natural_list",
+      "function": "humanize/call.go: natural_list",
+      "calls": 2000,
+      "matched_before": 2000,
+      "results_without_function": 1888,
+      "errors_without_function": 112,
+      "through": "bypass",
+      "adapter_only_results": 0,
+      "flag": false
+    },
+    {
+      "name": "naturalsize",
+      "function": "humanize/call.go: naturalsize",
+      "calls": 2000,
+      "matched_before": 2000,
+      "results_without_function": 1742,
+      "errors_without_function": 258,
+      "through": "bypass",
+      "adapter_only_results": 0,
+      "flag": false
+    },
+    {
+      "name": "ordinal",
+      "function": "humanize/call.go: ordinal",
+      "calls": 2000,
+      "matched_before": 2000,
+      "results_without_function": 1994,
+      "errors_without_function": 6,
+      "through": "bypass",
+      "adapter_only_results": 0,
+      "flag": false
+    },
+    {
+      "name": "scientific",
+      "function": "humanize/call.go: scientific",
+      "calls": 2000,
+      "matched_before": 2000,
+      "results_without_function": 1792,
+      "errors_without_function": 208,
+      "through": "bypass",
+      "adapter_only_results": 0,
+      "flag": false
+    }
+  ]
+}

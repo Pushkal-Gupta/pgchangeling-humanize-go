@@ -18,6 +18,7 @@ import (
 
 func TestTapes(t *testing.T) {
 	tapes, _ := filepath.Glob("../shadow/*.jsonl")
+	tapes = withoutLedger(tapes)
 	qa, _ := filepath.Glob("../shadow/qa/*.jsonl") // the release-testing tapes (qa/spec.toml)
 	tapes = append(tapes, qa...)
 	if !testing.Short() { // answers of about 1 GiB, about three minutes (fuzz/oracle_tape.py)

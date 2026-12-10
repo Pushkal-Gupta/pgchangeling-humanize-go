@@ -1,0 +1,2734 @@
+{
+  "review": {
+    "tool": "pgchangeling review",
+    "blind": "the review saw each survivor's place and change, never its reason",
+    "source_sha256": "2b7b7764d090eb211b54160e375e6cfe8715cb2569ad7291b1ea4d8fca9415c6",
+    "files": [
+      "humanize/call.go",
+      "humanize/filesize.go",
+      "humanize/format.go",
+      "humanize/libm.go",
+      "humanize/number.go",
+      "humanize/printf.go",
+      "humanize/py.go",
+      "humanize/strformat.go",
+      "humanize/value.go"
+    ],
+    "tests": [
+      "go test -short -count=1 ./humanize/"
+    ],
+    "probes": {
+      "seed": 2026,
+      "sent": {
+        "generated": 300,
+        "compact": 300,
+        "utf-8": 26,
+        "compact utf-8": 300,
+        "keys reversed": 300
+      },
+      "answered": {
+        "generated": 300,
+        "compact": 300,
+        "utf-8": 26,
+        "compact utf-8": 300,
+        "keys reversed": 300
+      }
+    },
+    "counts": {
+      "equivalent": 266,
+      "killed by tests": 24
+    },
+    "stands": {
+      "agrees": 284,
+      "refuted": 6
+    },
+    "claims": {
+      "equivalent": 239,
+      "other": 51
+    },
+    "refuted": 6,
+    "equivalence_claims": 239,
+    "equivalence_refuted": 6,
+    "refutation_rate": 0.0251,
+    "reviewed_score": 0.9806,
+    "reviewed_score_rule": "killed / (killed + survived - equivalent by review); out of reach and killed by tests or probe stay as not killed",
+    "all_reviewed": true
+  },
+  "survivors": [
+    {
+      "where": "humanize/call.go:24",
+      "change": "'1' -> '0'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (same): ordinal() is handed the value as its gender; the English suffixes ignore gender, as humanize does in the default locale.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/call.go:89",
+      "change": "'>=' -> '>'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent for every recorded call (harness): Differs only for a function name whose ':' is its first character; the recorder writes every call as 'humanize:<name>'.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/call.go:89",
+      "change": "'0' -> '1'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent for every recorded call (harness): Differs only for a function name whose ':' is its first character; the recorder writes every call as 'humanize:<name>'.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/call.go:112",
+      "change": "'!=' -> '=='",
+      "verdict": "killed by tests",
+      "evidence": "go test -short -count=1 ./humanize/ fails: /private/var/folders/0l/wwk_fn355wgcr9rycj56m_5c0000gn/T/changeling-review-d57cz0li/r68271/humanize/qa_test.go:98 +0x1378 | FAIL github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize 2.513s...",
+      "claim": "equivalent",
+      "why": "equivalent for every recorded call (harness): The adapter always passes a kwargs object (the recorder writes one on every line), and normalize() leaves values decoded from JSON as they are, so skipping it changes nothing for a recorded call.",
+      "stands": "refuted"
+    },
+    {
+      "where": "humanize/call.go:157",
+      "change": "'!=' -> '=='",
+      "verdict": "killed by tests",
+      "evidence": "go test -short -count=1 ./humanize/ fails: FAIL | FAIL github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize 44.204s | FAIL",
+      "claim": "equivalent",
+      "why": "equivalent for every recorded call (harness): str1 serves only the typed Go functions (Ordinal, Intcomma, ...); the adapter calls Call directly. TestTypedAPI covers it in go test.",
+      "stands": "refuted"
+    },
+    {
+      "where": "humanize/filesize.go:19",
+      "change": "'||' -> '&&'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (domain): mLog gets abs(bytes) (at least the base, or NaN or +inf from the strings 'nan' and 'inf') or the base itself, never -inf; C log(NaN) is NaN and log(+inf) is +inf, so returning x early or calling log gives the same value.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/filesize.go:19",
+      "change": "'1' -> '0'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (domain): mLog gets abs(bytes) (at least the base, or NaN or +inf from the strings 'nan' and 'inf') or the base itself, never -inf; C log(NaN) is NaN and log(+inf) is +inf, so returning x early or calling log gives the same value.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/filesize.go:22",
+      "change": "'<=' -> '<'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (domain): mLog gets abs(bytes) >= base (1000 or 1024), NaN or +inf, or the base itself, so x is never at or below 1.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/filesize.go:22",
+      "change": "'0' -> '1'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (domain): mLog gets abs(bytes) >= base (1000 or 1024), NaN or +inf, or the base itself, so x is never at or below 1.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/filesize.go:55",
+      "change": "'<' -> '<='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (same): When lg equals len(suffix), assigning it to lg changes nothing.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/filesize.go:86",
+      "change": "'||' -> '&&'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (domain): exp is between 1 and len(suffix): abs >= base gives log(abs)/log(base) >= 1 (log is monotonic and the division is correctly rounded), min() caps it, and the carry adds one only below len(suffix). So exp-1 is always a valid index and the IndexError branch never runs.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/filesize.go:86",
+      "change": "'>=' -> '>'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (domain): exp is between 1 and len(suffix): abs >= base gives log(abs)/log(base) >= 1 (log is monotonic and the division is correctly rounded), min() caps it, and the carry adds one only below len(suffix). So exp-1 is always a valid index and the IndexError branch never runs.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/format.go:38",
+      "change": "'1' -> '2'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (same): strconv.FormatFloat gives the shortest digits for any negative precision, so -2 is -1.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/format.go:45",
+      "change": "'1' -> '2'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (same): The mantissa of an 'e' format holds one '.', so replacing up to two is replacing one.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/format.go:73",
+      "change": "'<' -> '<='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (domain): x is +inf or -inf here (NaN returned above), never between -1 and 1, so x < 0, x <= 0 and x < 1 agree.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/format.go:73",
+      "change": "'0' -> '1'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (domain): x is +inf or -inf here (NaN returned above), never between -1 and 1, so x < 0, x <= 0 and x < 1 agree.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/format.go:78",
+      "change": "'0' -> '1'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (dead): Every code that reaches formatFloatShort (e, f, g, r, upper case lowered) sets mode in the switch below.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/format.go:91",
+      "change": "'0' -> '1'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (same): dtoa treats every mode other than 2 and 3 as the shortest representation, so mode 1 is mode 0.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/format.go:92",
+      "change": "'0' -> '1'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (dead): For 'r' the precision is not read again: dtoa ignores it in shortest mode, and the 'g' limit and vEnd for 'r' use the digits only.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/format.go:124",
+      "change": "'0' -> '1'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (dead): exp is read only when useExp is set, and then it is assigned first.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/format.go:130",
+      "change": "'0' -> '1'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (same): With decpt == 1 the mutant sets vStart = decpt - 1 = 0, the value it already has.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/format.go:137",
+      "change": "'<' -> '<='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (same): When vEnd equals decpt, assigning decpt to it changes nothing.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/format.go:228",
+      "change": "'1' -> '2'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "candidates": 2,
+      "claim": "equivalent",
+      "why": "equivalent (same): The default width (-1) becomes -2 or 0: every use compares it with a length of at least 1 or subtracts it into padding applied only when positive, and the zero-fill minimum width it sets is <= 0 either way, so all three mean no width.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/format.go:228",
+      "change": "'1' -> '0'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "candidates": 2,
+      "claim": "equivalent",
+      "why": "equivalent (same): The default width (-1) becomes -2 or 0: every use compares it with a length of at least 1 or subtracts it into padding applied only when positive, and the zero-fill minimum width it sets is <= 0 either way, so all three mean no width.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/format.go:233",
+      "change": "'true' -> 'false'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "candidates": 2,
+      "claim": "equivalent",
+      "why": "equivalent (dead): alignSet is read only in the '0' branch, which needs fillSet false; on this path fillSet is true.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/format.go:235",
+      "change": "'1' -> '0'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (domain): pos is 0 here and parseSpec never gets an empty spec (pyFormat returns first for ''), so len(rs) >= 1 holds and both changes keep the test.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/format.go:260",
+      "change": "'>' -> '>='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (same): With no width digits the width becomes 0 instead of -1, which, like the default, means no width (see the default width).",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/format.go:274",
+      "change": "'==' -> '!='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "candidates": 2,
+      "claim": "equivalent",
+      "why": "equivalent (message): Every spec where the mutant raises or stops raising here is refused later with ValueError anyway (a ',' left over is an invalid type or a 'Cannot specify' error); only the message differs.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/format.go:301",
+      "change": "'>' -> '>='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (message): Both branches raise ValueError; the condition only chooses how the type character is written in the message.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/format.go:301",
+      "change": "'32' -> '33'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (message): Both branches raise ValueError; the condition only chooses how the type character is written in the message.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/format.go:301",
+      "change": "'32' -> '31'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (message): Both branches raise ValueError; the condition only chooses how the type character is written in the message.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/format.go:301",
+      "change": "'&&' -> '||'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (message): Both branches raise ValueError; the condition only chooses how the type character is written in the message.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/format.go:301",
+      "change": "'<' -> '<='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (message): Both branches raise ValueError; the condition only chooses how the type character is written in the message.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/format.go:301",
+      "change": "'128' -> '129'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (message): Both branches raise ValueError; the condition only chooses how the type character is written in the message.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/format.go:301",
+      "change": "'128' -> '127'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (message): Both branches raise ValueError; the condition only chooses how the type character is written in the message.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/format.go:331",
+      "change": "'0' -> '1'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (same): group is 0, 3 or 4, so group > 1 is group > 0.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/format.go:345",
+      "change": "'1' -> '0'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (domain): This path runs only with group 0 and non-empty digits (groupDigits is called only then), so remaining >= 1 decides the max either way.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/format.go:358",
+      "change": "'0' -> '1'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (same): With no grouping the mutant groups one digit at a time with an empty separator; the zero padding to minWidth and the digits come out the same (each chunk is one character, the break needs the same remaining and minWidth).",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/format.go:393",
+      "change": "'>' -> '>='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "other",
+      "why": "open (huge-arg): Decides whether checkLength(width) runs when the width is at most the number's own text, which differs only for a number of more than 2**30 digits. The port refuses a precision that large, so it needs an int of more than 2**30 binary, octal or hex digits: a decimal argument of over 300 million digits on one tape line.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/format.go:393",
+      "change": "'+' -> '-'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "other",
+      "why": "open (huge-arg): Decides whether checkLength(width) runs when the width is at most the number's own text, which differs only for a number of more than 2**30 digits. The port refuses a precision that large, so it needs an int of more than 2**30 binary, octal or hex digits: a decimal argument of over 300 million digits on one tape line.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/format.go:396",
+      "change": "'0' -> '1'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (domain): minWidth 1 instead of 0 when not zero-padding: digits are never empty here and the first chunk takes at least one character, so the loop ends at the same place.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/format.go:406",
+      "change": "'>' -> '>='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (same): With padding 0 every pad is 0, as when the switch is skipped.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/format.go:455",
+      "change": "'0' -> '1'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (domain): For 'c' a sign in the spec has already raised, so the sign character (0 or 1) is never written; a thousands separator with 'c' has already raised, so the locale flag has no grouping to turn off.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/format.go:455",
+      "change": "'false' -> 'true'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "candidates": 2,
+      "claim": "equivalent",
+      "why": "equivalent (domain): For 'c' a sign in the spec has already raised, so the sign character (0 or 1) is never written; a thousands separator with 'c' has already raised, so the locale flag has no grouping to turn off.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/format.go:496",
+      "change": "'0' -> '1'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (dead): With no type the code becomes 'r', and the 'r' path sets its own precision.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/format.go:507",
+      "change": "'>' -> '>='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "other",
+      "why": "open (port-limit): Differs only for a precision of exactly 2**31-1: the mutant raises ValueError, the original builds a 2 GiB string, and the unchanged port answers unsupported (above 2**30).",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/format.go:512",
+      "change": "'>' -> '>='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "other",
+      "why": "detected (slow): call 1 of shadow/slow/digest.jsonl gives a different answer, as replayed on this mutant on its own.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/format.go:512",
+      "change": "'1' -> '2'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "other",
+      "why": "open (port-limit): Moves the port's 2**30 precision limit up, so the mutant formats precisions the port refuses. Above 2**30 the unchanged port answers unsupported, which never matches, so no tape it passes can tell them apart; shadow/slow/digest.jsonl kills the mutants of this limit that move it down or to >=.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/format.go:512",
+      "change": "'30' -> '31'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "other",
+      "why": "open (port-limit): Moves the port's 2**30 precision limit up, so the mutant formats precisions the port refuses. Above 2**30 the unchanged port answers unsupported, which never matches, so no tape it passes can tell them apart; shadow/slow/digest.jsonl kills the mutants of this limit that move it down or to >=.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/format.go:512",
+      "change": "'30' -> '29'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "other",
+      "why": "detected (slow): call 1 of shadow/slow/digest.jsonl gives a different answer, as replayed on this mutant on its own.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/format.go:558",
+      "change": "'>' -> '>='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (same): Truncating a string to its own length changes nothing.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/format.go:563",
+      "change": "'>' -> '>='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (domain): Only decides whether checkLength(width) runs when pad is 0 or 1: the width is then at most one more than the string, and the strings formatted here (str(), repr() or ascii() of a number) are at most 4,302 characters, far below where checkLength acts.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/format.go:563",
+      "change": "'0' -> '1'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (domain): Only decides whether checkLength(width) runs when pad is 0 or 1: the width is then at most one more than the string, and the strings formatted here (str(), repr() or ascii() of a number) are at most 4,302 characters, far below where checkLength acts.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/format.go:567",
+      "change": "'>' -> '>='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (same): With pad 0 both pads are 0, as when the switch is skipped.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/format.go:617",
+      "change": "'==' -> '!='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (domain): pyFormat gets only numbers and strings (clamp's value, floor or ceil, which must be numbers; a converted field, a str; scientific's float; intcomma's and metric's numbers), which return above; this branch for other types never runs.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/number.go:18",
+      "change": "'10' -> '11'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (dead): An eleventh entry is never indexed: the index is a remainder mod 10.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/number.go:20",
+      "change": "'10' -> '11'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (dead): An eleventh entry is never indexed: apnumber indexes 0 to 9 only.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/number.go:26",
+      "change": "'1' -> '2'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (same): math.IsInf only looks at the sign of its second argument, so -2 is -1.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/number.go:28",
+      "change": "'1' -> '0'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (same): Only +Inf is left once NaN and -Inf are handled, so IsInf(f, 0) and IsInf(f, 2) are IsInf(f, 1).",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/number.go:153",
+      "change": "'0' -> '1'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (domain): n >= 1000 here, so powers[0] <= n and the search passes index 0 either way.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/number.go:225",
+      "change": "'<=' -> '<'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (domain): The rational is a float's exact value, so its denominator is a power of two, never 1000.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/number.go:233",
+      "change": "'>' -> '>='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (fraction): When a convergent's denominator q2 is exactly 1000, the original takes it and stops next step with k = 0, returning it (a convergent is closer than the one before); the mutant stops a step earlier with k = (1000-q0)//q1 = a, so bound1 is that same convergent and is again the closer bound.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/number.go:245",
+      "change": "'<=' -> '<'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (fraction): A tie needs x halfway between two fractions a/b and c/d with ad - bc = 1 (bound1 and bound2 always are); their midpoint (ad+bc)/(2bd) is in lowest terms up to a factor 2, so x's power-of-two denominator needs b, d powers of two, one of them 1, giving a denominator of at most 1,024, and x/1024 for odd m. Replaying every x = k +- m/1024 and +- m/2048 (5,120 calls) on the mutant found no difference.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/number.go:253",
+      "change": "'0' -> '1'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "candidates": 3,
+      "claim": "equivalent",
+      "why": "equivalent (domain): floorDivBig is called with a positive divisor (a denominator, a remainder that stays positive until the loop ends, or q1 >= 1); with b > 0 and m != 0 these changes give the same tests.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/number.go:253",
+      "change": "'<' -> '<='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "candidates": 2,
+      "claim": "equivalent",
+      "why": "equivalent (domain): floorDivBig is called with a positive divisor (a denominator, a remainder that stays positive until the loop ends, or q1 >= 1); with b > 0 and m != 0 these changes give the same tests.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/number.go:253",
+      "change": "'0' -> '1'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "candidates": 3,
+      "claim": "equivalent",
+      "why": "equivalent (domain): floorDivBig is called with a positive divisor (a denominator, a remainder that stays positive until the loop ends, or q1 >= 1); with b > 0 and m != 0 these changes give the same tests.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/number.go:253",
+      "change": "'<' -> '<='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "candidates": 2,
+      "claim": "equivalent",
+      "why": "equivalent (domain): floorDivBig is called with a positive divisor (a denominator, a remainder that stays positive until the loop ends, or q1 >= 1); with b > 0 and m != 0 these changes give the same tests.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/number.go:253",
+      "change": "'0' -> '1'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "candidates": 3,
+      "claim": "equivalent",
+      "why": "equivalent (domain): floorDivBig is called with a positive divisor (a denominator, a remainder that stays positive until the loop ends, or q1 >= 1); with b > 0 and m != 0 these changes give the same tests.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/number.go:254",
+      "change": "'1' -> '2'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (fraction): Only the first partial quotient of a negative fraction is one lower (-2 instead of -1); the next two steps then take a = 0 and a = 1 and reach exactly the state the original has after its first step (p0/q0 = 1/0, p1/q1 = -1/1, the same n and d), with q2 never above 1000 in between.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/number.go:364",
+      "change": "'>=' -> '>'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (domain): For n = 0 the mutant divides by the float 1.0 instead of the int 1; the dividend is then a float, or an int or bool of magnitude below 10 (exponent 0), and int/1 and float(int)/1.0 give the same float.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/number.go:364",
+      "change": "'0' -> '1'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (domain): For n = 0 the mutant divides by the float 1.0 instead of the int 1; the dividend is then a float, or an int or bool of magnitude below 10 (exponent 0), and int/1 and float(int)/1.0 give the same float.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/number.go:435",
+      "change": "'<' -> '<='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (same): For d = 0 both branches return 0.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/number.go:435",
+      "change": "'0' -> '1'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (same): For d = 0 both branches return 0.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/number.go:439",
+      "change": "'1' -> '2'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (domain): Callers only test for a negative value (metricPrecision raises ValueError, roundDigits uses 331), so -2 is -1.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/number.go:444",
+      "change": "'>' -> '>='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (same): For d = 0 both branches return 0.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/number.go:447",
+      "change": "'>=' -> '>'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (message): At exactly 2**63 the conversion saturates to 2**63-1 on arm64, which metricPrecision refuses with ValueError (precision too big) as it refuses -1 (too many digits), and roundDigits maps both to 331; only the message differs.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/number.go:448",
+      "change": "'1' -> '2'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (domain): Callers only test for a negative value, so -2 is -1.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/number.go:464",
+      "change": "'>' -> '>='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "other",
+      "why": "open (port-limit): Differs only for exactly 2**31-1 digits: the mutant raises ValueError, the original builds a 2 GiB string, and the unchanged port answers unsupported (above 2**30).",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/number.go:466",
+      "change": "'>' -> '>='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "other",
+      "why": "detected (slow): call 1 of shadow/slow/digest.jsonl gives a different answer, as replayed on this mutant on its own.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/number.go:466",
+      "change": "'1' -> '2'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "other",
+      "why": "open (port-limit): Moves the port's 2**30-digit limit up, so the mutant formats what the port refuses. Above 2**30 the unchanged port answers unsupported, which never matches, so no tape it passes can tell them apart; shadow/slow/digest.jsonl kills the mutants of this limit that move it down or to >=.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/number.go:466",
+      "change": "'30' -> '31'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "other",
+      "why": "open (port-limit): Moves the port's 2**30-digit limit up, so the mutant formats what the port refuses. Above 2**30 the unchanged port answers unsupported, which never matches, so no tape it passes can tell them apart; shadow/slow/digest.jsonl kills the mutants of this limit that move it down or to >=.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/number.go:466",
+      "change": "'30' -> '29'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "other",
+      "why": "detected (slow): call 1 of shadow/slow/digest.jsonl gives a different answer, as replayed on this mutant on its own.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/number.go:474",
+      "change": "'||' -> '&&'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (round): v is between about 0.99 and 1000 here (a value divided by its power-of-1000 bucket), so its exact decimal expansion has at most 53 digits after the point; round(v, n) is v for every n from 53 up, for 'shortest' (-1) and for 'leave as is' (331), so the cut at 329 to 332 never changes the value.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/number.go:474",
+      "change": "'>' -> '>='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (round): v is between about 0.99 and 1000 here (a value divided by its power-of-1000 bucket), so its exact decimal expansion has at most 53 digits after the point; round(v, n) is v for every n from 53 up, for 'shortest' (-1) and for 'leave as is' (331), so the cut at 329 to 332 never changes the value.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/number.go:474",
+      "change": "'331' -> '332'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (round): v is between about 0.99 and 1000 here (a value divided by its power-of-1000 bucket), so its exact decimal expansion has at most 53 digits after the point; round(v, n) is v for every n from 53 up, for 'shortest' (-1) and for 'leave as is' (331), so the cut at 329 to 332 never changes the value.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/number.go:474",
+      "change": "'331' -> '330'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (round): v is between about 0.99 and 1000 here (a value divided by its power-of-1000 bucket), so its exact decimal expansion has at most 53 digits after the point; round(v, n) is v for every n from 53 up, for 'shortest' (-1) and for 'leave as is' (331), so the cut at 329 to 332 never changes the value.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/number.go:475",
+      "change": "'331' -> '332'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (round): v is between about 0.99 and 1000 here (a value divided by its power-of-1000 bucket), so its exact decimal expansion has at most 53 digits after the point; round(v, n) is v for every n from 53 up, for 'shortest' (-1) and for 'leave as is' (331), so the cut at 329 to 332 never changes the value.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/number.go:475",
+      "change": "'331' -> '330'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (round): v is between about 0.99 and 1000 here (a value divided by its power-of-1000 bucket), so its exact decimal expansion has at most 53 digits after the point; round(v, n) is v for every n from 53 up, for 'shortest' (-1) and for 'leave as is' (331), so the cut at 329 to 332 never changes the value.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/number.go:482",
+      "change": "'>' -> '>='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (round): v is between about 0.99 and 1000 here (a value divided by its power-of-1000 bucket), so its exact decimal expansion has at most 53 digits after the point; round(v, n) is v for every n from 53 up, for 'shortest' (-1) and for 'leave as is' (331), so the cut at 329 to 332 never changes the value.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/number.go:482",
+      "change": "'330' -> '331'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (round): v is between about 0.99 and 1000 here (a value divided by its power-of-1000 bucket), so its exact decimal expansion has at most 53 digits after the point; round(v, n) is v for every n from 53 up, for 'shortest' (-1) and for 'leave as is' (331), so the cut at 329 to 332 never changes the value.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/number.go:482",
+      "change": "'330' -> '329'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (round): v is between about 0.99 and 1000 here (a value divided by its power-of-1000 bucket), so its exact decimal expansion has at most 53 digits after the point; round(v, n) is v for every n from 53 up, for 'shortest' (-1) and for 'leave as is' (331), so the cut at 329 to 332 never changes the value.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/number.go:485",
+      "change": "'64' -> '65'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "candidates": 2,
+      "claim": "equivalent",
+      "why": "equivalent (same): strconv.ParseFloat treats every bitSize other than 32 as 64.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/number.go:485",
+      "change": "'64' -> '63'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "candidates": 2,
+      "claim": "equivalent",
+      "why": "equivalent (same): strconv.ParseFloat treats every bitSize other than 32 as 64.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/printf.go:13",
+      "change": "'1' -> '2'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (same): The flags stay distinct bits and are only tested by name.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/printf.go:70",
+      "change": "'1' -> '2'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "candidates": 2,
+      "claim": "equivalent",
+      "why": "equivalent (same): width -1 becomes -2 or 0: it is only compared with the body's length (at least 0) and raised to it; prec -1 becomes -2: it is only tested as negative.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/printf.go:70",
+      "change": "'1' -> '0'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "candidates": 2,
+      "claim": "equivalent",
+      "why": "equivalent (same): width -1 becomes -2 or 0: it is only compared with the body's length (at least 0) and raised to it; prec -1 becomes -2: it is only tested as negative.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/printf.go:70",
+      "change": "'1' -> '2'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "candidates": 2,
+      "claim": "equivalent",
+      "why": "equivalent (same): width -1 becomes -2 or 0: it is only compared with the body's length (at least 0) and raised to it; prec -1 becomes -2: it is only tested as negative.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/printf.go:79",
+      "change": "removed '!'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (message): Both branches raise TypeError ('* wants int' or 'not enough arguments').",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/printf.go:83",
+      "change": "'>=' -> '>'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (domain): A '0' here has already been taken as a flag by the loop above, so ch is never '0'.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/printf.go:100",
+      "change": "removed '!'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (message): Both branches raise TypeError ('* wants int' or 'not enough arguments').",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/printf.go:136",
+      "change": "'>' -> '>='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (same): Truncating a string to its own length changes nothing.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/printf.go:149",
+      "change": "'>' -> '>='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "other",
+      "why": "detected (slow): call 4 of shadow/slow/digest.jsonl gives a different answer, as replayed on this mutant on its own.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/printf.go:149",
+      "change": "'1' -> '2'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "other",
+      "why": "open (port-limit): Moves the port's 2**30 printf precision limit up, so the mutant formats what the port refuses. Above 2**30 the unchanged port answers unsupported, which never matches, so no tape it passes can tell them apart; shadow/slow/digest.jsonl kills the mutants of this limit that move it down or to >=.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/printf.go:149",
+      "change": "'30' -> '31'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "other",
+      "why": "open (port-limit): Moves the port's 2**30 printf precision limit up, so the mutant formats what the port refuses. Above 2**30 the unchanged port answers unsupported, which never matches, so no tape it passes can tell them apart; shadow/slow/digest.jsonl kills the mutants of this limit that move it down or to >=.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/printf.go:149",
+      "change": "'30' -> '29'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "other",
+      "why": "detected (slow): call 4 of shadow/slow/digest.jsonl gives a different answer, as replayed on this mutant on its own.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/printf.go:156",
+      "change": "removed '!'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (printf-float): A user format is only ever applied to a float (intword's chopped and rounded values, naturalsize's scaled bytes); an int comes only with the fixed '%d Byte' and '%d Bytes'. So %c never gets an int or a str, and %o, %x and %X raise TypeError on the float before a base or a '0x' prefix is used.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/printf.go:156",
+      "change": "'||' -> '&&'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "candidates": 2,
+      "claim": "equivalent",
+      "why": "equivalent (printf-float): A user format is only ever applied to a float (intword's chopped and rounded values, naturalsize's scaled bytes); an int comes only with the fixed '%d Byte' and '%d Bytes'. So %c never gets an int or a str, and %o, %x and %X raise TypeError on the float before a base or a '0x' prefix is used.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/printf.go:156",
+      "change": "'<' -> '<='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (printf-float): A user format is only ever applied to a float (intword's chopped and rounded values, naturalsize's scaled bytes); an int comes only with the fixed '%d Byte' and '%d Bytes'. So %c never gets an int or a str, and %o, %x and %X raise TypeError on the float before a base or a '0x' prefix is used.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/printf.go:156",
+      "change": "'0' -> '1'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (printf-float): A user format is only ever applied to a float (intword's chopped and rounded values, naturalsize's scaled bytes); an int comes only with the fixed '%d Byte' and '%d Bytes'. So %c never gets an int or a str, and %o, %x and %X raise TypeError on the float before a base or a '0x' prefix is used.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/printf.go:156",
+      "change": "'||' -> '&&'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "candidates": 2,
+      "claim": "equivalent",
+      "why": "equivalent (printf-float): A user format is only ever applied to a float (intword's chopped and rounded values, naturalsize's scaled bytes); an int comes only with the fixed '%d Byte' and '%d Bytes'. So %c never gets an int or a str, and %o, %x and %X raise TypeError on the float before a base or a '0x' prefix is used.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/printf.go:156",
+      "change": "'>' -> '>='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (printf-float): A user format is only ever applied to a float (intword's chopped and rounded values, naturalsize's scaled bytes); an int comes only with the fixed '%d Byte' and '%d Bytes'. So %c never gets an int or a str, and %o, %x and %X raise TypeError on the float before a base or a '0x' prefix is used.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/printf.go:161",
+      "change": "'!=' -> '=='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (printf-float): A user format is only ever applied to a float (intword's chopped and rounded values, naturalsize's scaled bytes); an int comes only with the fixed '%d Byte' and '%d Bytes'. So %c never gets an int or a str, and %o, %x and %X raise TypeError on the float before a base or a '0x' prefix is used.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/printf.go:161",
+      "change": "'1' -> '2'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (printf-float): A user format is only ever applied to a float (intword's chopped and rounded values, naturalsize's scaled bytes); an int comes only with the fixed '%d Byte' and '%d Bytes'. So %c never gets an int or a str, and %o, %x and %X raise TypeError on the float before a base or a '0x' prefix is used.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/printf.go:161",
+      "change": "'1' -> '0'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (printf-float): A user format is only ever applied to a float (intword's chopped and rounded values, naturalsize's scaled bytes); an int comes only with the fixed '%d Byte' and '%d Bytes'. So %c never gets an int or a str, and %o, %x and %X raise TypeError on the float before a base or a '0x' prefix is used.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/printf.go:169",
+      "change": "'-' -> '+'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (message): Only the index in the ValueError message changes.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/printf.go:169",
+      "change": "'1' -> '2'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (message): Only the index in the ValueError message changes.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/printf.go:169",
+      "change": "'1' -> '0'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (message): Only the index in the ValueError message changes.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/printf.go:190",
+      "change": "'==' -> '!='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "candidates": 3,
+      "claim": "equivalent",
+      "why": "equivalent (message): Both branches raise TypeError; only the message differs.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/printf.go:190",
+      "change": "'||' -> '&&'",
+      "verdict": "killed by tests",
+      "evidence": "go test -short -count=1 ./humanize/ fails: humanize/printf.go:190:6: suspect and: ch == 'o' && ch == 'x' | FAIL github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize [build failed] | FAIL",
+      "candidates": 2,
+      "claim": "equivalent",
+      "why": "equivalent (message): Both branches raise TypeError; only the message differs.",
+      "stands": "refuted"
+    },
+    {
+      "where": "humanize/printf.go:190",
+      "change": "'==' -> '!='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "candidates": 3,
+      "claim": "equivalent",
+      "why": "equivalent (message): Both branches raise TypeError; only the message differs.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/printf.go:190",
+      "change": "'||' -> '&&'",
+      "verdict": "killed by tests",
+      "evidence": "go test -short -count=1 ./humanize/ fails: humanize/printf.go:190:6: suspect and: ch == 'o' && ch == 'x' | FAIL github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize [build failed] | FAIL",
+      "candidates": 2,
+      "claim": "equivalent",
+      "why": "equivalent (message): Both branches raise TypeError; only the message differs.",
+      "stands": "refuted"
+    },
+    {
+      "where": "humanize/printf.go:190",
+      "change": "'==' -> '!='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "candidates": 3,
+      "claim": "equivalent",
+      "why": "equivalent (message): Both branches raise TypeError; only the message differs.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/printf.go:198",
+      "change": "'8' -> '9'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (printf-float): A user format is only ever applied to a float (intword's chopped and rounded values, naturalsize's scaled bytes); an int comes only with the fixed '%d Byte' and '%d Bytes'. So %c never gets an int or a str, and %o, %x and %X raise TypeError on the float before a base or a '0x' prefix is used.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/printf.go:198",
+      "change": "'8' -> '7'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (printf-float): A user format is only ever applied to a float (intword's chopped and rounded values, naturalsize's scaled bytes); an int comes only with the fixed '%d Byte' and '%d Bytes'. So %c never gets an int or a str, and %o, %x and %X raise TypeError on the float before a base or a '0x' prefix is used.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/printf.go:200",
+      "change": "'16' -> '17'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (printf-float): A user format is only ever applied to a float (intword's chopped and rounded values, naturalsize's scaled bytes); an int comes only with the fixed '%d Byte' and '%d Bytes'. So %c never gets an int or a str, and %o, %x and %X raise TypeError on the float before a base or a '0x' prefix is used.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/printf.go:200",
+      "change": "'16' -> '15'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (printf-float): A user format is only ever applied to a float (intword's chopped and rounded values, naturalsize's scaled bytes); an int comes only with the fixed '%d Byte' and '%d Bytes'. So %c never gets an int or a str, and %o, %x and %X raise TypeError on the float before a base or a '0x' prefix is used.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/printf.go:204",
+      "change": "'==' -> '!='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (printf-float): Only base 10 reaches here (see the %o/%x note), and abs.Text(10) and intStr differ only above 4,300 digits, while the ints here (a float truncated, or a byte count below the base) have at most 309.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/printf.go:204",
+      "change": "'10' -> '11'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (printf-float): Only base 10 reaches here (see the %o/%x note), and abs.Text(10) and intStr differ only above 4,300 digits, while the ints here (a float truncated, or a byte count below the base) have at most 309.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/printf.go:204",
+      "change": "'10' -> '9'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (printf-float): Only base 10 reaches here (see the %o/%x note), and abs.Text(10) and intStr differ only above 4,300 digits, while the ints here (a float truncated, or a byte count below the base) have at most 309.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/printf.go:209",
+      "change": "'==' -> '!='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (printf-float): Only decimal digits reach here (%X raises on a float first), and upper-casing digits changes nothing.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/printf.go:212",
+      "change": "'>' -> '>='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (same): Padding with zero zeros changes nothing.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/printf.go:216",
+      "change": "'!=' -> '=='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (printf-float): Only %o, %x and %X add a prefix, and they never get this far; for d, i and u the switch does nothing either way.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/printf.go:216",
+      "change": "'0' -> '1'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (printf-float): Only %o, %x and %X add a prefix, and they never get this far; for d, i and u the switch does nothing either way.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/printf.go:242",
+      "change": "'>' -> '>='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (domain): A numeric body is never empty and a one-character body is a digit, so neither change alters which bodies start with a sign.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/printf.go:242",
+      "change": "'0' -> '1'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "candidates": 3,
+      "claim": "equivalent",
+      "why": "equivalent (domain): A numeric body is never empty and a one-character body is a digit, so neither change alters which bodies start with a sign.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/printf.go:254",
+      "change": "'<' -> '<='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (same): Assigning length to width when they are equal changes nothing.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/printf.go:256",
+      "change": "'>' -> '>='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "other",
+      "why": "detected (slow): call 9 of shadow/slow/digest.jsonl gives a different answer, as replayed on this mutant on its own.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/printf.go:264",
+      "change": "'>' -> '>='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (same): When width equals length, decrementing it leaves width < length, and every later use pads only when width > length.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/printf.go:269",
+      "change": "'!=' -> '=='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (printf-float): ch is never x, X or o here (they raise on a float first), so the mutated condition is false like the original.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/printf.go:269",
+      "change": "'0' -> '1'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (printf-float): ch is never x, X or o here (they raise on a float first), so the mutated condition is false like the original.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/printf.go:269",
+      "change": "'||' -> '&&'",
+      "verdict": "killed by tests",
+      "evidence": "go test -short -count=1 ./humanize/ fails: humanize/printf.go:269:25: suspect and: ch == 'x' && ch == 'X' | FAIL github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize [build failed] | FAIL",
+      "candidates": 2,
+      "claim": "equivalent",
+      "why": "equivalent (printf-float): ch is never x, X or o here (they raise on a float first), so the mutated condition is false like the original.",
+      "stands": "refuted"
+    },
+    {
+      "where": "humanize/printf.go:269",
+      "change": "'||' -> '&&'",
+      "verdict": "killed by tests",
+      "evidence": "go test -short -count=1 ./humanize/ fails: humanize/printf.go:269:25: suspect and: ch == 'x' && ch == 'X' | FAIL github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize [build failed] | FAIL",
+      "candidates": 2,
+      "claim": "equivalent",
+      "why": "equivalent (printf-float): ch is never x, X or o here (they raise on a float first), so the mutated condition is false like the original.",
+      "stands": "refuted"
+    },
+    {
+      "where": "humanize/printf.go:270",
+      "change": "'2' -> '3'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (printf-float): A user format is only ever applied to a float (intword's chopped and rounded values, naturalsize's scaled bytes); an int comes only with the fixed '%d Byte' and '%d Bytes'. So %c never gets an int or a str, and %o, %x and %X raise TypeError on the float before a base or a '0x' prefix is used.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/printf.go:270",
+      "change": "'2' -> '1'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (printf-float): A user format is only ever applied to a float (intword's chopped and rounded values, naturalsize's scaled bytes); an int comes only with the fixed '%d Byte' and '%d Bytes'. So %c never gets an int or a str, and %o, %x and %X raise TypeError on the float before a base or a '0x' prefix is used.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/printf.go:271",
+      "change": "'!=' -> '=='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (printf-float): A user format is only ever applied to a float (intword's chopped and rounded values, naturalsize's scaled bytes); an int comes only with the fixed '%d Byte' and '%d Bytes'. So %c never gets an int or a str, and %o, %x and %X raise TypeError on the float before a base or a '0x' prefix is used.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/printf.go:272",
+      "change": "'2' -> '3'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (printf-float): A user format is only ever applied to a float (intword's chopped and rounded values, naturalsize's scaled bytes); an int comes only with the fixed '%d Byte' and '%d Bytes'. So %c never gets an int or a str, and %o, %x and %X raise TypeError on the float before a base or a '0x' prefix is used.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/printf.go:272",
+      "change": "'2' -> '1'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (printf-float): A user format is only ever applied to a float (intword's chopped and rounded values, naturalsize's scaled bytes); an int comes only with the fixed '%d Byte' and '%d Bytes'. So %c never gets an int or a str, and %o, %x and %X raise TypeError on the float before a base or a '0x' prefix is used.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/printf.go:274",
+      "change": "'2' -> '3'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (printf-float): A user format is only ever applied to a float (intword's chopped and rounded values, naturalsize's scaled bytes); an int comes only with the fixed '%d Byte' and '%d Bytes'. So %c never gets an int or a str, and %o, %x and %X raise TypeError on the float before a base or a '0x' prefix is used.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/printf.go:274",
+      "change": "'2' -> '1'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (printf-float): A user format is only ever applied to a float (intword's chopped and rounded values, naturalsize's scaled bytes); an int comes only with the fixed '%d Byte' and '%d Bytes'. So %c never gets an int or a str, and %o, %x and %X raise TypeError on the float before a base or a '0x' prefix is used.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/printf.go:275",
+      "change": "'<' -> '<='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (printf-float): A user format is only ever applied to a float (intword's chopped and rounded values, naturalsize's scaled bytes); an int comes only with the fixed '%d Byte' and '%d Bytes'. So %c never gets an int or a str, and %o, %x and %X raise TypeError on the float before a base or a '0x' prefix is used.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/printf.go:275",
+      "change": "'0' -> '1'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (printf-float): A user format is only ever applied to a float (intword's chopped and rounded values, naturalsize's scaled bytes); an int comes only with the fixed '%d Byte' and '%d Bytes'. So %c never gets an int or a str, and %o, %x and %X raise TypeError on the float before a base or a '0x' prefix is used.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/printf.go:276",
+      "change": "'0' -> '1'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (printf-float): A user format is only ever applied to a float (intword's chopped and rounded values, naturalsize's scaled bytes); an int comes only with the fixed '%d Byte' and '%d Bytes'. So %c never gets an int or a str, and %o, %x and %X raise TypeError on the float before a base or a '0x' prefix is used.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/printf.go:278",
+      "change": "'2' -> '3'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (printf-float): A user format is only ever applied to a float (intword's chopped and rounded values, naturalsize's scaled bytes); an int comes only with the fixed '%d Byte' and '%d Bytes'. So %c never gets an int or a str, and %o, %x and %X raise TypeError on the float before a base or a '0x' prefix is used.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/printf.go:278",
+      "change": "'2' -> '1'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (printf-float): A user format is only ever applied to a float (intword's chopped and rounded values, naturalsize's scaled bytes); an int comes only with the fixed '%d Byte' and '%d Bytes'. So %c never gets an int or a str, and %o, %x and %X raise TypeError on the float before a base or a '0x' prefix is used.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/printf.go:280",
+      "change": "'>' -> '>='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (same): When width equals length the padding is empty.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/printf.go:288",
+      "change": "'0' -> '1'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (printf-float): A user format is only ever applied to a float (intword's chopped and rounded values, naturalsize's scaled bytes); an int comes only with the fixed '%d Byte' and '%d Bytes'. So %c never gets an int or a str, and %o, %x and %X raise TypeError on the float before a base or a '0x' prefix is used.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/printf.go:289",
+      "change": "'2' -> '3'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (printf-float): A user format is only ever applied to a float (intword's chopped and rounded values, naturalsize's scaled bytes); an int comes only with the fixed '%d Byte' and '%d Bytes'. So %c never gets an int or a str, and %o, %x and %X raise TypeError on the float before a base or a '0x' prefix is used.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/printf.go:289",
+      "change": "'2' -> '1'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (printf-float): A user format is only ever applied to a float (intword's chopped and rounded values, naturalsize's scaled bytes); an int comes only with the fixed '%d Byte' and '%d Bytes'. So %c never gets an int or a str, and %o, %x and %X raise TypeError on the float before a base or a '0x' prefix is used.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/printf.go:293",
+      "change": "'>' -> '>='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (same): When width equals length the padding is empty.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:53",
+      "change": "'0' -> '1'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (dead): Callers ignore the index when the second result is false.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:58",
+      "change": "'<' -> '<='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (domain): pyIsSpace is called only from toASCIIDigits for r >= 127; U+0080 is not whitespace in the table or the ASCII test.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:59",
+      "change": "'>=' -> '>'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "candidates": 2,
+      "claim": "equivalent",
+      "why": "equivalent (domain): pyIsSpace is called only for r >= 127, so of this ASCII test only r = 127 is evaluated, which no change makes a space.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:59",
+      "change": "'<=' -> '<'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "candidates": 2,
+      "claim": "equivalent",
+      "why": "equivalent (domain): pyIsSpace is called only for r >= 127, so of this ASCII test only r = 127 is evaluated, which no change makes a space.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:59",
+      "change": "'||' -> '&&'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "candidates": 2,
+      "claim": "equivalent",
+      "why": "equivalent (domain): pyIsSpace is called only for r >= 127, so of this ASCII test only r = 127 is evaluated, which no change makes a space.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:59",
+      "change": "'>=' -> '>'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "candidates": 2,
+      "claim": "equivalent",
+      "why": "equivalent (domain): pyIsSpace is called only for r >= 127, so of this ASCII test only r = 127 is evaluated, which no change makes a space.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:59",
+      "change": "'<=' -> '<'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "candidates": 2,
+      "claim": "equivalent",
+      "why": "equivalent (domain): pyIsSpace is called only for r >= 127, so of this ASCII test only r = 127 is evaluated, which no change makes a space.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:59",
+      "change": "'||' -> '&&'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "candidates": 2,
+      "claim": "equivalent",
+      "why": "equivalent (domain): pyIsSpace is called only for r >= 127, so of this ASCII test only r = 127 is evaluated, which no change makes a space.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:77",
+      "change": "'<' -> '<='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (domain): U+0080 is not a decimal digit, so the table gives -1 as the early return does.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:78",
+      "change": "'1' -> '2'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (domain): Callers only test d < 0 (or d >= 0), so -2 is -1.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:83",
+      "change": "'1' -> '2'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (domain): Callers only test d < 0 (or d >= 0), so -2 is -1.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:89",
+      "change": "'true' -> 'false'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (parse): The slow path keeps characters below 127 and turns DEL into '?'; both are invalid in int() and float(), and the converted text is used only to parse, so the answer is the same.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:90",
+      "change": "'0' -> '1'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (domain): Strings from JSON are valid UTF-8: a non-ASCII character at byte 0 has a continuation byte (>= 0x80) at byte 1, so the scan still finds it.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:91",
+      "change": "'>=' -> '>'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (domain): A 0x80 byte is a continuation byte, always after a lead byte of 0xc2 or more, which the scan finds first.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:102",
+      "change": "'<' -> '<='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (parse): Only DEL (127) or '~' (126) move between branches, becoming '?' or staying as they are; all are invalid in int() and float(), so parsing answers the same.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:102",
+      "change": "'127' -> '128'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (parse): Only DEL (127) or '~' (126) move between branches, becoming '?' or staying as they are; all are invalid in int() and float(), so parsing answers the same.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:102",
+      "change": "'127' -> '126'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (parse): Only DEL (127) or '~' (126) move between branches, becoming '?' or staying as they are; all are invalid in int() and float(), so parsing answers the same.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:122",
+      "change": "'>' -> '>='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (fastpath): float64(int64) and big.Float's Float64 both round to nearest, ties to even, so moving the 2**53 bounds (or taking every int64) gives the same float.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:122",
+      "change": "'1' -> '2'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "candidates": 2,
+      "claim": "equivalent",
+      "why": "equivalent (fastpath): float64(int64) and big.Float's Float64 both round to nearest, ties to even, so moving the 2**53 bounds (or taking every int64) gives the same float.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:122",
+      "change": "'1' -> '0'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "candidates": 2,
+      "claim": "equivalent",
+      "why": "equivalent (fastpath): float64(int64) and big.Float's Float64 both round to nearest, ties to even, so moving the 2**53 bounds (or taking every int64) gives the same float.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:122",
+      "change": "'53' -> '54'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "candidates": 2,
+      "claim": "equivalent",
+      "why": "equivalent (fastpath): float64(int64) and big.Float's Float64 both round to nearest, ties to even, so moving the 2**53 bounds (or taking every int64) gives the same float.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:122",
+      "change": "'53' -> '52'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "candidates": 2,
+      "claim": "equivalent",
+      "why": "equivalent (fastpath): float64(int64) and big.Float's Float64 both round to nearest, ties to even, so moving the 2**53 bounds (or taking every int64) gives the same float.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:122",
+      "change": "'&&' -> '||'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (fastpath): float64(int64) and big.Float's Float64 both round to nearest, ties to even, so moving the 2**53 bounds (or taking every int64) gives the same float.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:122",
+      "change": "'<' -> '<='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (fastpath): float64(int64) and big.Float's Float64 both round to nearest, ties to even, so moving the 2**53 bounds (or taking every int64) gives the same float.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:122",
+      "change": "'1' -> '2'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "candidates": 2,
+      "claim": "equivalent",
+      "why": "equivalent (fastpath): float64(int64) and big.Float's Float64 both round to nearest, ties to even, so moving the 2**53 bounds (or taking every int64) gives the same float.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:122",
+      "change": "'1' -> '0'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "candidates": 2,
+      "claim": "equivalent",
+      "why": "equivalent (fastpath): float64(int64) and big.Float's Float64 both round to nearest, ties to even, so moving the 2**53 bounds (or taking every int64) gives the same float.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:122",
+      "change": "'53' -> '54'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "candidates": 2,
+      "claim": "equivalent",
+      "why": "equivalent (fastpath): float64(int64) and big.Float's Float64 both round to nearest, ties to even, so moving the 2**53 bounds (or taking every int64) gives the same float.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:122",
+      "change": "'53' -> '52'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "candidates": 2,
+      "claim": "equivalent",
+      "why": "equivalent (fastpath): float64(int64) and big.Float's Float64 both round to nearest, ties to even, so moving the 2**53 bounds (or taking every int64) gives the same float.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:179",
+      "change": "'false' -> 'true'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (parse): On a misplaced underscore the mutant returns '' as valid; validFloatSyntax refuses '', so float() still fails.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:184",
+      "change": "'false' -> 'true'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (parse): On a misplaced underscore the mutant returns '' as valid; validFloatSyntax refuses '', so float() still fails.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:190",
+      "change": "'false' -> 'true'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (parse): On a trailing underscore the mutant returns '' as valid; validFloatSyntax refuses '', so float() still fails.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:198",
+      "change": "'0' -> '1'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (dead): The value is ignored when the second result is false.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:209",
+      "change": "'0' -> '1'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (dead): The value is ignored when the second result is false.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:215",
+      "change": "'0' -> '1'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (dead): parseFloatString's number is read only when ok is true; with false pyFloat raises ValueError.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:215",
+      "change": "'false' -> 'true'",
+      "verdict": "killed by tests",
+      "evidence": "go test -short -count=1 ./humanize/ fails: FAIL | FAIL github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize 15.315s | FAIL",
+      "claim": "other",
+      "why": "detected (slow): call 4 of shadow/slow/digest.jsonl gives a different answer, as replayed on this mutant on its own.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:217",
+      "change": "'64' -> '65'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (same): strconv.ParseFloat treats every bitSize other than 32 as 64.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:217",
+      "change": "'64' -> '63'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (same): strconv.ParseFloat treats every bitSize other than 32 as 64.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:219",
+      "change": "'&&' -> '||'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (parse): err is always a *strconv.NumError, and after validFloatSyntax ParseFloat fails only with ErrRange (it accepts every string the syntax check admits: inf, infinity, digits with an optional point and exponent), so the condition is true whenever it runs either way.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:222",
+      "change": "'0' -> '1'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (parse): Never reached: after validFloatSyntax, strconv.ParseFloat fails only with ErrRange, handled above.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:222",
+      "change": "'false' -> 'true'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (parse): Never reached: after validFloatSyntax, strconv.ParseFloat fails only with ErrRange, handled above.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:238",
+      "change": "'0' -> '1'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (parse): The mutant lets strings with no digits ('', '.', '+', 'e5', '.e-3') past the syntax check; strconv.ParseFloat refuses every one, so float() still fails.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:258",
+      "change": "'0' -> '1'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (parse): The mutant lets an exponent with no digits ('1e', '1e+') past the syntax check; strconv.ParseFloat refuses it, so float() still fails.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:264",
+      "change": "'false' -> 'true'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (parse): The mutant lets an exponent with no digits past the syntax check; strconv.ParseFloat refuses it, so float() still fails.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:292",
+      "change": "'+' -> '-'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "candidates": 3,
+      "claim": "equivalent",
+      "why": "equivalent (parse): When this test runs t[i-1] is a digit (prevDigit), so t[i-1] > '9' is false; the original refuses a '_' followed by a character above '9', and the mutant accepts that '_' but then stops at that character (a letter or '_'), which is neither a digit nor whitespace, so int() fails either way.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:295",
+      "change": "'false' -> 'true'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (parse): An underscore is accepted only when a digit follows it, and that digit sets prevDigit back to true before it is read again; so the value written here is never read.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:327",
+      "change": "'>' -> '>='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (fastpath): int64(f) is exact for every float below 2**63 in magnitude, and the slow path (Trunc, then big.Float.Int) is exact for all, so moving the fast-path bounds anywhere up to 2**63 gives the same int.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:327",
+      "change": "'1' -> '2'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "candidates": 2,
+      "claim": "equivalent",
+      "why": "equivalent (fastpath): int64(f) is exact for every float below 2**63 in magnitude, and the slow path (Trunc, then big.Float.Int) is exact for all, so moving the fast-path bounds anywhere up to 2**63 gives the same int.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:327",
+      "change": "'1' -> '0'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "candidates": 2,
+      "claim": "equivalent",
+      "why": "equivalent (fastpath): int64(f) is exact for every float below 2**63 in magnitude, and the slow path (Trunc, then big.Float.Int) is exact for all, so moving the fast-path bounds anywhere up to 2**63 gives the same int.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:327",
+      "change": "'62' -> '63'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "candidates": 2,
+      "claim": "equivalent",
+      "why": "equivalent (fastpath): int64(f) is exact for every float below 2**63 in magnitude, and the slow path (Trunc, then big.Float.Int) is exact for all, so moving the fast-path bounds anywhere up to 2**63 gives the same int.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:327",
+      "change": "'62' -> '61'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "candidates": 2,
+      "claim": "equivalent",
+      "why": "equivalent (fastpath): int64(f) is exact for every float below 2**63 in magnitude, and the slow path (Trunc, then big.Float.Int) is exact for all, so moving the fast-path bounds anywhere up to 2**63 gives the same int.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:327",
+      "change": "'<' -> '<='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (fastpath): int64(f) is exact for every float below 2**63 in magnitude, and the slow path (Trunc, then big.Float.Int) is exact for all, so moving the fast-path bounds anywhere up to 2**63 gives the same int.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:327",
+      "change": "'1' -> '2'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "candidates": 2,
+      "claim": "equivalent",
+      "why": "equivalent (fastpath): int64(f) is exact for every float below 2**63 in magnitude, and the slow path (Trunc, then big.Float.Int) is exact for all, so moving the fast-path bounds anywhere up to 2**63 gives the same int.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:327",
+      "change": "'1' -> '0'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "candidates": 2,
+      "claim": "equivalent",
+      "why": "equivalent (fastpath): int64(f) is exact for every float below 2**63 in magnitude, and the slow path (Trunc, then big.Float.Int) is exact for all, so moving the fast-path bounds anywhere up to 2**63 gives the same int.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:327",
+      "change": "'62' -> '63'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "candidates": 2,
+      "claim": "equivalent",
+      "why": "equivalent (fastpath): int64(f) is exact for every float below 2**63 in magnitude, and the slow path (Trunc, then big.Float.Int) is exact for all, so moving the fast-path bounds anywhere up to 2**63 gives the same int.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:327",
+      "change": "'62' -> '61'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "candidates": 2,
+      "claim": "equivalent",
+      "why": "equivalent (fastpath): int64(f) is exact for every float below 2**63 in magnitude, and the slow path (Trunc, then big.Float.Int) is exact for all, so moving the fast-path bounds anywhere up to 2**63 gives the same int.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:383",
+      "change": "'true' -> 'false'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (domain): Every Value is one of the types listed above (JSON gives no other), so the default return never runs.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:394",
+      "change": "'<' -> '<='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (same): n is not 0 here (IsInt64 takes 0), so Sign() is -1 or 1, and < 0, <= 0 and < 1 all mean negative.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:394",
+      "change": "'0' -> '1'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (same): n is not 0 here (IsInt64 takes 0), so Sign() is -1 or 1, and < 0, <= 0 and < 1 all mean negative.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:405",
+      "change": "'0' -> '1'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (dead): For 'r' formatFloatShort sets the precision to 0 itself.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:453",
+      "change": "'<' -> '<='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (domain): pyASCII gets only repr() of numbers (a printf %a of a float, a !a field of a number), which is ASCII, so 0x80 never occurs.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:472",
+      "change": "'<=' -> '<'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (domain): Only U+00FF moves to the \\u branch: repr() of a str prints U+00FF as it is (printable), and pyASCII sees only ASCII, so it is never escaped.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:510",
+      "change": "'<' -> '<='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (domain): 0x7f is caught by the case above, so it never reaches this one.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:557",
+      "change": "'==' -> '!='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (domain): With two equal floats the mutant returns 2 instead of 0; the only callers with two floats are less and greater (clamp's bounds), which test for -1 and 1, so neither result counts.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:560",
+      "change": "'2' -> '3'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (domain): An unordered result (a NaN against a float): every caller tests the result for -1, 0 or 1 (less, greater, and number.go's == 0 and != 0), so 2 and 3 read the same; shadow/oracle.jsonl has NaN bounds and kills the mutant that returns 1.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:564",
+      "change": "'2' -> '3'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (domain): An infinite or NaN a with an int b comes only from intword (a format such as '%.0sinf'), which tests the result for == 0 only; -1, 1, 2 and 3 all fail it, then math.ceil raises as before.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:564",
+      "change": "'2' -> '1'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (domain): An infinite or NaN a with an int b comes only from intword (a format such as '%.0sinf'), which tests the result for == 0 only; -1, 1, 2 and 3 all fail it, then math.ceil raises as before.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:566",
+      "change": "'>' -> '>='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (domain): An infinite or NaN a with an int b comes only from intword (a format such as '%.0sinf'), which tests the result for == 0 only; -1, 1, 2 and 3 all fail it, then math.ceil raises as before.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:566",
+      "change": "'0' -> '1'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (domain): An infinite or NaN a with an int b comes only from intword (a format such as '%.0sinf'), which tests the result for == 0 only; -1, 1, 2 and 3 all fail it, then math.ceil raises as before.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:567",
+      "change": "'1' -> '2'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (domain): An infinite or NaN a with an int b comes only from intword (a format such as '%.0sinf'), which tests the result for == 0 only; -1, 1, 2 and 3 all fail it, then math.ceil raises as before.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:569",
+      "change": "'-' -> '+'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (domain): An infinite or NaN a with an int b comes only from intword (a format such as '%.0sinf'), which tests the result for == 0 only; -1, 1, 2 and 3 all fail it, then math.ceil raises as before.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:569",
+      "change": "'1' -> '2'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (domain): An infinite or NaN a with an int b comes only from intword (a format such as '%.0sinf'), which tests the result for == 0 only; -1, 1, 2 and 3 all fail it, then math.ceil raises as before.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:573",
+      "change": "'2' -> '3'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (domain): An unordered result (a NaN b): every caller tests the result for -1, 0 or 1, so 2 and 3 read the same; shadow/oracle.jsonl kills the mutant that returns 1.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:575",
+      "change": "'>' -> '>='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (same): fb is +inf or -inf here (NaN returned above), so fb > 0, fb >= 0 and fb > 1 agree.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:575",
+      "change": "'0' -> '1'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (same): fb is +inf or -inf here (NaN returned above), so fb > 0, fb >= 0 and fb > 1 agree.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:592",
+      "change": "'0' -> '1'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (domain): intTrueDiv never overflows to -inf: intword divides a positive n by a power of ten, and metric divides an int below 10**33 in magnitude by a power of ten.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:616",
+      "change": "'true' -> 'false'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (domain): Only trueDiv reads the flag; for True it then divides float(True) = 1.0 by 1.0 (metric's bucket for 1 is 0), the same as the int division.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:618",
+      "change": "'true' -> 'false'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (domain): Only trueDiv reads the flag; metric(False) has exponent 0 and divides 0.0 by 1.0, the same as the int division.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:634",
+      "change": "'<' -> '<='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "candidates": 2,
+      "claim": "equivalent",
+      "why": "equivalent (domain): floorDiv is called only with b = 3 and adjusts only when a % 3 != 0, so a != 0; then a < 1, a <= 0 and a < 0 agree, and b < 1, b <= 0, b < 0 are all false.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:634",
+      "change": "'0' -> '1'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "candidates": 3,
+      "claim": "equivalent",
+      "why": "equivalent (domain): floorDiv is called only with b = 3 and adjusts only when a % 3 != 0, so a != 0; then a < 1, a <= 0 and a < 0 agree, and b < 1, b <= 0, b < 0 are all false.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:634",
+      "change": "'<' -> '<='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "candidates": 2,
+      "claim": "equivalent",
+      "why": "equivalent (domain): floorDiv is called only with b = 3 and adjusts only when a % 3 != 0, so a != 0; then a < 1, a <= 0 and a < 0 agree, and b < 1, b <= 0, b < 0 are all false.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:634",
+      "change": "'0' -> '1'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "candidates": 3,
+      "claim": "equivalent",
+      "why": "equivalent (domain): floorDiv is called only with b = 3 and adjusts only when a % 3 != 0, so a != 0; then a < 1, a <= 0 and a < 0 agree, and b < 1, b <= 0, b < 0 are all false.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:642",
+      "change": "'0' -> '1'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "candidates": 3,
+      "claim": "equivalent",
+      "why": "equivalent (domain): floorMod is called only with b = 3: m != 1 differs from m != 0 only for m in {0, 1}, where the sign test is false anyway; for m != 0, m < 1 and m <= 0 are m < 0; b < 1 and b <= 0 are false like b < 0.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:642",
+      "change": "'<' -> '<='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "candidates": 2,
+      "claim": "equivalent",
+      "why": "equivalent (domain): floorMod is called only with b = 3: m != 1 differs from m != 0 only for m in {0, 1}, where the sign test is false anyway; for m != 0, m < 1 and m <= 0 are m < 0; b < 1 and b <= 0 are false like b < 0.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:642",
+      "change": "'0' -> '1'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "candidates": 3,
+      "claim": "equivalent",
+      "why": "equivalent (domain): floorMod is called only with b = 3: m != 1 differs from m != 0 only for m in {0, 1}, where the sign test is false anyway; for m != 0, m < 1 and m <= 0 are m < 0; b < 1 and b <= 0 are false like b < 0.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:642",
+      "change": "'<' -> '<='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "candidates": 2,
+      "claim": "equivalent",
+      "why": "equivalent (domain): floorMod is called only with b = 3: m != 1 differs from m != 0 only for m in {0, 1}, where the sign test is false anyway; for m != 0, m < 1 and m <= 0 are m < 0; b < 1 and b <= 0 are false like b < 0.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:642",
+      "change": "'0' -> '1'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "candidates": 3,
+      "claim": "equivalent",
+      "why": "equivalent (domain): floorMod is called only with b = 3: m != 1 differs from m != 0 only for m in {0, 1}, where the sign test is false anyway; for m != 0, m < 1 and m <= 0 are m < 0; b < 1 and b <= 0 are false like b < 0.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:652",
+      "change": "'>=' -> '>'",
+      "verdict": "killed by tests",
+      "evidence": "go test -short -count=1 ./humanize/ fails: FAIL | FAIL github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize 20.105s | FAIL",
+      "claim": "other",
+      "why": "detected (slow): call 4 of shadow/slow/digest.jsonl gives a different answer, as replayed on this mutant on its own.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:652",
+      "change": "'<=' -> '<'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "other",
+      "why": "detected (slow): call 13 of shadow/slow/digest.jsonl gives a different answer, as replayed on this mutant on its own.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:653",
+      "change": "'0' -> '1'",
+      "verdict": "killed by tests",
+      "evidence": "go test -short -count=1 ./humanize/ fails: FAIL | FAIL github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize 21.965s | FAIL",
+      "claim": "other",
+      "why": "detected (slow): call 11 of shadow/slow/digest.jsonl gives a different answer, as replayed on this mutant on its own.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:654",
+      "change": "'<' -> '<='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (same): i is 0 here and t is never empty (validFloatSyntax needs a digit), so i < len(t) and i <= len(t) are both true.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:654",
+      "change": "'&&' -> '||'",
+      "verdict": "killed by tests",
+      "evidence": "go test -short -count=1 ./humanize/ fails: FAIL | FAIL github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize 21.269s | FAIL",
+      "claim": "other",
+      "why": "detected (slow): call 11 of shadow/slow/digest.jsonl gives a different answer, as replayed on this mutant on its own.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:654",
+      "change": "'==' -> '!='",
+      "verdict": "killed by tests",
+      "evidence": "go test -short -count=1 ./humanize/ fails: FAIL | FAIL github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize 21.250s | FAIL",
+      "candidates": 2,
+      "claim": "other",
+      "why": "detected (slow): call 11 of shadow/slow/digest.jsonl gives a different answer, as replayed on this mutant on its own.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:654",
+      "change": "'||' -> '&&'",
+      "verdict": "killed by tests",
+      "evidence": "go test -short -count=1 ./humanize/ fails: humanize/py.go:654:20: suspect and: t[i] == '+' && t[i] == '-' | FAIL github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize [build failed] | FAIL",
+      "claim": "other",
+      "why": "detected (slow): call 15 of shadow/slow/digest.jsonl gives a different answer, as replayed on this mutant on its own.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:654",
+      "change": "'==' -> '!='",
+      "verdict": "killed by tests",
+      "evidence": "go test -short -count=1 ./humanize/ fails: FAIL | FAIL github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize 22.827s | FAIL",
+      "candidates": 2,
+      "claim": "other",
+      "why": "detected (slow): call 11 of shadow/slow/digest.jsonl gives a different answer, as replayed on this mutant on its own.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:657",
+      "change": "'==' -> '!='",
+      "verdict": "killed by tests",
+      "evidence": "go test -short -count=1 ./humanize/ fails: FAIL | FAIL github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize 23.056s | FAIL",
+      "claim": "other",
+      "why": "detected (slow): call 11 of shadow/slow/digest.jsonl gives a different answer, as replayed on this mutant on its own.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:664",
+      "change": "'-' -> '+'",
+      "verdict": "killed by tests",
+      "evidence": "go test -short -count=1 ./humanize/ fails: FAIL | FAIL github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize 16.734s | FAIL",
+      "claim": "other",
+      "why": "detected (slow): call 14 of shadow/slow/digest.jsonl gives a different answer, as replayed on this mutant on its own.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:664",
+      "change": "'0' -> '1'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (same): fraclen starts at 0 or 1 only when the number has digits before the point (otherwise the zeros branch sets it); then ndigits >= fraclen + 1, so a fraclen over 10**9 by one more means ndigits is over 10**9 too, and float() refuses either way.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:665",
+      "change": "'==' -> '!='",
+      "verdict": "killed by tests",
+      "evidence": "go test -short -count=1 ./humanize/ fails: FAIL | FAIL github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize 20.365s | FAIL",
+      "claim": "other",
+      "why": "detected (slow): call 4 of shadow/slow/digest.jsonl gives a different answer, as replayed on this mutant on its own.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:667",
+      "change": "'==' -> '!='",
+      "verdict": "killed by tests",
+      "evidence": "go test -short -count=1 ./humanize/ fails: FAIL | FAIL github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize 19.794s | FAIL",
+      "claim": "other",
+      "why": "detected (slow): call 11 of shadow/slow/digest.jsonl gives a different answer, as replayed on this mutant on its own.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:667",
+      "change": "'0' -> '1'",
+      "verdict": "killed by tests",
+      "evidence": "go test -short -count=1 ./humanize/ fails: FAIL | FAIL github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize 22.534s | FAIL",
+      "claim": "other",
+      "why": "detected (slow): call 11 of shadow/slow/digest.jsonl gives a different answer, as replayed on this mutant on its own.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:669",
+      "change": "'==' -> '!='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "other",
+      "why": "detected (slow): call 22 of shadow/slow/digest.jsonl gives a different answer, as replayed on this mutant on its own.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:672",
+      "change": "'-' -> '+'",
+      "verdict": "killed by tests",
+      "evidence": "go test -short -count=1 ./humanize/ fails: FAIL | FAIL github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize 26.152s | FAIL",
+      "claim": "other",
+      "why": "detected (slow): call 20 of shadow/slow/digest.jsonl gives a different answer, as replayed on this mutant on its own.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:678",
+      "change": "'-' -> '+'",
+      "verdict": "killed by tests",
+      "evidence": "go test -short -count=1 ./humanize/ fails: FAIL | FAIL github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize 27.595s | FAIL",
+      "claim": "other",
+      "why": "detected (slow): call 10 of shadow/slow/digest.jsonl gives a different answer, as replayed on this mutant on its own.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:679",
+      "change": "'-' -> '+'",
+      "verdict": "killed by tests",
+      "evidence": "go test -short -count=1 ./humanize/ fails: FAIL | FAIL github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize 28.034s | FAIL",
+      "claim": "other",
+      "why": "detected (slow): call 10 of shadow/slow/digest.jsonl gives a different answer, as replayed on this mutant on its own.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:681",
+      "change": "'<=' -> '<'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "candidates": 2,
+      "claim": "other",
+      "why": "detected (slow): call 20 of shadow/slow/digest.jsonl gives a different answer, as replayed on this mutant on its own.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:681",
+      "change": "'1000000000' -> '1000000001'",
+      "verdict": "killed by tests",
+      "evidence": "go test -short -count=1 ./humanize/ fails: FAIL | FAIL github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize 23.980s | FAIL",
+      "candidates": 2,
+      "claim": "other",
+      "why": "detected (slow): call 21 of shadow/slow/digest.jsonl gives a different answer, as replayed on this mutant on its own.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:681",
+      "change": "'1000000000' -> '999999999'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "candidates": 2,
+      "claim": "other",
+      "why": "detected (slow): call 20 of shadow/slow/digest.jsonl gives a different answer, as replayed on this mutant on its own.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:681",
+      "change": "'&&' -> '||'",
+      "verdict": "killed by tests",
+      "evidence": "go test -short -count=1 ./humanize/ fails: FAIL | FAIL github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize 22.776s | FAIL",
+      "claim": "other",
+      "why": "detected (slow): call 11 of shadow/slow/digest.jsonl gives a different answer, as replayed on this mutant on its own.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:681",
+      "change": "'<=' -> '<'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "candidates": 2,
+      "claim": "other",
+      "why": "detected (slow): call 20 of shadow/slow/digest.jsonl gives a different answer, as replayed on this mutant on its own.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:681",
+      "change": "'1000000000' -> '1000000001'",
+      "verdict": "killed by tests",
+      "evidence": "go test -short -count=1 ./humanize/ fails: FAIL | FAIL github.com/Pushkal-Gupta/pgchangeling-humanize-go/humanize 18.943s | FAIL",
+      "candidates": 2,
+      "claim": "other",
+      "why": "detected (slow): call 21 of shadow/slow/digest.jsonl gives a different answer, as replayed on this mutant on its own.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/py.go:681",
+      "change": "'1000000000' -> '999999999'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "candidates": 2,
+      "claim": "other",
+      "why": "detected (slow): call 20 of shadow/slow/digest.jsonl gives a different answer, as replayed on this mutant on its own.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/strformat.go:26",
+      "change": "'47' -> '46'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "other",
+      "why": "open (terabytes): Moves the MemoryError limit down to 2**46 bytes; between 2**46 and 2**47 bytes CPython builds the string when the request is below about 0.9966 * 2**47 bytes (measured), so the original would fill terabytes, and the unchanged port answers unsupported there.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/strformat.go:29",
+      "change": "'>' -> '>='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "other",
+      "why": "detected (slow): call 3 of shadow/slow/digest.jsonl gives a different answer, as replayed on this mutant on its own.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/strformat.go:29",
+      "change": "'1' -> '2'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "other",
+      "why": "open (port-limit): Moves the port's 2**30-character limit up, so the mutant pads to widths the port refuses. Above 2**30 the unchanged port answers unsupported, which never matches, so no tape it passes can tell them apart; shadow/slow/digest.jsonl kills the mutants of this limit that move it down or to >=.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/strformat.go:29",
+      "change": "'30' -> '31'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "other",
+      "why": "open (port-limit): Moves the port's 2**30-character limit up, so the mutant pads to widths the port refuses. Above 2**30 the unchanged port answers unsupported, which never matches, so no tape it passes can tell them apart; shadow/slow/digest.jsonl kills the mutants of this limit that move it down or to >=.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/strformat.go:29",
+      "change": "'30' -> '29'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "other",
+      "why": "detected (slow): call 3 of shadow/slow/digest.jsonl gives a different answer, as replayed on this mutant on its own.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/strformat.go:37",
+      "change": "'1' -> '2'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "other",
+      "why": "open (terabytes): Counts one-byte text as two bytes per character, so the mutant raises MemoryError from 2**46 one-byte characters; CPython builds the string when the request is below about 0.9966 * 2**47 bytes (measured), so the original would fill terabytes, and the unchanged port answers unsupported there.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/strformat.go:39",
+      "change": "'>' -> '>='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "other",
+      "why": "open (terabytes): Counts U+FFFF as four bytes per character instead of two; it differs only for a U+FFFF result of 2**45 to 2**46 characters; CPython builds the string when the request is below about 0.9966 * 2**47 bytes (measured), so the original would fill terabytes, and the unchanged port answers unsupported there.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/strformat.go:40",
+      "change": "'4' -> '5'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "other",
+      "why": "open (terabytes): Five bytes per character move the limit for four-byte text from 2**45 down to 2**47/5 characters; in between CPython builds the string when the request is below about 0.9966 * 2**47 bytes (measured), so the original would fill terabytes, and the unchanged port answers unsupported there.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/strformat.go:42",
+      "change": "'>' -> '>='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "other",
+      "why": "open (terabytes): Counts U+00FF as two bytes per character instead of one; it differs only for a result of 2**46 to 2**47 characters; CPython builds the string when the request is below about 0.9966 * 2**47 bytes (measured), so the original would fill terabytes, and the unchanged port answers unsupported there.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/strformat.go:43",
+      "change": "'2' -> '3'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "other",
+      "why": "open (terabytes): Three bytes per character move the limit for two-byte text from 2**46 down to 2**47/3 characters; in between CPython builds the string when the request is below about 0.9966 * 2**47 bytes (measured), so the original would fill terabytes, and the unchanged port answers unsupported there.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/strformat.go:104",
+      "change": "'>=' -> '>'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (message): With '{' at the end the mutant enters the loop, which raises ValueError ('expected }') at once, as the original raises ValueError here.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/strformat.go:135",
+      "change": "'>=' -> '>'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (message): With '!' at the end the next check raises ValueError, as the original does here.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/strformat.go:176",
+      "change": "'false' -> 'true'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (domain): A field name holding '[' always raises at the '[' in fieldAccess (TypeError: numbers are not subscriptable, or ValueError for an empty or unclosed key) before anything after the ']' is read, and the field number before it is the same; so where the name ends after ']' changes nothing.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/strformat.go:187",
+      "change": "'+' -> '-'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (domain): fieldEnd has already refused a '!' with nothing after it, so k+1 < len(field) always holds here.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/strformat.go:187",
+      "change": "'1' -> '0'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (domain): fieldEnd has already refused a '!' with nothing after it, so k+1 < len(field) always holds here.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/strformat.go:187",
+      "change": "'>=' -> '>'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (domain): fieldEnd has already refused a '!' with nothing after it, so k+1 < len(field) always holds here.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/strformat.go:191",
+      "change": "'2' -> '3'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (domain): When k+2 is the last index, the character there is ':' (fieldEnd checked it) and field[k+3:] is '', the spec both versions end with.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/strformat.go:262",
+      "change": "'0' -> '1'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (dead): The number is ignored when the second result is false.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/strformat.go:290",
+      "change": "'<' -> '<='",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (domain): rest starts with '[', so a ']' is found at index 1 or later, never 0.",
+      "stands": "agrees"
+    },
+    {
+      "where": "humanize/strformat.go:290",
+      "change": "'0' -> '1'",
+      "verdict": "equivalent",
+      "evidence": "no probe and no test told it from the unchanged port",
+      "claim": "equivalent",
+      "why": "equivalent (domain): rest starts with '[', so a ']' is found at index 1 or later, never 0.",
+      "stands": "agrees"
+    }
+  ]
+}
