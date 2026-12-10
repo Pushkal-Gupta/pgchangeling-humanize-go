@@ -147,9 +147,9 @@
       "1,548 mutants with shadow/kill.jsonl and the MemoryError fix (2026-12-09): 1,189 killed, 275 survived, 69 unviable, 8 timed out, 7 equivalent by build output, 81.2%; reviewed 96.4%, with 45 survivors no tape could carry"
     ],
     "timeouts_judged": "All 7 timeouts count as detected: 6 hang on a tape call the original answers in a few microseconds (suite lines 16 and 133, random lines 42 and 199: format.go groupDigits loop and py.go inRanges search), and number.go floorDivBig '!=' -> '==' first gives a wrong answer on a tape call (suite line 147) and hangs later. The eighth of the previous run, printf.go '10' -> '9', is now killed outright.",
-    "survivors_judged": "Every one of the 290 survivors was reviewed and carries its reason: 239 equivalent (no call of the original can tell them apart); 33 detected by shadow/slow/digest.jsonl, each mutant built and replayed on it on its own (9 at the port's 2**30 limits on a result, a precision and a width; 24 in float()'s limit of 10**9 digits); 18 open, where an input exists but no tape the unchanged port passes can hold it: 10 move a limit above which the unchanged port answers unsupported (2**30 characters, or a precision of 2**31-1 where the original builds 2 GiB), 6 differ only where the original would fill terabytes before MemoryError, and 2 need an int argument of over 300 million digits. The 7 the tool found by identical build output were reviewed too and agree.",
-    "reviewed_score": 0.9858,
-    "reviewed_score_rule": "(killed + timeouts judged detected + survivors killed by shadow/slow/digest.jsonl on their own) / (mutants - unviable - equivalent by build output - survivors judged equivalent); open survivors stay in the denominator. Without the slow tape: 0.9598",
+    "survivors_judged": "Every one of the 290 survivors was reviewed and carries its reason: 233 equivalent (no call of the original can tell them apart); 6 killed by go test, first judged equivalent and refuted by the blind review of 10 December (pgchangeling review, all 290 survivors): 2 fail unit tests (call.go 112 and 157) and 4 are refused by the vet checks go test runs (printf.go 190 and 269, '||' -> '&&'); 33 detected by shadow/slow/digest.jsonl, each mutant built and replayed on it on its own (9 at the port's 2**30 limits on a result, a precision and a width; 24 in float()'s limit of 10**9 digits); 18 open, where an input exists but no tape the unchanged port passes can hold it: 10 move a limit above which the unchanged port answers unsupported (2**30 characters, or a precision of 2**31-1 where the original builds 2 GiB), 6 differ only where the original would fill terabytes before MemoryError, and 2 need an int argument of over 300 million digits. The 7 the tool found by identical build output were reviewed too and agree. The blind review found 266 equivalent and 24 killed by go test (those 6 and 18 of the 33 the slow tape detects); every other written reason agrees with it.",
+    "reviewed_score": 0.9812,
+    "reviewed_score_rule": "(killed + timeouts judged detected + survivors killed by shadow/slow/digest.jsonl on their own) / (mutants - unviable - equivalent by build output - survivors judged equivalent); open survivors stay in the denominator: (1,212 + 7 + 33) / (1,585 - 69 - 7 - 233) = 1,252 / 1,276; the 6 survivors killed only by go test stay in the denominator. Without the slow tape: 0.9553",
     "tool": "changeling mutate",
     "driven_by": "tape replay only",
     "mutants": 1585,
@@ -195,12 +195,12 @@
       {
         "where": "humanize/call.go:112",
         "change": "'!=' -> '=='",
-        "why": "equivalent for every recorded call (harness): The adapter always passes a kwargs object (the recorder writes one on every line), and normalize() leaves values decoded from JSON as they are, so skipping it changes nothing for a recorded call."
+        "why": "killed by the unit tests: go test fails on it (humanize/qa_test.go:98, blind review of 10 December). For every recorded call it is equivalent: the adapter always passes a kwargs object (the recorder writes one on every line), and normalize() leaves values decoded from JSON as they are, so skipping it changes nothing a replay can see; a Go caller of Call without kwargs sees it."
       },
       {
         "where": "humanize/call.go:157",
         "change": "'!=' -> '=='",
-        "why": "equivalent for every recorded call (harness): str1 serves only the typed Go functions (Ordinal, Intcomma, ...); the adapter calls Call directly. TestTypedAPI covers it in go test."
+        "why": "killed by the unit tests: go test fails on it (TestTypedAPI, blind review of 10 December). For every recorded call it is equivalent: str1 serves only the typed Go functions (Ordinal, Intcomma, ...), and the adapter calls Call directly."
       },
       {
         "where": "humanize/filesize.go:19",
@@ -770,7 +770,7 @@
       {
         "where": "humanize/printf.go:190",
         "change": "'||' -> '&&'",
-        "why": "equivalent (message): Both branches raise TypeError; only the message differs."
+        "why": "killed by go test, which builds the mutant with its built-in vet checks and refuses it ('suspect and: ch == 'o' && ch == 'x'', blind review of 10 December). Its behaviour is the original's except for the message: both branches raise TypeError."
       },
       {
         "where": "humanize/printf.go:190",
@@ -780,7 +780,7 @@
       {
         "where": "humanize/printf.go:190",
         "change": "'||' -> '&&'",
-        "why": "equivalent (message): Both branches raise TypeError; only the message differs."
+        "why": "killed by go test, which builds the mutant with its built-in vet checks and refuses it ('suspect and: ch == 'o' && ch == 'x'', blind review of 10 December). Its behaviour is the original's except for the message: both branches raise TypeError."
       },
       {
         "where": "humanize/printf.go:190",
@@ -880,12 +880,12 @@
       {
         "where": "humanize/printf.go:269",
         "change": "'||' -> '&&'",
-        "why": "equivalent (printf-float): ch is never x, X or o here (they raise on a float first), so the mutated condition is false like the original."
+        "why": "killed by go test, which builds the mutant with its built-in vet checks and refuses it ('suspect and: ch == 'x' && ch == 'X'', blind review of 10 December). Its behaviour is the original's: ch is never x, X or o here (they raise on a float first), so the mutated condition is false like the original."
       },
       {
         "where": "humanize/printf.go:269",
         "change": "'||' -> '&&'",
-        "why": "equivalent (printf-float): ch is never x, X or o here (they raise on a float first), so the mutated condition is false like the original."
+        "why": "killed by go test, which builds the mutant with its built-in vet checks and refuses it ('suspect and: ch == 'x' && ch == 'X'', blind review of 10 December). Its behaviour is the original's: ch is never x, X or o here (they raise on a float first), so the mutated condition is false like the original."
       },
       {
         "where": "humanize/printf.go:270",

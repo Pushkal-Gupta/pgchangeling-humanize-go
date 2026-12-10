@@ -4,7 +4,7 @@
 
 A Go port of the number, file size and list functions of the Python package
 [humanize](https://pypi.org/project/humanize/) 4.17.0 (tag `4.17.0`, commit `a950045`),
-proved by replaying 43,315 calls recorded from the Python original. It uses the Go
+proved by replaying 43,739 calls recorded from the Python original. It uses the Go
 standard library only, plus cgo for three C math functions. It is a worked example of
 [PGchangeling](https://github.com/Pushkal-Gupta/pgchangeling), the replay tool used by
 [pgremlin](https://pgremlin.com): record what the old code really did, replay it on the
@@ -27,7 +27,7 @@ You need Go 1.22 or later and a C compiler (the port uses cgo for three C math
 functions, see below). Add the module to your project:
 
 ```sh
-go get github.com/Pushkal-Gupta/pgchangeling-humanize-go@v0.2.1
+go get github.com/Pushkal-Gupta/pgchangeling-humanize-go@v0.2.2
 ```
 
 ```go
@@ -43,7 +43,8 @@ s, _ = humanize.NaturalList([]humanize.Value{"one", "two", "three"})   // "one, 
 These lines are checked by `go test` (`humanize/example_test.go`). Each function takes
 the same arguments as its Python original and returns the text or the error the original
 would raise; `humanize.Call(name, args, kwargs)` calls any ported function by its Python
-name. The port's page, with its match rate and how to replay the tapes, is
+name; `clamp` has no typed Go function and is reached only that way. The port's page,
+with its match rate and how to replay the tapes, is
 <https://changeling.pgremlin.com/ports/humanize-go>.
 
 ## Quick start
@@ -65,6 +66,13 @@ and call count against `shadow/verification.json`, with no other tool needed.
 From `humanize.number`: `ordinal`, `intcomma`, `intword`, `apnumber`, `fractional`,
 `scientific`, `clamp` and `metric`. From `humanize.filesize`: `naturalsize`. From
 `humanize.lists`: `natural_list`. All in the default English locale.
+
+Not ported: the `humanize.time` functions `naturaldelta`, `naturaltime`, `precisedelta`,
+`naturalday` and `naturaldate`, and the locale functions `activate`, `deactivate`,
+`decimal_separator` and `thousands_separator`. The adapter answers `unsupported` for each of
+them. API coverage: 10 of 19 public callables of the original ported, 10 called by name on
+a tape; not ported: activate, deactivate, decimal_separator, naturaldate, naturalday,
+naturaldelta, naturaltime, precisedelta, thousands_separator.
 
 These functions accept anything Python's `int()`, `float()` or `str()` accepts, answer
 `str(value)` for the rest, and hand user-supplied format strings to Python's formatting
@@ -214,13 +222,20 @@ reason in `shadow/verification.json`:
 
 | Survivors | Count | Reason |
 |---|---|---|
-| Equivalent | 239 | no call of the original can tell them apart |
+| Equivalent | 233 | no call of the original can tell them apart |
+| Killed by `go test` | 6 | first judged equivalent; the blind review below refuted that: 2 fail unit tests (`call.go` lines 112 and 157, reachable only from Go) and 4 turn `a \|\| b` into an always false `a && b`, which the vet checks `go test` runs refuse to build (`printf.go` lines 190 and 269) |
 | Detected by `shadow/slow/digest.jsonl` | 33 | each mutant built and replayed on that tape on its own, which the run leaves out (about three minutes a mutant): 9 at the port's 2\*\*30 limits on a result, a precision and a width, 24 in float()'s limit of 10\*\*9 digits |
 | Open | 18 | 10 move a limit above which the unchanged port answers unsupported, so no tape it passes can show them; 6 differ only where the original would fill terabytes before MemoryError; 2 need an int argument of over 300 million digits |
 
 All 7 timeouts hang on, or first fail, a tape call the original answers in microseconds.
-Reviewed score: (1,212 + 7 + 33) / (1,585 - 69 - 7 - 239) = 98.6%; without the slow tape,
-96.0%. The 18 open survivors keep it below 100%.
+Reviewed score: (1,212 + 7 + 33) / (1,585 - 69 - 7 - 233) = 98.1%; without the slow tape,
+95.5%. The 18 open survivors and the 6 that only `go test` kills keep it below 100%.
+
+A blind review (`pgchangeling review`, 10 December, all 290 survivors) built each mutant,
+probed it with generated calls and other JSON spellings and ran `go test -short`, before
+reading the reasons: 266 came out equivalent and 24 killed by `go test` (the 6 above and
+18 of the 33 the slow tape detects). No probe or spelling told any survivor apart. Every
+reason in `shadow/verification.json` agrees with it.
 
 With `-j 12` on an Apple M5 Max that other jobs were also using, the runs took 26 min
 47 s and 20 min 57 s; an earlier run on a quieter machine took 12 min 23 s, with the same
@@ -266,8 +281,11 @@ would. [LOG.md](LOG.md) has each iteration of the replay loop and the fault chec
 
 ### What the tapes do not cover
 
-- The `humanize.time` functions: their arguments are `datetime` and `timedelta` objects,
-  which the recorder cannot write as JSON, so they were not ported.
+- The `humanize.time` functions, which were not ported. Most of their arguments are
+  `datetime`, `date` and `timedelta` objects, which the recorder cannot write as JSON, but
+  not all: `naturaldelta`, `naturaltime` and `precisedelta` also take a number of seconds
+  (`naturaldelta(3600)` is `'an hour'` in humanize 4.17.0 on Python 3.12.3), and
+  `naturalday` and `naturaldate` give `str(value)` for a value that is not a date.
 - Other locales. The port has the default English locale only, and `ordinal()`'s
   `gender` has no effect there.
 - A function as `clamp()`'s `format`: JSON cannot carry one, and the port takes format

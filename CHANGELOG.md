@@ -1,5 +1,21 @@
 # Changelog
 
+## v0.2.2
+
+No change to the port's code or answers; documentation and survivor reasons only.
+
+- **README.** The call total counted 43,315 calls; the seven tapes hold 43,739. The
+  functions not ported (the `humanize.time` functions and the locale functions) are now
+  named, with the API coverage line, and the reason given for leaving out the time
+  functions is corrected: `naturaldelta`, `naturaltime` and `precisedelta` also take a
+  number of seconds, which a tape could carry.
+- **Survivor reasons.** A blind review of all 290 mutation survivors
+  (`pgchangeling review`) refuted 6 equivalence claims: `go test` fails on each. Two fail
+  unit tests (`humanize/call.go` lines 112 and 157) and four are refused by the vet checks
+  `go test` runs (`humanize/printf.go` lines 190 and 269). Their reasons in
+  `shadow/verification.json` now say so, and the reviewed score is 98.1% (95.5% without
+  the slow tape), down from 98.6%.
+
 ## v0.2.1
 
 - **MemoryError by bytes, not characters.** CPython stores a string with 1, 2 or 4 bytes
