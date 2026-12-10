@@ -136,7 +136,32 @@
       "number.py line 91: the final return \"\" of _format_not_finite, which its callers only reach with NaN or an infinity.",
       "number.py line 203: intcomma() translating its separators for a locale other than English; the port has English only.",
       "Each tape was recorded again with --coverage into a scratch directory; every re-recorded tape was byte for byte the committed one."
-    ]
+    ],
+    "not_ported": [],
+    "ported": {
+      "branches": [
+        80,
+        82
+      ],
+      "of_whole": [
+        80,
+        82
+      ],
+      "missed": [
+        {
+          "where": "humanize/number.py:89->91",
+          "function": "_format_not_finite",
+          "verdict": "unreachable",
+          "why": "the final return \"\" of _format_not_finite: every caller calls it only after `not math.isfinite(...)`, so the value is NaN or an infinity and an earlier return always applies"
+        },
+        {
+          "where": "humanize/number.py:202->203",
+          "function": "intcomma",
+          "verdict": "unreachable",
+          "why": "translating intcomma's separators needs a locale other than English, set with humanize.i18n.activate, which is not ported; the port has English only and no call to it can select another locale"
+        }
+      ]
+    }
   },
   "mutation": {
     "mutated": "humanize/*.go except *_test.go and the generated humanize/unicode_tables.go; -j 4, timeout 30 s per answer, --artifact adapter (go build -trimpath -buildvcs=false); tapes shadow/*.jsonl",

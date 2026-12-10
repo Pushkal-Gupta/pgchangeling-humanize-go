@@ -193,6 +193,12 @@ and leaves out the time functions, the locale machinery and the version file.
 | holdout | 201 of 210 | 74 of 82 |
 | all four | 208 of 210 | 80 of 82 |
 
+Branches run: 80 of 82 in the measured modules of the original, 80 of 82 in ported code.
+Nothing in the measured modules is declared not ported, so the two figures are the same.
+The manifest lists each of the 2 branches of ported code that no tape takes
+(`coverage.ported.missed`) with a verdict and its reason: all unreachable through the
+adapter.
+
 The two lines none of the four tapes runs are in `number.py` (`shadow/oracle.jsonl`, which
 runs the first of them, was not measured): the last `return ""` of
 `_format_not_finite`, which its callers only reach with NaN or an infinity, and the
